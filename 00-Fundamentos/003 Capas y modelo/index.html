@@ -1848,9 +1848,11 @@
 </code></pre></div>
 <p><strong>Actividad.</strong> ¿En qué clase se cambiaría el texto «Unidades disponibles»? ¿Dónde se añadiría otro producto de ejemplo? ¿Qué clase decide qué ocurre cuando el identificador no existe? El <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/#primero-con-java">ensamblaje del ejemplo</a> permite comprobar las respuestas.</p>
 <h2 id="probar-el-catálogo-de-productos">Probar el catálogo de productos<a class="headerlink" href="#probar-el-catálogo-de-productos" title="Permanent link">&para;</a></h2>
-<p><a href="../../recursos/catalogo-productos.zip">Descargar el proyecto completo (ZIP)</a></p>
-<p>El proyecto incluye el ejemplo en memoria de este capítulo y el catálogo web. Para probar la versión web, se descomprime el ZIP y, con el <strong>JDK 25</strong> instalado, se ejecuta este comando desde la carpeta que contiene <code>mvnw</code>.</p>
-<div class="highlight"><pre><span></span><code>./mvnw<span class="w"> </span>-pl<span class="w"> </span>catalogo<span class="w"> </span>spring-boot:run<span class="w"> </span>-Dspring-boot.run.profiles<span class="o">=</span>dev
+<p><a href="https://github.com/cristinagom/catalogo-productos">Repositorio del catálogo de productos en GitHub</a></p>
+<p>El proyecto incluye el ejemplo en memoria de este capítulo y el catálogo web. Para probar la versión web, se clona el repositorio y se arranca la aplicación con el <strong>JDK 25</strong> instalado.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/cristinagom/catalogo-productos.git
+<span class="nb">cd</span><span class="w"> </span>catalogo-productos
+./mvnw<span class="w"> </span>-pl<span class="w"> </span>catalogo<span class="w"> </span>spring-boot:run<span class="w"> </span>-Dspring-boot.run.profiles<span class="o">=</span>dev
 </code></pre></div>
 <p>En Windows se usa <code>.\mvnw.cmd</code> en lugar de <code>./mvnw</code>. Cuando termine el arranque, se puede <a href="http://localhost:8080/productos">abrir el catálogo en el navegador</a> y probar el listado, la búsqueda y el alta de productos. El perfil <code>dev</code> carga datos de ejemplo en H2, que se ejecuta en memoria.</p>
 
