@@ -8,7 +8,7 @@
 
 En estos apuntes, **Spring Core** se refiere al núcleo de Spring Framework y a su contenedor de componentes. El artefacto `spring-core` aporta utilidades internas. El contenedor se apoya también en `spring-beans` y `spring-context`. El `ApplicationContext` reúne la configuración y gestiona los componentes de la aplicación, llamados [beans](004%20Beans%20y%20contenedor.md).
 
-La **inversión de control** consiste en delegar en el contenedor la creación y la conexión de esos componentes. La **inyección de dependencias** es el mecanismo que permite suministrarles sus colaboradores. En el catálogo, el contenedor entrega el servicio al controlador a través de su constructor. Si la clase tiene un único constructor, Spring lo utiliza automáticamente y `@Autowired` se puede omitir. [Inyección por constructor](005%20Inyecci%C3%B3n%20de%20dependencias.md).
+La **inversión de control** consiste en delegar en el contenedor la creación y la conexión de esos componentes. La **inyección de dependencias** es el mecanismo que permite suministrarles sus colaboradores. En el catálogo, el contenedor entrega el servicio al controlador a través de su constructor.
 
 ### Piezas del ecosistema que utiliza el temario
 
