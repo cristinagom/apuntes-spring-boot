@@ -79,7 +79,7 @@ public class App {
 
 Por ejemplo, si `App` está en `es.iesteis.app`, un servicio de `es.iesteis.app.service` entra en el escaneo por defecto. Un servicio de `es.iesteis.otraapp` queda fuera de ese recorrido.
 
-## Dependencias 
+## Dependencias
 
 El fichero `pom.xml` declara las coordenadas del proyecto, el JDK que se usa para compilar, las dependencias y los plugins. El padre de Spring Boot gestiona las versiones de las dependencias incluidas en su catálogo. El plugin de Maven de Spring Boot prepara el JAR ejecutable cuando está configurado para el empaquetado. El Wrapper fija la distribución de Maven y descarga esa distribución si hace falta.
 
@@ -93,7 +93,7 @@ El fichero `pom.xml` declara las coordenadas del proyecto, el JDK que se usa par
 | `com.h2database:h2`, ámbito `runtime`                     | Base SQL local en memoria                                  |
 | `org.postgresql:postgresql`, ámbito `runtime`             | Controlador JDBC para PostgreSQL, cuando se use ese perfil |
 
-En un proyecto web, Maven incorpora el starter base y los módulos de Spring Core como **dependencias transitivas** de `spring-boot-starter-webmvc`. Eso significa que llegan a través de las dependencias del starter web. Para ver de dónde procede cada una, se puede consultar el árbol de Maven.
+En el proyecto web del catálogo, el starter base y los módulos del [núcleo de Spring Framework](001%20Qu%C3%A9%20es%20Spring.md#spring-core), como `spring-core`, `spring-beans` y `spring-context`, llegan como **dependencias transitivas** de `spring-boot-starter-webmvc`. El árbol de Maven muestra qué dependencia incorpora cada artefacto.
 
 ```shell
 ./mvnw dependency:tree
