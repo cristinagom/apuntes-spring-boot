@@ -1,0 +1,69 @@
+site_name: Apuntes de Spring Boot
+site_description: Apuntes de Acceso a Datos para 2.º de DAM
+site_url: https://cristinagom.github.io/apuntes-spring-boot/
+docs_dir: SpringBoot
+theme:
+  name: material
+  language: es
+  palette:
+    primary: green
+    accent: green
+  features:
+    - navigation.top
+    - content.code.copy
+plugins:
+  - search:
+      lang: es
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/name:pymdownx.slugs.uslugify
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    anchors: warn
+nav:
+  - Inicio: index.md
+  - 00 Fundamentos:
+      - 00-Fundamentos/001 Qué es Spring.md
+      - 00-Fundamentos/002 Arquitectura de un proyecto Spring Boot.md
+      - 00-Fundamentos/003 Capas y modelo.md
+      - 00-Fundamentos/004 Beans y contenedor.md
+      - 00-Fundamentos/005 Inyección de dependencias.md
+      - 00-Fundamentos/006 DTO y mapeadores.md
+      - 00-Fundamentos/007 Gestión de excepciones.md
+      - 00-Fundamentos/008 Flujo de una petición POST.md
+  - 01 Web:
+      - 01-Web/010 Spring MVC y datos de la petición.md
+      - 01-Web/011 Thymeleaf y formularios.md
+      - 01-Web/012 API REST y validación.md
+      - 01-Web/013 CSS y Tailwind.md
+      - 01-Web/014 OpenAPI y Swagger UI.md
+  - 02 SQL:
+      - 02-SQL/021 Spring Data JPA y SQL.md
+      - 02-SQL/022 Relaciones entre entidades con Hibernate.md
+      - 02-SQL/023 Jerarquías de entidades con JPA.md
+  - 03 Pruebas:
+      - 03-Pruebas/031 Pruebas unitarias y MVC.md
+      - 03-Pruebas/032 Pruebas de integración.md
+      - 03-Pruebas/033 Pruebas de extremo a extremo.md
+  - 04 NoSQL:
+      - 04-NoSQL/041 MongoDB con Spring Data.md
+      - 04-NoSQL/042 Consultas e índices en MongoDB.md
+  - 05 Despliegue:
+      - 05-Despliegue/051 Despliegue en AWS.md
+      - 05-Despliegue/052 Docker con Spring Boot.md
+  - 06 Ampliaciones:
+      - 06-Ampliaciones/061 Spring Security y GraphQL.md
+      - 06-Ampliaciones/062 Patrones de diseño en Java.md
+      - 06-Ampliaciones/063 Principios SOLID en Java.md
+      - 06-Ampliaciones/064 Tipos de API web.md
+      - 06-Ampliaciones/065 Testing en Java.md

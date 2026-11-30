@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Copia las notas y las ilustraciones de la bóveda a la web."""
+
+import re
+import shutil
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+VAULT = ROOT.parent / "SpringBoot"
+DOCS = ROOT / "SpringBoot"
+CHAPTER = re.compile(r"[0-9]{2}-.+")
+
+
+def published_files():
+    index = (VAULT / "INDICE.md").read_text(encoding="utf-8")
+    intro, separator, after_intro = index.partition("\n## Abrir en Obsidian\n")
+    if separator:
+        _, _, rest = after_intro.partition("\n## Repaso\n")
+        index = intro + "\n## Repaso\n" + rest if rest else index
+    files = {Path("index.md"): index.encode("utf-8")}
+
+    for folder in sorted(VAULT.iterdir()):
+        if folder.is_symlink() or not folder.is_dir():
+            continue
+        if CHAPTER.fullmatch(folder.name):
+            for note in sorted(folder.glob("[0-9][0-9][0-9] *.md")):
+                if note.is_symlink() or not note.is_file():
+                    continue
+                content = note.read_text(encoding="utf-8")
+                content = content.replace("](../INDICE.md", "](../index.md")
+                files[note.relative_to(VAULT)] = content.encode("utf-8")
+        if folder.name == "recursos":
+            for image in sorted(folder.glob("*.svg")):
+                if image.is_file() and not image.is_symlink():
+                    files[image.relative_to(VAULT)] = image.read_bytes()
+
+    if not any(path.parent != Path(".") and path.suffix == ".md" for path in files):
+        raise SystemExit("No se han encontrado notas numeradas en la bóveda.")
+    return files
+
+
+if __name__ == "__main__":
+    files = published_files()
+    if DOCS.exists():
+        shutil.rmtree(DOCS)
+    for relative_path, content in files.items():
+        destination = DOCS / relative_path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(content)
+    print(f"{len(files)} archivos preparados para MkDocs.")
