@@ -140,11 +140,13 @@ public class ProductoController {
 
 ## Probar el catálogo de productos
 
-[Descargar el proyecto completo (ZIP)](../recursos/catalogo-productos.zip)
+[Repositorio del catálogo de productos en GitHub](https://github.com/cristinagom/catalogo-productos)
 
-El proyecto incluye el ejemplo en memoria de este capítulo y el catálogo web. Para probar la versión web, se descomprime el ZIP y, con el **JDK 25** instalado, se ejecuta este comando desde la carpeta que contiene `mvnw`.
+El proyecto incluye el ejemplo en memoria de este capítulo y el catálogo web. Para probar la versión web, se clona el repositorio y se arranca la aplicación con el **JDK 25** instalado.
 
 ```sh
+git clone https://github.com/cristinagom/catalogo-productos.git
+cd catalogo-productos
 ./mvnw -pl catalogo spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 

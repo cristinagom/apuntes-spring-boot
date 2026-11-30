@@ -31,8 +31,7 @@ def published_files():
                 content = content.replace("](../INDICE.md", "](../index.md")
                 files[note.relative_to(VAULT)] = content.encode("utf-8")
         if folder.name == "recursos":
-            resources = sorted(folder.glob("*.svg")) + [folder / "catalogo-productos.zip"]
-            for resource in resources:
+            for resource in sorted(folder.glob("*.svg")):
                 if resource.is_file() and not resource.is_symlink():
                     files[resource.relative_to(VAULT)] = resource.read_bytes()
 
