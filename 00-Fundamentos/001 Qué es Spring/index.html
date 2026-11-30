@@ -359,6 +359,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Spring Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#piezas-del-ecosistema-que-utiliza-el-temario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Piezas del ecosistema que utiliza el temario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1551,6 +1568,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Spring Core">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#piezas-del-ecosistema-que-utiliza-el-temario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Piezas del ecosistema que utiliza el temario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1624,42 +1658,59 @@
 
 <p><a href="../../">Índice de Spring Boot</a> · <a href="../002%20Arquitectura%20de%20un%20proyecto%20Spring%20Boot/">Siguiente: anatomía y configuración</a></p>
 <h2 id="qué-es-spring-framework">¿Qué es Spring Framework?<a class="headerlink" href="#qué-es-spring-framework" title="Permanent link">&para;</a></h2>
-<p>Spring es un framework de código abierto para la creación de aplicaciones empresariales Java, con soporte también para Groovy y Kotlin. Tiene una estructura modular y una gran flexibilidad para implementar diferentes tipos de arquitecturas según las necesidades de la aplicación.</p>
-<p>Fue escrito inicialmente por Rod Johnson y lanzado por primera vez en junio de 2003 bajo licencia Apache 2.0, siendo una plataforma Java de código abierto. Se ha convertido desde entonces en el framework más popular para Java empresarial, permitiendo crear código de alto rendimiento, liviano y reutilizable.</p>
-<p>El ecosistema Spring permite desarrollar aplicaciones de línea de comandos o de escritorio, webs tradicionales, aplicaciones reactivas y microservicios. Según el proyecto, puedes acceder a datos con JDBC y SQL, usar un ORM con JPA o trabajar con una base NoSQL. También puedes incorporar autenticación y autorización mediante Spring Security, con mecanismos como OAuth 2.0, tokens JWT o integración con LDAP, según las necesidades. Las aplicaciones pueden ejecutarse en un equipo local, en contenedores o en la nube.</p>
-<p>La <strong>inversión de control</strong> permite a Spring gestionar los objetos de la aplicación, llamados <em>beans</em>. La <strong>inyección de dependencias</strong> permite que esos objetos reciban los colaboradores que necesitan. En nuestro ejemplo, el controlador recibirá el servicio por constructor. Spring usa automáticamente ese constructor cuando es el único, de modo que podemos omitir <code>@Autowired</code>. <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/">Ejemplo de inyección por constructor</a>.</p>
-<p>Spring posee diversos módulos que se pueden agregar a las aplicaciones Java. Cada desarrollador agrega los módulos que necesite.</p>
+<p><strong>Spring Framework</strong> es un framework de código abierto para desarrollar aplicaciones en la plataforma Java. Proporciona un contenedor para gestionar componentes y módulos para tareas como atender peticiones HTTP, acceder a datos, gestionar transacciones y realizar pruebas.</p>
 <h2 id="spring-core">Spring Core<a class="headerlink" href="#spring-core" title="Permanent link">&para;</a></h2>
-<p><strong>Spring Core</strong> es el núcleo de Spring, es el <strong>único módulo que tenemos que agregar para que Spring funcione</strong>.</p>
-<p>Spring Core contiene:</p>
-<ul>
-<li>la <strong>DI (inyección de dependencias)</strong> y</li>
-<li>la configuración y uso de objetos Java.</li>
-</ul>
-<p>Muchas aplicaciones sólo necesitan de Spring Core sin necesidad de agregar módulos adicionales.</p>
-<p>Otros módulos conocidos son:</p>
-<ul>
-<li><strong>AOP</strong>: para trabajar con aspectos,</li>
-<li><strong>DAO</strong>: para trabajar con base de datos,</li>
-<li><strong>MVC</strong>: para la capa web,</li>
-<li><strong>Portlet MVC</strong>: para trabajar con portlets,</li>
-<li><strong>JMS</strong>: para mensajería y</li>
-<li><strong>Security</strong>: para el manejo de seguridad.</li>
-</ul>
-<p>Como se puede observar Spring nos da muchas opciones para poder agregar a nuestro proyecto. Estos no son los únicos módulos que nos ofrece Spring, sólo son los más importantes.</p>
+<p>En estos apuntes, <strong>Spring Core</strong> se refiere al núcleo de Spring Framework y a su contenedor de componentes. El artefacto <code>spring-core</code> aporta utilidades internas. El contenedor se apoya también en <code>spring-beans</code> y <code>spring-context</code>. El <code>ApplicationContext</code> reúne la configuración y gestiona los componentes de la aplicación, llamados <a href="../004%20Beans%20y%20contenedor/">beans</a>.</p>
+<p>La <strong>inversión de control</strong> consiste en delegar en el contenedor la creación y la conexión de esos componentes. La <strong>inyección de dependencias</strong> es el mecanismo que permite suministrarles sus colaboradores. En el catálogo, el contenedor entrega el servicio al controlador a través de su constructor. Si la clase tiene un único constructor, Spring lo utiliza automáticamente y <code>@Autowired</code> se puede omitir. <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/">Inyección por constructor</a>.</p>
+<h3 id="piezas-del-ecosistema-que-utiliza-el-temario">Piezas del ecosistema que utiliza el temario<a class="headerlink" href="#piezas-del-ecosistema-que-utiliza-el-temario" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Tecnología</th>
+<th>Papel en la aplicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atender peticiones web</td>
+<td><a href="../../01-Web/010%20Spring%20MVC%20y%20datos%20de%20la%20petici%C3%B3n/">Spring MVC</a></td>
+<td>Dirige las peticiones HTTP al controlador y permite devolver vistas HTML o datos de una API REST. Forma parte de Spring Framework.</td>
+</tr>
+<tr>
+<td>Guardar y consultar datos</td>
+<td><a href="../../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL/">Spring Data JPA</a> y <a href="../../04-NoSQL/041%20MongoDB%20con%20Spring%20Data/">Spring Data MongoDB</a></td>
+<td>Proporcionan repositorios para una base relacional y una base documental, respectivamente. Son proyectos de Spring Data.</td>
+</tr>
+<tr>
+<td>Aplicar autenticación y autorización</td>
+<td><a href="../../06-Ampliaciones/061%20Spring%20Security%20y%20GraphQL/">Spring Security</a></td>
+<td>Permite identificar a los usuarios y controlar el acceso a las operaciones.</td>
+</tr>
+<tr>
+<td>Comprobar el comportamiento</td>
+<td><a href="../../03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC/">Soporte de pruebas de Spring y Spring Boot</a></td>
+<td>Permite probar los controladores y ejecutar pruebas que cargan componentes de la aplicación.</td>
+</tr>
+</tbody>
+</table>
+<p>El término <strong>DAO</strong> (<em>Data Access Object</em>) designa un patrón para encapsular el acceso a datos. En el catálogo, esa responsabilidad recae en la <a href="../003%20Capas%20y%20modelo/">capa de repositorios</a>. Al incorporar una base de datos, Spring Data puede generar la implementación de las interfaces de repositorio que declara la aplicación.</p>
+<p><strong>Spring AOP</strong> sigue formando parte de Spring Framework. Por ejemplo, con la configuración habitual por proxies, Spring puede iniciar y cerrar una transacción al invocar un método anotado con <code>@Transactional</code> desde otro componente. El catálogo puede usar esa anotación sin tener que escribir aspectos propios.</p>
 <pre class="mermaid"><code>flowchart TD
-    Boot["Spring Boot&lt;br/&gt;Arranque y autoconfiguración"] --&gt; Core["Spring Framework&lt;br/&gt;Beans e inyección"]
-    Core --&gt; MVC["Spring MVC&lt;br/&gt;Entrada y salida web"]
-    Core --&gt; Datos["Acceso a datos"]
-    Core --&gt; Pruebas["Soporte de pruebas"]</code></pre>
+    Boot["Spring Boot&lt;br/&gt;Arranque y autoconfiguración"] --&gt; Core["Contenedor de Spring Framework&lt;br/&gt;Beans e inyección"]
+    Core --&gt; Controlador["Controlador&lt;br/&gt;Spring MVC"]
+    Core --&gt; Servicio["Servicio&lt;br/&gt;Reglas del catálogo"]
+    Core --&gt; Repositorio["Repositorio&lt;br/&gt;Spring Data al añadir persistencia"]
+    Controlador --&gt; Servicio
+    Servicio --&gt; Repositorio</code></pre>
 <h2 id="qué-es-spring-boot">¿Qué es Spring Boot?<a class="headerlink" href="#qué-es-spring-boot" title="Permanent link">&para;</a></h2>
-<p><strong>Spring Boot</strong> permite ejecutar aplicaciones Spring de forma standalone, sin necesidad de un servidor de aplicaciones que despliegue ficheros war. Spring Boot permite compilar nuestras aplicaciones Web como un archivo .jar que podemos ejecutar como una aplicación Java normal (como alternativa a un archivo .war, que desplegaríamos en un servidor de aplicaciones). Una aplicación Spring Boot lleva incluido en el propio .jar un servidor web embebido (Tomcat) que se pone en marcha al lanzar la aplicación y sirve todas las páginas de la aplicación web. De esta forma, podemos distribuir nuestras aplicaciones de una forma mucho más sencilla, al poder configurar el servidor junto con la aplicación. Esto también es muy útil en arquitecturas de microservicios, puesto que permite distribuir nuestras aplicaciones como imágenes Docker que podemos escalar horizontalmente (algo muy complicado con un .war).</p>
+<p><strong>Spring Boot</strong> se apoya en Spring Framework y simplifica la configuración, el arranque y el empaquetado. Una aplicación web del catálogo se puede distribuir como un JAR ejecutable. Con el starter de Spring MVC, Tomcat se incorpora por defecto y arranca con la aplicación al ejecutar <code>java -jar</code>. Una aplicación de consola también puede usar Spring Boot y ejecutarse sin servidor HTTP.</p>
 <h2 id="qué-añade-spring-boot">¿Qué añade Spring Boot?<a class="headerlink" href="#qué-añade-spring-boot" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th>Pieza</th>
-<th>Para qué nos sirve en el nuestro proyecto</th>
+<th>Función en el proyecto</th>
 </tr>
 </thead>
 <tbody>
@@ -1673,7 +1724,7 @@
 </tr>
 <tr>
 <td>Valores por defecto</td>
-<td>Dan un punto de partida. Podemos cambiar valores como el puerto mediante configuración.</td>
+<td>Dan un punto de partida. La configuración permite cambiar valores como el puerto.</td>
 </tr>
 <tr>
 <td>Servidor embebido</td>
@@ -1681,12 +1732,12 @@
 </tr>
 <tr>
 <td>Actuator y soporte de pruebas</td>
-<td>Podemos añadir comprobaciones de estado y probar el comportamiento de la aplicación.</td>
+<td>Actuator permite consultar el estado de la aplicación. Las herramientas de prueba permiten verificar su comportamiento.</td>
 </tr>
 </tbody>
 </table>
-<p>Es muy sencillo crear aplicaciones de Spring Boot desde cero usando la web Spring Initializr. En esta página puedes configurar los metadatos del proyecto y sus dependencias y descargar el proyecto como un ZIP con la estructura de directorios y el POM ya configurados. IntelliJ también presenta la opción de Spring initializr al crear un nuevo proyecto y seleccionar las dependencias que deseemos incluir.</p>
-<p>Descomprime el ZIP, abre el proyecto en el IDE y comprueba que el JDK del proyecto coincide con el de la terminal. Ejecuta los comandos desde la raíz. En Windows, usa <code>mvnw.cmd</code> en lugar de <code>./mvnw</code>.</p>
+<p>Spring Initializr genera un ZIP con la estructura inicial del proyecto y el POM configurado según los metadatos y las dependencias seleccionadas. IntelliJ también permite generar un proyecto con Spring Initializr.</p>
+<p>Una vez descomprimido el ZIP, el proyecto se abre en el IDE. Los comandos se ejecutan desde la raíz y sirven para comprobar que la terminal y Maven utilizan el JDK previsto y para arrancar la aplicación. En Windows, el script equivalente es <code>mvnw.cmd</code>.</p>
 <div class="highlight"><pre><span></span><code>java<span class="w"> </span>-version
 ./mvnw<span class="w"> </span>-version
 ./mvnw<span class="w"> </span>spring-boot:run
@@ -1721,7 +1772,7 @@
 </table>
 <p>Las pruebas del proyecto se ejecutan con <code>./mvnw test</code>.</p>
 <h3 id="requisitos-para-clase">Requisitos para clase<a class="headerlink" href="#requisitos-para-clase" title="Permanent link">&para;</a></h3>
-<p>Trabajaremos con <strong>Spring Boot 4.2.0 y JDK 25</strong>. Spring Boot 4.2 requiere como mínimo Java 17, pero el proyecto de clase se configurará para compilar con Java 25. Utilizaremos <strong>Maven Wrapper</strong>, que ejecuta la versión de Maven indicada por el proyecto y la descarga en el primer uso si hace falta.</p>
+<p>El proyecto de clase usa <strong>Spring Boot 4.2.0 y JDK 25</strong>. Spring Boot 4.2 requiere como mínimo Java 17 y el proyecto está configurado para compilar con Java 25. <strong>Maven Wrapper</strong> ejecuta la versión de Maven indicada por el proyecto y la descarga en el primer uso si hace falta.</p>
 
 
 

@@ -1775,7 +1775,7 @@
 </tr>
 </tbody>
 </table>
-<p>En un proyecto web, Maven incorpora el starter base y los módulos de Spring Core como <strong>dependencias transitivas</strong> de <code>spring-boot-starter-webmvc</code>. Eso significa que llegan a través de las dependencias del starter web. Para ver de dónde procede cada una, se puede consultar el árbol de Maven.</p>
+<p>En el proyecto web del catálogo, el starter base y los módulos del <a href="../001%20Qu%C3%A9%20es%20Spring/#spring-core">núcleo de Spring Framework</a>, como <code>spring-core</code>, <code>spring-beans</code> y <code>spring-context</code>, llegan como <strong>dependencias transitivas</strong> de <code>spring-boot-starter-webmvc</code>. El árbol de Maven muestra qué dependencia incorpora cada artefacto.</p>
 <div class="highlight"><pre><span></span><code>./mvnw<span class="w"> </span>dependency:tree
 </code></pre></div>
 <p>En Spring Boot 4, el starter <code>webmvc</code> es el recomendado para proyectos MVC nuevos. En proyectos anteriores es frecuente encontrar <code>spring-boot-starter-web</code>. Cuando se incorpora JPA, el POM incluye también el controlador JDBC de la base de datos del proyecto.</p>
