@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copia las notas y las ilustraciones de la bóveda a la web."""
+"""Copia las notas y los recursos publicados de la bóveda a la web."""
 
 import re
 import shutil
@@ -31,9 +31,10 @@ def published_files():
                 content = content.replace("](../INDICE.md", "](../index.md")
                 files[note.relative_to(VAULT)] = content.encode("utf-8")
         if folder.name == "recursos":
-            for image in sorted(folder.glob("*.svg")):
-                if image.is_file() and not image.is_symlink():
-                    files[image.relative_to(VAULT)] = image.read_bytes()
+            resources = sorted(folder.glob("*.svg")) + [folder / "catalogo-productos.zip"]
+            for resource in resources:
+                if resource.is_file() and not resource.is_symlink():
+                    files[resource.relative_to(VAULT)] = resource.read_bytes()
 
     if not any(path.parent != Path(".") and path.suffix == ".md" for path in files):
         raise SystemExit("No se han encontrado notas numeradas en la bóveda.")

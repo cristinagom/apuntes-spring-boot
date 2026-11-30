@@ -6,7 +6,7 @@ La web reúne los apuntes de Spring Boot de Acceso a Datos para 2.º de DAM. Se 
 
 ## Mantener la publicación
 
-Las notas se editan en la bóveda `SpringBoot` de Obsidian, situada al lado de este repositorio. La carpeta `SpringBoot/` interna es una copia para la web que se sustituye al sincronizar. El script copia el índice, las notas numeradas y las ilustraciones SVG de `recursos`.
+Las notas se editan en la bóveda `SpringBoot` de Obsidian, situada al lado de este repositorio. La carpeta `SpringBoot/` interna es una copia para la web que se sustituye al sincronizar. El script copia el índice, las notas numeradas, las ilustraciones SVG y la descarga del catálogo de `recursos`.
 
 Desde la raíz del repositorio, se prepara una vez el entorno de MkDocs.
 
@@ -16,6 +16,8 @@ python3 -m venv .venv
 ```
 
 Después de editar en Obsidian, se actualiza la copia y se comprueba la compilación. Si se añade o renombra una nota, también se actualiza la navegación en `mkdocs.yml`.
+
+Si cambia el código del catálogo, antes de sincronizar se ejecuta `python3 tools/package_catalogo.py` con la carpeta `catalogo-productos` al lado del repositorio. El script actualiza el ZIP descargable de la bóveda.
 
 ```sh
 python3 tools/sync_notes.py

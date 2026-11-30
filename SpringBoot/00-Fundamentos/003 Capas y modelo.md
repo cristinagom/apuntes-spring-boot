@@ -137,3 +137,15 @@ public class ProductoController {
 ```
 
 **Actividad.** ¿En qué clase se cambiaría el texto «Unidades disponibles»? ¿Dónde se añadiría otro producto de ejemplo? ¿Qué clase decide qué ocurre cuando el identificador no existe? El [ensamblaje del ejemplo](005%20Inyecci%C3%B3n%20de%20dependencias.md#primero-con-java) permite comprobar las respuestas.
+
+## Probar el catálogo de productos
+
+[Descargar el proyecto completo (ZIP)](../recursos/catalogo-productos.zip)
+
+El proyecto incluye el ejemplo en memoria de este capítulo y el catálogo web. Para probar la versión web, se descomprime el ZIP y, con el **JDK 25** instalado, se ejecuta este comando desde la carpeta que contiene `mvnw`.
+
+```sh
+./mvnw -pl catalogo spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+En Windows se usa `.\mvnw.cmd` en lugar de `./mvnw`. Cuando termine el arranque, se puede [abrir el catálogo en el navegador](http://localhost:8080/productos) y probar el listado, la búsqueda y el alta de productos. El perfil `dev` carga datos de ejemplo en H2, que se ejecuta en memoria.
