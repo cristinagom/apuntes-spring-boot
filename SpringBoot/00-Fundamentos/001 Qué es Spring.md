@@ -47,7 +47,7 @@ flowchart TD
 | Servidor embebido             | El proyecto web inicia Tomcat junto con la aplicación.                                  |
 | Actuator y soporte de pruebas | Actuator permite consultar el estado de la aplicación. Las herramientas de prueba permiten verificar su comportamiento. |
 
-Spring Initializr genera un ZIP con la estructura inicial del proyecto y el POM configurado según los metadatos y las dependencias seleccionadas. IntelliJ también permite generar un proyecto con Spring Initializr.
+Es muy sencillo crear aplicaciones de Spring Boot desde cero usando la web [Spring Initializr](https://start.spring.io/). La herramienta genera un ZIP con la estructura inicial del proyecto y el POM configurado según los metadatos y las dependencias seleccionadas. IntelliJ también permite generar un proyecto con Spring Initializr.
 
 Una vez descomprimido el ZIP, el proyecto se abre en el IDE. Los comandos se ejecutan desde la raíz y sirven para comprobar que la terminal y Maven utilizan el JDK previsto y para arrancar la aplicación. En Windows, el script equivalente es `mvnw.cmd`.
 
