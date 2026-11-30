@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="610" viewBox="0 0 1100 610" role="img" aria-labelledby="title description">
+  <title id="title">Flujo de una petición POST para crear un producto</title>
+  <desc id="description">El cliente envía un JSON. Spring valida el DTO. Una petición válida pasa a controlador, servicio y repositorio y devuelve 201. Un DTO inválido devuelve 400 antes de ejecutar el controlador.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0L8 4L0 8z" fill="#37546a"/>
+    </marker>
+    <marker id="error" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0L8 4L0 8z" fill="#a74643"/>
+    </marker>
+    <style>
+      .card { fill: #ffffff; stroke: #ccd9e3; stroke-width: 1.5; }
+      .heading { fill: #142f44; font: 700 24px system-ui, sans-serif; }
+      .body { fill: #35516a; font: 400 19px system-ui, sans-serif; }
+      .step { fill: #115b8b; font: 700 15px system-ui, sans-serif; letter-spacing: 1.4px; }
+      .line { fill: none; stroke: #37546a; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1100" height="610" rx="24" fill="#f3f7fa"/>
+  <text x="42" y="63" fill="#142f44" font-family="system-ui,sans-serif" font-weight="720" font-size="35">Crear un producto con una petición POST</text>
+  <text x="42" y="98" class="body">El catálogo recibe JSON y devuelve un resultado HTTP.</text>
+
+  <rect class="card" x="42" y="137" width="303" height="150" rx="16"/>
+  <text class="step" x="62" y="169">01 · CLIENTE</text>
+  <text class="heading" x="62" y="205">Envía el producto</text>
+  <text class="body" x="62" y="239">POST /api/productos</text>
+  <text class="body" x="62" y="265">JSON con nombre y marca</text>
+
+  <rect class="card" x="398" y="137" width="303" height="150" rx="16"/>
+  <text class="step" x="418" y="169">02 · SPRING MVC</text>
+  <text class="heading" x="418" y="205">Valida la entrada</text>
+  <text class="body" x="418" y="239">Convierte el JSON en un DTO</text>
+  <text class="body" x="418" y="265">y comprueba sus restricciones.</text>
+
+  <rect class="card" x="754" y="137" width="303" height="150" rx="16"/>
+  <text class="step" x="774" y="169">03 · CONTROLADOR</text>
+  <text class="heading" x="774" y="205">Delega la operación</text>
+  <text class="body" x="774" y="239">Recibe el DTO válido</text>
+  <text class="body" x="774" y="265">y llama al servicio.</text>
+
+  <path class="line" d="M345 212H392"/>
+  <path class="line" d="M701 212H748"/>
+  <path class="line" d="M905 287V380"/>
+
+  <rect class="card" x="754" y="386" width="303" height="150" rx="16"/>
+  <text class="step" x="774" y="418">04 · SERVICIO Y REPOSITORIO</text>
+  <text class="heading" x="774" y="454">Guardan el producto</text>
+  <text class="body" x="774" y="488">El servicio prepara el producto</text>
+  <text class="body" x="774" y="514">y el repositorio lo guarda.</text>
+
+  <rect x="398" y="386" width="303" height="150" rx="16" fill="#e4f5ed" stroke="#9bcab4" stroke-width="1.5"/>
+  <text class="step" x="418" y="418">05 · RESPUESTA</text>
+  <text class="heading" x="418" y="454">201 Created</text>
+  <text class="body" x="418" y="488">Devuelve el producto creado</text>
+  <text class="body" x="418" y="514">con la cabecera Location.</text>
+  <path class="line" d="M754 461H707"/>
+
+  <path d="M450 287V328H193V380" fill="none" stroke="#a74643" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#error)"/>
+  <text x="215" y="316" fill="#853e3a" font-family="system-ui,sans-serif" font-size="17" font-weight="650">DTO inválido</text>
+  <rect x="42" y="386" width="303" height="150" rx="16" fill="#fff1ef" stroke="#e7b6af" stroke-width="1.5"/>
+  <text x="62" y="418" fill="#853e3a" font-family="system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing="1.4">ERROR DE VALIDACIÓN</text>
+  <text class="heading" x="62" y="454">400 Bad Request</text>
+  <text class="body" x="62" y="488">Se informa del campo inválido.</text>
+  <text class="body" x="62" y="514">El método no llega a ejecutarse.</text>
+</svg>

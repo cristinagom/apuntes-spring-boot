@@ -1,0 +1,1899 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes de Acceso a Datos para 2.º de DAM">
+      
+      
+      
+        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/002%20Arquitectura%20de%20un%20proyecto%20Spring%20Boot/">
+      
+      
+        <link rel="prev" href="../001%20Qu%C3%A9%20es%20Spring/">
+      
+      
+        <link rel="next" href="../003%20Capas%20y%20modelo/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>002 Arquitectura de un proyecto Spring Boot - Apuntes de Spring Boot</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#arquitectura-de-paquetes" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Apuntes de Spring Boot" class="md-header__button md-logo" aria-label="Apuntes de Spring Boot" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Apuntes de Spring Boot
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              002 Arquitectura de un proyecto Spring Boot
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Apuntes de Spring Boot" class="md-nav__button md-logo" aria-label="Apuntes de Spring Boot" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Apuntes de Spring Boot
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    00 Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    00 Fundamentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../001%20Qu%C3%A9%20es%20Spring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    001 Qué es Spring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    002 Arquitectura de un proyecto Spring Boot
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    002 Arquitectura de un proyecto Spring Boot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-de-paquetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura de paquetes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-clase-principal-y-el-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La clase principal y el arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuración-y-perfiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración y perfiles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuración y perfiles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-misma-configuración-en-dos-formatos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La misma configuración en dos formatos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuración-por-perfil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración por perfil
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../003%20Capas%20y%20modelo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    003 Capas y modelo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../004%20Beans%20y%20contenedor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    004 Beans y contenedor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    005 Inyección de dependencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../006%20DTO%20y%20mapeadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    006 DTO y mapeadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../007%20Gesti%C3%B3n%20de%20excepciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    007 Gestión de excepciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../008%20Flujo%20de%20una%20petici%C3%B3n%20POST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    008 Flujo de una petición POST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 Web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    01 Web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-Web/010%20Spring%20MVC%20y%20datos%20de%20la%20petici%C3%B3n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    010 Spring MVC y datos de la petición
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-Web/011%20Thymeleaf%20y%20formularios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    011 Thymeleaf y formularios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-Web/012%20API%20REST%20y%20validaci%C3%B3n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    012 API REST y validación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-Web/013%20CSS%20y%20Tailwind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    013 CSS y Tailwind
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-Web/014%20OpenAPI%20y%20Swagger%20UI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    014 OpenAPI y Swagger UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    02 SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    021 Spring Data JPA y SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-SQL/022%20Relaciones%20entre%20entidades%20con%20Hibernate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    022 Relaciones entre entidades con Hibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-SQL/023%20Jerarqu%C3%ADas%20de%20entidades%20con%20JPA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    023 Jerarquías de entidades con JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 Pruebas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    03 Pruebas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    031 Pruebas unitarias y MVC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-Pruebas/032%20Pruebas%20de%20integraci%C3%B3n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    032 Pruebas de integración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-Pruebas/033%20Pruebas%20de%20extremo%20a%20extremo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    033 Pruebas de extremo a extremo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 NoSQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    04 NoSQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-NoSQL/041%20MongoDB%20con%20Spring%20Data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    041 MongoDB con Spring Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-NoSQL/042%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    042 Consultas e índices en MongoDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 Despliegue
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    05 Despliegue
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-Despliegue/051%20Despliegue%20en%20AWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    051 Despliegue en AWS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-Despliegue/052%20Docker%20con%20Spring%20Boot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    052 Docker con Spring Boot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 Ampliaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    06 Ampliaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-Ampliaciones/061%20Spring%20Security%20y%20GraphQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    061 Spring Security y GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-Ampliaciones/062%20Patrones%20de%20dise%C3%B1o%20en%20Java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    062 Patrones de diseño en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-Ampliaciones/063%20Principios%20SOLID%20en%20Java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    063 Principios SOLID en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-Ampliaciones/064%20Tipos%20de%20API%20web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    064 Tipos de API web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-Ampliaciones/065%20Testing%20en%20Java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    065 Testing en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-de-paquetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura de paquetes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-clase-principal-y-el-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La clase principal y el arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuración-y-perfiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración y perfiles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuración y perfiles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-misma-configuración-en-dos-formatos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La misma configuración en dos formatos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuración-por-perfil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración por perfil
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>002 Arquitectura de un proyecto Spring Boot</h1>
+
+<p>La arquitectura separa la entrada, las reglas de negocio y el acceso a datos. El modelo representa los datos que circulan entre las capas.</p>
+<pre class="mermaid"><code>flowchart LR
+    C["Controlador"] --&gt; S["Servicio"]
+    S --&gt; R["Repositorio"]
+    R --&gt; D[("Almacenamiento")]
+    M["Modelo"] -. "tipos del dominio" .-&gt; S
+    M -. "tipos del dominio" .-&gt; R</code></pre>
+<h2 id="arquitectura-de-paquetes">Arquitectura de paquetes<a class="headerlink" href="#arquitectura-de-paquetes" title="Permanent link">&para;</a></h2>
+<p>El código Java se encuentra en <code>src/main/java</code> y las pruebas en <code>src/test/java</code>. Las plantillas se guardan en <code>src/main/resources/templates</code> y los archivos estáticos públicos en <code>src/main/resources/static</code>. Los recursos empaquetados se leen desde el classpath. Los archivos que la aplicación deba crear o modificar se guardan en una ruta externa al JAR.</p>
+<div class="highlight"><pre><span></span><code>inventario/
+├── .mvn/wrapper/
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── src/
+    ├── main/
+    │   ├── java/es/iesteis/app/
+    │   │   ├── App.java
+    │   │   ├── controller/
+    │   │   ├── dto/
+    │   │   ├── service/
+    │   │   ├── repository/
+    │   │   ├── model/
+    │   │   ├── mapper/
+    │   │   ├── exception/
+    │   │   └── config/
+    │   └── resources/
+    │       ├── application.properties
+    │       ├── templates/
+    │       └── static/
+    └── test/java/
+</code></pre></div>
+<p>En una aplicación pequeña, el código se puede agrupar por responsabilidades. Esta distribución es una convención organizativa y puede crecer a medida que aparecen nuevas necesidades.</p>
+<table>
+<thead>
+<tr>
+<th>Paquete Java</th>
+<th>Qué contiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>controller</code></td>
+<td>Puntos de entrada y preparación de respuestas.</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>Casos de uso y reglas de negocio.</td>
+</tr>
+<tr>
+<td><code>repository</code></td>
+<td>Interfaces y clases que obtienen o guardan datos.</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>Conceptos y entidades del dominio.</td>
+</tr>
+<tr>
+<td><code>dto</code></td>
+<td>Tipos que describen los datos que entran o salen en una operación.</td>
+</tr>
+<tr>
+<td><code>mapper</code></td>
+<td>Conversiones entre el modelo y los tipos de entrada o de salida.</td>
+</tr>
+<tr>
+<td><code>exception</code></td>
+<td>Excepciones propias que conviene compartir en la aplicación.</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>Clases de configuración de Spring.</td>
+</tr>
+</tbody>
+</table>
+<p>El <a href="../003%20Capas%20y%20modelo/">capítulo de capas y modelo</a> desarrolla las responsabilidades y muestra cómo se conectan en un ejemplo.</p>
+<h2 id="la-clase-principal-y-el-arranque">La clase principal y el arranque<a class="headerlink" href="#la-clase-principal-y-el-arranque" title="Permanent link">&para;</a></h2>
+<p>En el árbol anterior, la clase de entrada es <code>App</code> y está en el paquete raíz <code>es.iesteis.app</code>. La ejecución de Java comienza en su método <code>main</code>. La llamada a <code>SpringApplication.run(App.class, args)</code> inicia Spring Boot, crea el contexto y utiliza los argumentos de la aplicación. La clase generada por Spring Initializr puede tener otro nombre, por ejemplo <code>InventarioApplication</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">es.iesteis.app</span><span class="p">;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.SpringApplication</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.boot.autoconfigure.SpringBootApplication</span><span class="p">;</span>
+
+<span class="nd">@SpringBootApplication</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">App</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">SpringApplication</span><span class="p">.</span><span class="na">run</span><span class="p">(</span><span class="n">App</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Qué reúne <code>@SpringBootApplication</code></th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@SpringBootConfiguration</code></td>
+<td>Identifica la clase de configuración principal de Spring Boot.</td>
+</tr>
+<tr>
+<td><code>@EnableAutoConfiguration</code></td>
+<td>Activa la configuración automática según las dependencias y la configuración del proyecto.</td>
+</tr>
+<tr>
+<td><code>@ComponentScan</code></td>
+<td>Busca componentes en el paquete de la clase principal y sus subpaquetes.</td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, si <code>App</code> está en <code>es.iesteis.app</code>, un servicio de <code>es.iesteis.app.service</code> entra en el escaneo por defecto. Un servicio de <code>es.iesteis.otraapp</code> queda fuera de ese recorrido.</p>
+<h2 id="dependencias">Dependencias<a class="headerlink" href="#dependencias" title="Permanent link">&para;</a></h2>
+<p>El fichero <code>pom.xml</code> declara las coordenadas del proyecto, el JDK que se usa para compilar, las dependencias y los plugins. El padre de Spring Boot gestiona las versiones de las dependencias incluidas en su catálogo. El plugin de Maven de Spring Boot prepara el JAR ejecutable cuando está configurado para el empaquetado. El Wrapper fija la distribución de Maven y descarga esa distribución si hace falta.</p>
+<table>
+<thead>
+<tr>
+<th>Dependencia</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>org.springframework.boot:spring-boot-starter</code></td>
+<td>Starter base de Spring Boot. Incluye soporte de autoconfiguración, registro y YAML.</td>
+</tr>
+<tr>
+<td><code>org.springframework.boot:spring-boot-starter-webmvc</code></td>
+<td>Spring MVC, servidor embebido y respuestas HTTP</td>
+</tr>
+<tr>
+<td><code>org.springframework.boot:spring-boot-starter-thymeleaf</code></td>
+<td>Plantillas HTML</td>
+</tr>
+<tr>
+<td><code>org.springframework.boot:spring-boot-starter-validation</code></td>
+<td>Restricciones de entrada con Jakarta Validation</td>
+</tr>
+<tr>
+<td><code>org.springframework.boot:spring-boot-starter-data-jpa</code></td>
+<td>JPA, Hibernate y repositorios</td>
+</tr>
+<tr>
+<td><code>com.h2database:h2</code>, ámbito <code>runtime</code></td>
+<td>Base SQL local en memoria</td>
+</tr>
+<tr>
+<td><code>org.postgresql:postgresql</code>, ámbito <code>runtime</code></td>
+<td>Controlador JDBC para PostgreSQL, cuando se use ese perfil</td>
+</tr>
+</tbody>
+</table>
+<p>En un proyecto web, Maven incorpora el starter base y los módulos de Spring Core como <strong>dependencias transitivas</strong> de <code>spring-boot-starter-webmvc</code>. Eso significa que llegan a través de las dependencias del starter web. Para ver de dónde procede cada una, se puede consultar el árbol de Maven.</p>
+<div class="highlight"><pre><span></span><code>./mvnw<span class="w"> </span>dependency:tree
+</code></pre></div>
+<p>En Spring Boot 4, el starter <code>webmvc</code> es el recomendado para proyectos MVC nuevos. En proyectos anteriores es frecuente encontrar <code>spring-boot-starter-web</code>. Cuando se incorpora JPA, el POM incluye también el controlador JDBC de la base de datos del proyecto.</p>
+<h2 id="configuración-y-perfiles">Configuración y perfiles<a class="headerlink" href="#configuración-y-perfiles" title="Permanent link">&para;</a></h2>
+<p>Spring Boot carga la configuración general desde <code>src/main/resources</code>. La configuración puede definirse en <code>application.properties</code>, <code>application.yaml</code> o <code>application.yml</code>. Las extensiones <code>.yaml</code> y <code>.yml</code> representan el mismo formato y usan la misma sintaxis.</p>
+<h3 id="la-misma-configuración-en-dos-formatos">La misma configuración en dos formatos<a class="headerlink" href="#la-misma-configuración-en-dos-formatos" title="Permanent link">&para;</a></h3>
+<p><strong>En <code>application.properties</code></strong> cada ajuste ocupa una línea <code>clave=valor</code>. Los puntos indican los niveles de la clave.</p>
+<div class="highlight"><pre><span></span><code><span class="na">spring.application.name</span><span class="o">=</span><span class="s">inventario</span>
+<span class="na">server.port</span><span class="o">=</span><span class="s">8080</span>
+</code></pre></div>
+<p><strong>En <code>application.yaml</code> o <code>application.yml</code></strong> la sangría marca los niveles de la jerarquía. El ejemplo utiliza dos espacios por nivel.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">spring</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">application</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inventario</span>
+<span class="nt">server</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8080</span>
+</code></pre></div>
+<p>La ruta YAML <code>spring → application → name</code> equivale a <code>spring.application.name</code>. Los dos ejemplos configuran la aplicación con el nombre <code>inventario</code> y el puerto <code>8080</code>. Se recomienda utilizar un solo formato de configuración en el proyecto. Si un archivo <code>.properties</code> y uno YAML definen la misma propiedad en la misma ubicación, prevalece <code>.properties</code>.</p>
+<h3 id="configuración-por-perfil">Configuración por perfil<a class="headerlink" href="#configuración-por-perfil" title="Permanent link">&para;</a></h3>
+<p>Los archivos con el nombre del perfil añaden o sobrescriben valores cuando ese perfil está activo. Para que el perfil <code>dev</code> cambie el puerto a <code>8081</code>, basta con uno de los siguientes archivos en <code>src/main/resources</code>.</p>
+<p><strong>En <code>application-dev.properties</code>:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="na">server.port</span><span class="o">=</span><span class="s">8081</span>
+</code></pre></div>
+<p><strong>En <code>application-dev.yaml</code> o <code>application-dev.yml</code>:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nt">server</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8081</span>
+</code></pre></div>
+<p>Con <code>dev</code> activo, el puerto cambia a <code>8081</code> y el nombre sigue siendo <code>inventario</code> porque el perfil solo cambia el puerto. El perfil <code>prod</code> sigue el mismo patrón con <code>application-prod.properties</code>, <code>application-prod.yaml</code> o <code>application-prod.yml</code>. Una variable de entorno como <code>SERVER_PORT</code> tiene prioridad sobre el archivo. El argumento de arranque <code>--server.port=8082</code> tiene prioridad sobre ambos. En producción, las credenciales se proporcionan mediante variables de entorno o el mecanismo de secretos del entorno de despliegue.</p>
+<div class="highlight"><pre><span></span><code>./mvnw<span class="w"> </span>spring-boot:run<span class="w"> </span>-Dspring-boot.run.profiles<span class="o">=</span>dev
+./mvnw<span class="w"> </span>spring-boot:run<span class="w"> </span>-Dspring-boot.run.arguments<span class="o">=</span>--debug
+</code></pre></div>
+<p>El segundo comando genera un informe que indica qué condiciones de autoconfiguración se cumplieron. Ante un fallo de arranque, el registro permite localizar la causa.</p>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Qué comprobar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Puerto ocupado</td>
+<td>Otra aplicación escucha en ese puerto</td>
+</tr>
+<tr>
+<td>Bean de servicio ausente</td>
+<td>Paquete bajo la clase principal, estereotipo e implementación disponibles</td>
+</tr>
+<tr>
+<td>Fallo al configurar <code>DataSource</code></td>
+<td>Driver, URL JDBC y perfil activo</td>
+</tr>
+<tr>
+<td>El JAR arranca con otro JDK que el IDE</td>
+<td>Salida de <code>java -version</code> y <code>./mvnw -version</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
