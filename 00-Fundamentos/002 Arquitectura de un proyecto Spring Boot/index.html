@@ -16,7 +16,7 @@
         <link rel="prev" href="../001%20Qu%C3%A9%20es%20Spring/">
       
       
-        <link rel="next" href="../003%20Capas%20y%20modelo/">
+        <link rel="next" href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/">
       
       
         
@@ -455,14 +455,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../003%20Capas%20y%20modelo/" class="md-nav__link">
+      <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    003 Capas y modelo
+    003 Aplicación de ejemplo
   
 
     
@@ -483,14 +483,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../004%20Beans%20y%20contenedor/" class="md-nav__link">
+      <a href="../004%20Beans/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    004 Beans y contenedor
+    004 Beans
   
 
     
@@ -1697,7 +1697,7 @@
 </tr>
 </tbody>
 </table>
-<p>El <a href="../003%20Capas%20y%20modelo/">capítulo de capas y modelo</a> desarrolla las responsabilidades y muestra cómo se conectan en un ejemplo.</p>
+<p>El <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/">capítulo Aplicación de ejemplo</a> desarrolla las responsabilidades y muestra cómo se conectan en un ejemplo.</p>
 <h2 id="la-clase-principal-y-el-arranque">La clase principal y el arranque<a class="headerlink" href="#la-clase-principal-y-el-arranque" title="Permanent link">&para;</a></h2>
 <p>En el árbol anterior, la clase de entrada es <code>App</code> y está en el paquete raíz <code>es.iesteis.app</code>. La ejecución de Java comienza en su método <code>main</code>. La llamada a <code>SpringApplication.run(App.class, args)</code> inicia Spring Boot, crea el contexto y utiliza los argumentos de la aplicación. La clase generada por Spring Initializr puede tener otro nombre, por ejemplo <code>InventarioApplication</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">es.iesteis.app</span><span class="p">;</span>
@@ -1775,7 +1775,7 @@
 </tr>
 </tbody>
 </table>
-<p>En el proyecto web del catálogo, el starter base y los módulos del <a href="../001%20Qu%C3%A9%20es%20Spring/#spring-core">núcleo de Spring Framework</a>, como <code>spring-core</code>, <code>spring-beans</code> y <code>spring-context</code>, llegan como <strong>dependencias transitivas</strong> de <code>spring-boot-starter-webmvc</code>. El árbol de Maven muestra qué dependencia incorpora cada artefacto.</p>
+<p>En el proyecto web del catálogo, el starter base y los módulos del núcleo de Spring Framework, como <code>spring-core</code>, <code>spring-beans</code> y <code>spring-context</code>, llegan como <strong>dependencias transitivas</strong> de <code>spring-boot-starter-webmvc</code>. El árbol de Maven muestra qué dependencia incorpora cada artefacto.</p>
 <div class="highlight"><pre><span></span><code>./mvnw<span class="w"> </span>dependency:tree
 </code></pre></div>
 <p>En Spring Boot 4, el starter <code>webmvc</code> es el recomendado para proyectos MVC nuevos. En proyectos anteriores es frecuente encontrar <code>spring-boot-starter-web</code>. Cuando se incorpora JPA, el POM incluye también el controlador JDBC de la base de datos del proyecto.</p>

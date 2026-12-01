@@ -10,13 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/003%20Capas%20y%20modelo/">
+        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/003%20Aplicaci%C3%B3n%20de%20ejemplo/">
       
       
         <link rel="prev" href="../002%20Arquitectura%20de%20un%20proyecto%20Spring%20Boot/">
       
       
-        <link rel="next" href="../004%20Beans%20y%20contenedor/">
+        <link rel="next" href="../004%20Beans/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>003 Capas y modelo - Apuntes de Spring Boot</title>
+        <title>003 Aplicación de ejemplo - Apuntes de Spring Boot</title>
       
     
     
@@ -112,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              003 Capas y modelo
+              003 Aplicación de ejemplo
             
           </span>
         </div>
@@ -354,7 +354,7 @@
   <span class="md-ellipsis">
     
   
-    003 Capas y modelo
+    003 Aplicación de ejemplo
   
 
     
@@ -372,7 +372,7 @@
   <span class="md-ellipsis">
     
   
-    003 Capas y modelo
+    003 Aplicación de ejemplo
   
 
     
@@ -532,14 +532,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../004%20Beans%20y%20contenedor/" class="md-nav__link">
+      <a href="../004%20Beans/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    004 Beans y contenedor
+    004 Beans
   
 
     
@@ -1718,9 +1718,9 @@
 
 
 
-  <h1>003 Capas y modelo</h1>
+  <h1>003 Aplicación de ejemplo</h1>
 
-<p><a href="../../">Índice de Spring Boot</a> · <a href="../004%20Beans%20y%20contenedor/">Siguiente: beans y contenedor</a></p>
+<p><a href="../../">Índice de Spring Boot</a> · <a href="../004%20Beans/">Siguiente: Beans</a></p>
 <p>Una aplicación en capas agrupa sus clases por responsabilidades. El nombre del paquete ayuda a localizar cada pieza al leer el proyecto. Las anotaciones de Spring identifican el papel de algunas clases y permiten que se detecten como componentes cuando sus paquetes se escanean.</p>
 <h2 id="el-paquete-controller">El paquete <code>controller</code><a class="headerlink" href="#el-paquete-controller" title="Permanent link">&para;</a></h2>
 <p>El <strong>controlador</strong> es el punto de entrada de una operación. Recibe los datos, delega el trabajo en un servicio y prepara la respuesta. La anotación <strong><code>@Controller</code></strong> identifica una clase de presentación en Spring. El controlador coordina la entrada y la salida. Las decisiones del caso de uso corresponden al servicio.</p>
@@ -1730,7 +1730,7 @@
 <p>El <strong>repositorio</strong> reúne las operaciones con las que se obtienen o guardan datos. Una interfaz puede declarar operaciones como buscar por identificador, mientras que una clase concreta decide dónde y cómo se realiza la búsqueda. La anotación <strong><code>@Repository</code></strong> identifica una implementación de acceso a datos para Spring. Una colección en memoria basta para practicar esa responsabilidad.</p>
 <h2 id="el-paquete-model">El paquete <code>model</code><a class="headerlink" href="#el-paquete-model" title="Permanent link">&para;</a></h2>
 <p>El <strong>modelo</strong> reúne los tipos que representan los conceptos del problema. Una <strong>entidad del modelo</strong> tiene identidad propia. Si cambian sus propiedades, sigue representando el mismo objeto del dominio mientras conserve esa identidad. En este nivel, una entidad del modelo se puede representar con una clase o un record de Java. La anotación de persistencia <code>@Entity</code> se estudiará en el bloque de SQL.</p>
-<p>El paquete indica <strong>dónde está la clase</strong>. La anotación indica <strong>qué papel reconoce Spring</strong>. El <a href="../004%20Beans%20y%20contenedor/">apartado de beans</a> explica cómo incorpora Spring los componentes al contenedor.</p>
+<p>El paquete indica <strong>dónde está la clase</strong>. La anotación indica <strong>qué papel reconoce Spring</strong>. El <a href="../004%20Beans/">apartado de beans</a> explica cómo incorpora Spring los componentes al contenedor.</p>
 <h2 id="otros-paquetes-de-la-arquitectura-básica">Otros paquetes de la arquitectura básica<a class="headerlink" href="#otros-paquetes-de-la-arquitectura-básica" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

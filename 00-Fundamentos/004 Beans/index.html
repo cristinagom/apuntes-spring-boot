@@ -10,10 +10,10 @@
       
       
       
-        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/004%20Beans%20y%20contenedor/">
+        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/004%20Beans/">
       
       
-        <link rel="prev" href="../003%20Capas%20y%20modelo/">
+        <link rel="prev" href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/">
       
       
         <link rel="next" href="../005%20Inyecci%C3%B3n%20de%20dependencias/">
@@ -27,7 +27,7 @@
     
     
       
-        <title>004 Beans y contenedor - Apuntes de Spring Boot</title>
+        <title>004 Beans - Apuntes de Spring Boot</title>
       
     
     
@@ -112,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              004 Beans y contenedor
+              004 Beans
             
           </span>
         </div>
@@ -340,14 +340,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../003%20Capas%20y%20modelo/" class="md-nav__link">
+      <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    003 Capas y modelo
+    003 Aplicación de ejemplo
   
 
     
@@ -382,7 +382,7 @@
   <span class="md-ellipsis">
     
   
-    004 Beans y contenedor
+    004 Beans
   
 
     
@@ -400,7 +400,7 @@
   <span class="md-ellipsis">
     
   
-    004 Beans y contenedor
+    004 Beans
   
 
     
@@ -1520,11 +1520,11 @@
 
 
 
-  <h1>004 Beans y contenedor</h1>
+  <h1>004 Beans</h1>
 
-<p><a href="../../">Índice de Spring Boot</a> · <a href="../003%20Capas%20y%20modelo/">Anterior: capas y modelo</a> · <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/">Siguiente: inyección de dependencias</a></p>
+<p><a href="../../">Índice de Spring Boot</a> · <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/">Anterior: Aplicación de ejemplo</a> · <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/">Siguiente: inyección de dependencias</a></p>
 <p>Un <strong>bean</strong> es un objeto que gestiona el contenedor de Spring. Una clase describe cómo es un objeto. El contenedor, representado habitualmente por un <code>ApplicationContext</code>, registra cómo crear los beans y se ocupa de su creación, configuración y ciclo de vida.</p>
-<p>En el <a href="../003%20Capas%20y%20modelo/">catálogo en memoria</a>, el servicio y el repositorio son colaboradores de la aplicación. Sus instancias pueden registrarse como beans. Los productos del catálogo son datos. Cada instancia de <code>Producto</code> se crea según las necesidades del catálogo.</p>
+<p>En el <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/">catálogo en memoria</a>, el servicio y el repositorio son colaboradores de la aplicación. Sus instancias pueden registrarse como beans. Los productos del catálogo son datos. Cada instancia de <code>Producto</code> se crea según las necesidades del catálogo.</p>
 <pre class="mermaid"><code>flowchart LR
     Clases["Clases detectadas&lt;br/&gt;por el escaneo"] --&gt; Contexto
     Config["Métodos @Bean&lt;br/&gt;de configuración"] --&gt; Contexto

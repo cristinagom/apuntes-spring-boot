@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/005%20Inyecci%C3%B3n%20de%20dependencias/">
       
       
-        <link rel="prev" href="../004%20Beans%20y%20contenedor/">
+        <link rel="prev" href="../004%20Beans/">
       
       
         <link rel="next" href="../006%20DTO%20y%20mapeadores/">
@@ -340,14 +340,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../003%20Capas%20y%20modelo/" class="md-nav__link">
+      <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    003 Capas y modelo
+    003 Aplicación de ejemplo
   
 
     
@@ -368,14 +368,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../004%20Beans%20y%20contenedor/" class="md-nav__link">
+      <a href="../004%20Beans/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    004 Beans y contenedor
+    004 Beans
   
 
     
@@ -1544,8 +1544,8 @@
 
   <h1>005 Inyección de dependencias</h1>
 
-<p><a href="../../">Índice de Spring Boot</a> · <a href="../004%20Beans%20y%20contenedor/">Anterior: beans y contenedor</a></p>
-<p>En el <a href="../003%20Capas%20y%20modelo/">catálogo en memoria</a>, <code>ProductoService</code> necesita un objeto que implemente <code>ProductoRepository</code>. Esa necesidad se declara en el constructor. El servicio guarda el repositorio que recibe y lo utiliza para consultar productos.</p>
+<p><a href="../../">Índice de Spring Boot</a> · <a href="../004%20Beans/">Anterior: Beans</a></p>
+<p>En el <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/">catálogo en memoria</a>, <code>ProductoService</code> necesita un objeto que implemente <code>ProductoRepository</code>. Esa necesidad se declara en el constructor. El servicio guarda el repositorio que recibe y lo utiliza para consultar productos.</p>
 <ul>
 <li><strong>Inyección de dependencias (DI).</strong> Un objeto recibe desde fuera los colaboradores que necesita. En este ejemplo, el repositorio se pasa al constructor del servicio.</li>
 <li><strong>Inversión de control (IoC).</strong> El control sobre la creación y conexión de los componentes se delega al contenedor de Spring. El contenedor elige los beans y los pasa a los constructores.</li>
@@ -1559,7 +1559,7 @@
     end</code></pre>
 <p>En los dos casos la lógica del catálogo es la misma. Lo que cambia es <strong>quién suministra las dependencias</strong>.</p>
 <h2 id="primero-con-java">Primero con Java<a class="headerlink" href="#primero-con-java" title="Permanent link">&para;</a></h2>
-<p>Esta clase puede ejecutarse junto con las clases de <a href="../003%20Capas%20y%20modelo/">Capas y modelo</a>. El método <code>main</code> conecta los objetos por orden y llama al controlador.</p>
+<p>Esta clase puede ejecutarse junto con las clases de <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/">Aplicación de ejemplo</a>. El método <code>main</code> conecta los objetos por orden y llama al controlador.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">es.iesteis.catalogo</span><span class="p">;</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">es.iesteis.catalogo.controller.ProductoController</span><span class="p">;</span>

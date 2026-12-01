@@ -351,49 +351,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#spring-core" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Spring Core
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Spring Core">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#piezas-del-ecosistema-que-utiliza-el-temario" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Piezas del ecosistema que utiliza el temario
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#qué-es-spring-boot" class="md-nav__link">
     <span class="md-ellipsis">
       
         ¿Qué es Spring Boot?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#qué-añade-spring-boot" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ¿Qué añade Spring Boot?
       
     </span>
   </a>
@@ -472,14 +433,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../003%20Capas%20y%20modelo/" class="md-nav__link">
+      <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    003 Capas y modelo
+    003 Aplicación de ejemplo
   
 
     
@@ -500,14 +461,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../004%20Beans%20y%20contenedor/" class="md-nav__link">
+      <a href="../004%20Beans/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    004 Beans y contenedor
+    004 Beans
   
 
     
@@ -1560,49 +1521,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#spring-core" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Spring Core
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Spring Core">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#piezas-del-ecosistema-que-utiliza-el-temario" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Piezas del ecosistema que utiliza el temario
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#qué-es-spring-boot" class="md-nav__link">
     <span class="md-ellipsis">
       
         ¿Qué es Spring Boot?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#qué-añade-spring-boot" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ¿Qué añade Spring Boot?
       
     </span>
   </a>
@@ -1658,90 +1580,23 @@
 
 <p><a href="../../">Índice de Spring Boot</a> · <a href="../002%20Arquitectura%20de%20un%20proyecto%20Spring%20Boot/">Siguiente: anatomía y configuración</a></p>
 <h2 id="qué-es-spring-framework">¿Qué es Spring Framework?<a class="headerlink" href="#qué-es-spring-framework" title="Permanent link">&para;</a></h2>
-<p><strong>Spring Framework</strong> es un framework de código abierto para desarrollar aplicaciones en la plataforma Java. Proporciona un contenedor para gestionar componentes y módulos para tareas como atender peticiones HTTP, acceder a datos, gestionar transacciones y realizar pruebas.</p>
-<h2 id="spring-core">Spring Core<a class="headerlink" href="#spring-core" title="Permanent link">&para;</a></h2>
-<p>En estos apuntes, <strong>Spring Core</strong> se refiere al núcleo de Spring Framework y a su contenedor de componentes. El artefacto <code>spring-core</code> aporta utilidades internas. El contenedor se apoya también en <code>spring-beans</code> y <code>spring-context</code>. El <code>ApplicationContext</code> reúne la configuración y gestiona los componentes de la aplicación, llamados <a href="../004%20Beans%20y%20contenedor/">beans</a>.</p>
-<p>La <strong>inversión de control</strong> consiste en delegar en el contenedor la creación y la conexión de esos componentes. La <strong>inyección de dependencias</strong> es el mecanismo que permite suministrarles sus colaboradores. En el catálogo, el contenedor entrega el servicio al controlador a través de su constructor.</p>
-<h3 id="piezas-del-ecosistema-que-utiliza-el-temario">Piezas del ecosistema que utiliza el temario<a class="headerlink" href="#piezas-del-ecosistema-que-utiliza-el-temario" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Necesidad</th>
-<th>Tecnología</th>
-<th>Papel en la aplicación</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Atender peticiones web</td>
-<td><a href="../../01-Web/010%20Spring%20MVC%20y%20datos%20de%20la%20petici%C3%B3n/">Spring MVC</a></td>
-<td>Dirige las peticiones HTTP al controlador y permite devolver vistas HTML o datos de una API REST. Forma parte de Spring Framework.</td>
-</tr>
-<tr>
-<td>Guardar y consultar datos</td>
-<td><a href="../../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL/">Spring Data JPA</a> y <a href="../../04-NoSQL/041%20MongoDB%20con%20Spring%20Data/">Spring Data MongoDB</a></td>
-<td>Proporcionan repositorios para una base relacional y una base documental, respectivamente. Son proyectos de Spring Data.</td>
-</tr>
-<tr>
-<td>Aplicar autenticación y autorización</td>
-<td><a href="../../06-Ampliaciones/061%20Spring%20Security%20y%20GraphQL/">Spring Security</a></td>
-<td>Permite identificar a los usuarios y controlar el acceso a las operaciones.</td>
-</tr>
-<tr>
-<td>Comprobar el comportamiento</td>
-<td><a href="../../03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC/">Soporte de pruebas de Spring y Spring Boot</a></td>
-<td>Permite probar los controladores y ejecutar pruebas que cargan componentes de la aplicación.</td>
-</tr>
-</tbody>
-</table>
-<p>El término <strong>DAO</strong> (<em>Data Access Object</em>) designa un patrón para encapsular el acceso a datos. En el catálogo, esa responsabilidad recae en la <a href="../003%20Capas%20y%20modelo/">capa de repositorios</a>. Al incorporar una base de datos, Spring Data puede generar la implementación de las interfaces de repositorio que declara la aplicación.</p>
-<p><strong>Spring AOP</strong> sigue formando parte de Spring Framework. Por ejemplo, con la configuración habitual por proxies, Spring puede iniciar y cerrar una transacción al invocar un método anotado con <code>@Transactional</code> desde otro componente. El catálogo puede usar esa anotación sin tener que escribir aspectos propios.</p>
-<pre class="mermaid"><code>flowchart TD
-    Boot["Spring Boot&lt;br/&gt;Arranque y autoconfiguración"] --&gt; Core["Contenedor de Spring Framework&lt;br/&gt;Beans e inyección"]
-    Core --&gt; Controlador["Controlador&lt;br/&gt;Spring MVC"]
-    Core --&gt; Servicio["Servicio&lt;br/&gt;Reglas del catálogo"]
-    Core --&gt; Repositorio["Repositorio&lt;br/&gt;Spring Data al añadir persistencia"]
-    Controlador --&gt; Servicio
-    Servicio --&gt; Repositorio</code></pre>
+<p><strong>Spring</strong> es un ecosistema de proyectos para desarrollar aplicaciones en Java. Su base es <strong>Spring Framework</strong>, un framework de código abierto que ofrece soporte para tareas habituales como atender peticiones web, acceder a bases de datos y realizar pruebas. Así podemos dedicar más tiempo al código que resuelve el problema de nuestra aplicación. <a href="https://spring.io/projects/spring-framework/">Spring Framework</a></p>
+<p><strong>Características principales</strong></p>
+<ul>
+<li>Spring se encarga de la <strong>gestión de componentes</strong> como controladores y servicios. A esos objetos se les llama <strong>beans</strong>. <a href="../004%20Beans/">Beans</a></li>
+<li>Con la <strong>inyección de dependencias</strong>, una clase declara qué objetos necesita y Spring se los proporciona. Por ejemplo, en la aplicación de saludos el controlador recibe de Spring el servicio que prepara <code>Hola Leia</code>. <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/">Inyección de dependencias</a></li>
+<li>Su <strong>diseño modular</strong> permite usar las piezas que necesite el proyecto. Por ejemplo, Spring MVC atiende peticiones HTTP, el soporte de acceso a datos ayuda a trabajar con bases de datos y las herramientas de pruebas permiten comprobar el funcionamiento de la aplicación.</li>
+</ul>
 <h2 id="qué-es-spring-boot">¿Qué es Spring Boot?<a class="headerlink" href="#qué-es-spring-boot" title="Permanent link">&para;</a></h2>
-<p><strong>Spring Boot</strong> se apoya en Spring Framework y simplifica la configuración, el arranque y el empaquetado. Una aplicación web del catálogo se puede distribuir como un JAR ejecutable. Con el starter de Spring MVC, Tomcat se incorpora por defecto y arranca con la aplicación al ejecutar <code>java -jar</code>. Una aplicación de consola también puede usar Spring Boot y ejecutarse sin servidor HTTP.</p>
-<h2 id="qué-añade-spring-boot">¿Qué añade Spring Boot?<a class="headerlink" href="#qué-añade-spring-boot" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Pieza</th>
-<th>Función en el proyecto</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Starters</td>
-<td>Agrupan las dependencias de una función.</td>
-</tr>
-<tr>
-<td>Autoconfiguración</td>
-<td>Prepara componentes según las dependencias, las propiedades y los beans disponibles.</td>
-</tr>
-<tr>
-<td>Valores por defecto</td>
-<td>Dan un punto de partida. La configuración permite cambiar valores como el puerto.</td>
-</tr>
-<tr>
-<td>Servidor embebido</td>
-<td>El proyecto web inicia Tomcat junto con la aplicación.</td>
-</tr>
-<tr>
-<td>Actuator y soporte de pruebas</td>
-<td>Actuator permite consultar el estado de la aplicación. Las herramientas de prueba permiten verificar su comportamiento.</td>
-</tr>
-</tbody>
-</table>
-<p>Es muy sencillo crear aplicaciones de Spring Boot desde cero usando la web <a href="https://start.spring.io/">Spring Initializr</a>. La herramienta genera un ZIP con la estructura inicial del proyecto y el POM configurado según los metadatos y las dependencias seleccionadas. IntelliJ también permite generar un proyecto con Spring Initializr.</p>
-<p>Una vez descomprimido el ZIP, el proyecto se abre en el IDE. Los comandos se ejecutan desde la raíz y sirven para comprobar que la terminal y Maven utilizan el JDK previsto y para arrancar la aplicación. En Windows, el script equivalente es <code>mvnw.cmd</code>.</p>
-<div class="highlight"><pre><span></span><code>java<span class="w"> </span>-version
-./mvnw<span class="w"> </span>-version
-./mvnw<span class="w"> </span>spring-boot:run
-</code></pre></div>
+<p><strong>Spring Boot</strong> es un proyecto que se apoya en Spring Framework y simplifica la creación, configuración y ejecución de sus aplicaciones. <a href="https://spring.io/projects/spring-boot/">Spring Boot</a></p>
+<p><strong>Características principales</strong></p>
+<ul>
+<li>Los <strong>starters</strong> agrupan las dependencias necesarias para una tarea, como crear una aplicación web.</li>
+<li>La <strong>autoconfiguración</strong> prepara parte de la aplicación a partir de las dependencias disponibles. Spring Boot ofrece valores por defecto que se pueden cambiar, como el puerto del servidor.</li>
+<li>Las aplicaciones web pueden usar un <strong>servidor embebido</strong>. En el proyecto de saludos, Tomcat se inicia al arrancar la aplicación.</li>
+<li>El <strong>JAR ejecutable</strong> permite empaquetar la aplicación con sus dependencias y arrancarla con <code>java -jar</code>.</li>
+</ul>
+<p>Para generar un proyecto desde cero, podemos elegir las dependencias y descargar un ZIP con el proyecto inicial. <a href="https://start.spring.io/">Spring Initializr</a></p>
 <h2 id="nuestro-primer-proyecto-spring-boot">Nuestro primer proyecto Spring Boot<a class="headerlink" href="#nuestro-primer-proyecto-spring-boot" title="Permanent link">&para;</a></h2>
 <p>La <a href="https://github.com/cristinagom/spring-boot-saludos">aplicación de ejemplo Spring Boot Saludos</a> usa <strong>Spring Boot 4.2.0 y Java 25</strong>. El repositorio incluye Maven Wrapper. Desde la raíz se inicia con <code>./mvnw spring-boot:run</code> y se comprueban las siguientes rutas en el navegador.</p>
 <table>
