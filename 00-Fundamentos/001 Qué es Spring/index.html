@@ -348,10 +348,20 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="¿Qué es Spring Framework?">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qué-es-spring-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es Spring Boot?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#piezas-del-ecosistema-que-utiliza-el-temario" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -361,28 +371,12 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#otros-módulos-y-proyectos-de-spring-fuera-del-temario" class="md-nav__link">
     <span class="md-ellipsis">
       
         Otros módulos y proyectos de Spring fuera del temario
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#qué-es-spring-boot" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ¿Qué es Spring Boot?
       
     </span>
   </a>
@@ -1546,10 +1540,20 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="¿Qué es Spring Framework?">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qué-es-spring-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es Spring Boot?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#piezas-del-ecosistema-que-utiliza-el-temario" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1559,28 +1563,12 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#otros-módulos-y-proyectos-de-spring-fuera-del-temario" class="md-nav__link">
     <span class="md-ellipsis">
       
         Otros módulos y proyectos de Spring fuera del temario
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#qué-es-spring-boot" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ¿Qué es Spring Boot?
       
     </span>
   </a>
@@ -1643,7 +1631,17 @@
 <li>Con la <strong>inyección de dependencias</strong>, una clase declara qué objetos necesita y Spring se los proporciona. Por ejemplo, en la aplicación de saludos el controlador recibe de Spring el servicio que prepara <code>Hola Leia</code>. <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/">Inyección de dependencias</a></li>
 <li>Su <strong>diseño modular</strong> permite usar las piezas que necesite el proyecto. Por ejemplo, Spring MVC atiende peticiones HTTP, el soporte de acceso a datos ayuda a trabajar con bases de datos y las herramientas de pruebas permiten comprobar el funcionamiento de la aplicación.</li>
 </ul>
-<h3 id="piezas-del-ecosistema-que-utiliza-el-temario">Piezas del ecosistema que utiliza el temario<a class="headerlink" href="#piezas-del-ecosistema-que-utiliza-el-temario" title="Permanent link">&para;</a></h3>
+<h2 id="qué-es-spring-boot">¿Qué es Spring Boot?<a class="headerlink" href="#qué-es-spring-boot" title="Permanent link">&para;</a></h2>
+<p><strong>Spring Boot</strong> es un proyecto que se apoya en Spring Framework y simplifica la creación, configuración y ejecución de sus aplicaciones. <a href="https://spring.io/projects/spring-boot/">Spring Boot</a></p>
+<p><strong>Características principales</strong></p>
+<ul>
+<li>Los <strong>starters</strong> agrupan las dependencias necesarias para una tarea, como crear una aplicación web.</li>
+<li>La <strong>autoconfiguración</strong> prepara parte de la aplicación a partir de las dependencias disponibles. Spring Boot ofrece valores por defecto que se pueden cambiar, como el puerto del servidor.</li>
+<li>Las aplicaciones web pueden usar un <strong>servidor embebido</strong>. En el proyecto de saludos, Tomcat se inicia al arrancar la aplicación.</li>
+<li>El <strong>JAR ejecutable</strong> permite empaquetar la aplicación con sus dependencias y arrancarla con <code>java -jar</code>.</li>
+</ul>
+<p>Para generar un proyecto desde cero, podemos elegir las dependencias y descargar un ZIP con el proyecto inicial. <a href="https://start.spring.io/">Spring Initializr</a></p>
+<h2 id="piezas-del-ecosistema-que-utiliza-el-temario">Piezas del ecosistema que utiliza el temario<a class="headerlink" href="#piezas-del-ecosistema-que-utiliza-el-temario" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1675,7 +1673,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="otros-módulos-y-proyectos-de-spring-fuera-del-temario">Otros módulos y proyectos de Spring fuera del temario<a class="headerlink" href="#otros-módulos-y-proyectos-de-spring-fuera-del-temario" title="Permanent link">&para;</a></h3>
+<h2 id="otros-módulos-y-proyectos-de-spring-fuera-del-temario">Otros módulos y proyectos de Spring fuera del temario<a class="headerlink" href="#otros-módulos-y-proyectos-de-spring-fuera-del-temario" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Spring WebFlux</strong> es el módulo de Spring Framework para desarrollar aplicaciones web reactivas. Una API puede usarlo para consultar servicios externos mediante operaciones de entrada y salida no bloqueantes. <a href="https://docs.spring.io/spring-framework/reference/web/webflux.html">Documentación de Spring WebFlux</a></li>
 <li><strong>Spring Batch</strong> permite procesar grandes volúmenes de datos por lotes. Por ejemplo, podemos importar miles de productos y reanudar la importación si se interrumpe. <a href="https://spring.io/projects/spring-batch/">Documentación de Spring Batch</a></li>
@@ -1684,16 +1682,6 @@
 <li><strong>Spring Modulith</strong> ayuda a organizar una aplicación Spring Boot en módulos, como catálogo, pedidos e inventario, y permite comprobar las dependencias entre ellos. <a href="https://spring.io/projects/spring-modulith/">Documentación de Spring Modulith</a></li>
 <li><strong>Spring AI</strong> integra modelos de inteligencia artificial en aplicaciones Java. Por ejemplo, permite crear un asistente que busque información en los manuales de productos y la use para responder preguntas. <a href="https://docs.spring.io/spring-ai/reference/">Documentación de Spring AI</a></li>
 </ul>
-<h2 id="qué-es-spring-boot">¿Qué es Spring Boot?<a class="headerlink" href="#qué-es-spring-boot" title="Permanent link">&para;</a></h2>
-<p><strong>Spring Boot</strong> es un proyecto que se apoya en Spring Framework y simplifica la creación, configuración y ejecución de sus aplicaciones. <a href="https://spring.io/projects/spring-boot/">Spring Boot</a></p>
-<p><strong>Características principales</strong></p>
-<ul>
-<li>Los <strong>starters</strong> agrupan las dependencias necesarias para una tarea, como crear una aplicación web.</li>
-<li>La <strong>autoconfiguración</strong> prepara parte de la aplicación a partir de las dependencias disponibles. Spring Boot ofrece valores por defecto que se pueden cambiar, como el puerto del servidor.</li>
-<li>Las aplicaciones web pueden usar un <strong>servidor embebido</strong>. En el proyecto de saludos, Tomcat se inicia al arrancar la aplicación.</li>
-<li>El <strong>JAR ejecutable</strong> permite empaquetar la aplicación con sus dependencias y arrancarla con <code>java -jar</code>.</li>
-</ul>
-<p>Para generar un proyecto desde cero, podemos elegir las dependencias y descargar un ZIP con el proyecto inicial. <a href="https://start.spring.io/">Spring Initializr</a></p>
 <h2 id="nuestro-primer-proyecto-spring-boot">Nuestro primer proyecto Spring Boot<a class="headerlink" href="#nuestro-primer-proyecto-spring-boot" title="Permanent link">&para;</a></h2>
 <p>La <a href="https://github.com/cristinagom/spring-boot-saludos">aplicación de ejemplo Spring Boot Saludos</a> usa <strong>Spring Boot 4.2.0 y Java 25</strong>. El repositorio incluye Maven Wrapper. Desde la raíz se inicia con <code>./mvnw spring-boot:run</code> y se comprueban las siguientes rutas en el navegador.</p>
 <table>
