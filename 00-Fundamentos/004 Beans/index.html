@@ -1574,7 +1574,7 @@
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ProductoRepositoryMemoria</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Este método es una alternativa al escaneo de <code>ProductoRepositoryMemoria</code>. En la práctica siguiente se usa el escaneo para las tres clases.</p>
+<p>Este método es una alternativa al escaneo de <code>ProductoRepositoryMemoria</code>.</p>
 <h2 id="cuántas-instancias-gestiona-spring">Cuántas instancias gestiona Spring<a class="headerlink" href="#cuántas-instancias-gestiona-spring" title="Permanent link">&para;</a></h2>
 <p>El ámbito habitual es <strong>singleton</strong>. El contenedor comparte una instancia por definición de bean. Por ejemplo, el mismo servicio puede atender varias consultas. Los datos temporales de cada consulta permanecen en variables locales o en parámetros.</p>
 <p><strong>Actividad.</strong> La expresión <code>new Producto(2L, "Lápiz", 10)</code> crea un objeto. ¿Por qué ese objeto no pasa automáticamente al contenedor? ¿Qué diferencia hay con el valor que devuelve un método <code>@Bean</code>?</p>
