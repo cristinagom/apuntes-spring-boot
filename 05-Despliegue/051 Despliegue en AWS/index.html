@@ -1570,13 +1570,7 @@ curl<span class="w"> </span>-i<span class="w"> </span>http://localhost:5000/salu
 <span class="na">spring.jpa.hibernate.ddl-auto</span><span class="o">=</span><span class="s">validate</span>
 <span class="na">spring.jpa.open-in-view</span><span class="o">=</span><span class="s">false</span>
 </code></pre></div>
-<p>Aplica la migración inicial en PostgreSQL antes del arranque. Para la entidad del capítulo de JPA, el esquema mínimo es el siguiente.</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">productos</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
-<span class="w">    </span><span class="n">nombre</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">150</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
-<span class="w">    </span><span class="n">marca</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
-<span class="p">);</span>
-</code></pre></div>
+<p>Al arrancar el catálogo con el perfil <code>prod</code>, Spring Boot ejecuta Flyway sobre la base de PostgreSQL configurada. Flyway aplica las migraciones pendientes del proyecto y después Hibernate valida el esquema. <a href="../../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL/#migraciones-de-base-de-datos-con-flyway">Migraciones de base de datos con Flyway</a></p>
 <p>Establece <code>SPRING_PROFILES_ACTIVE=prod</code> en el entorno. Verifica que el catálogo conserva un registro de prueba al volver a desplegar. La actividad se puede evaluar con el estado HTTP observado, la versión publicada, una línea pertinente del registro y la comprobación de los datos persistidos.</p>
 <p>Termina el entorno al finalizar la práctica y revisa los recursos que creaste, incluida la base si era exclusiva del ejercicio. Elastic Beanstalk no tiene tarifa propia, pero los recursos asociados pueden facturarse mientras existan.</p>
 <p><a href="../052%20Docker%20con%20Spring%20Boot/">Práctica complementaria: Docker con Spring Boot</a>.</p>

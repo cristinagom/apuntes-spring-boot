@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#entidad" class="md-skip">
+        <a href="#migraciones-de-base-de-datos-con-flyway" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -812,6 +812,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#migraciones-de-base-de-datos-con-flyway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migraciones de base de datos con Flyway
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Migraciones de base de datos con Flyway">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#integración-con-spring-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integración con Spring Boot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probar-una-migración-nueva-en-el-catálogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Probar una migración nueva en el catálogo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#entidad" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1504,6 +1543,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#migraciones-de-base-de-datos-con-flyway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migraciones de base de datos con Flyway
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Migraciones de base de datos con Flyway">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#integración-con-spring-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integración con Spring Boot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#probar-una-migración-nueva-en-el-catálogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Probar una migración nueva en el catálogo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#entidad" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1568,14 +1646,30 @@
 
 <p><a href="../../">Índice de Spring Boot</a> · <a href="../../03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC/">Siguiente: pruebas</a></p>
 <p><strong>Jakarta Persistence</strong> define cómo se mapean objetos a una base relacional. <strong>Hibernate</strong> implementa esa especificación y genera SQL. <strong>Spring Data JPA</strong> crea implementaciones para nuestras interfaces de repositorio a partir de las APIs de JPA. Sigue siendo útil mirar las tablas, las claves y el SQL que se ejecuta.</p>
-<p>Añade el starter Data JPA y H2 según <a href="../../00-Fundamentos/002%20Arquitectura%20de%20un%20proyecto%20Spring%20Boot/">el capítulo de Maven</a>. En <code>application-dev.properties</code> configura una base temporal para clase.</p>
-<div class="highlight"><pre><span></span><code><span class="na">spring.datasource.url</span><span class="o">=</span><span class="s">jdbc:h2:mem:inventario;DB_CLOSE_DELAY=-1</span>
-<span class="na">spring.datasource.username</span><span class="o">=</span><span class="s">sa</span>
-<span class="na">spring.jpa.hibernate.ddl-auto</span><span class="o">=</span><span class="s">create-drop</span>
-<span class="na">spring.jpa.show-sql</span><span class="o">=</span><span class="s">true</span>
-<span class="na">spring.jpa.open-in-view</span><span class="o">=</span><span class="s">false</span>
+<p>El catálogo usa Spring Data JPA para acceder a la base de datos. Para las prácticas, el perfil <code>dev</code> trabaja con H2 en memoria y los datos desaparecen al detener la aplicación. Flyway prepara el esquema al arrancar. <a href="../../00-Fundamentos/002%20Arquitectura%20de%20un%20proyecto%20Spring%20Boot/#configuración-y-perfiles">Configuración y perfiles</a></p>
+<h2 id="migraciones-de-base-de-datos-con-flyway">Migraciones de base de datos con Flyway<a class="headerlink" href="#migraciones-de-base-de-datos-con-flyway" title="Permanent link">&para;</a></h2>
+<p><strong>Flyway</strong> aplica cambios a la estructura o a los datos de una base. Cada cambio, como crear una tabla o añadir un índice, se escribe en un fichero SQL numerado que se guarda en Git junto con la aplicación. Flyway ejecuta las migraciones pendientes por orden de versión y registra las aplicadas en la tabla <code>flyway_schema_history</code>. En una base persistente, esa tabla permite continuar desde la última versión al arrancar de nuevo. <a href="https://documentation.red-gate.com/flyway/flyway-concepts/migrations/versioned-migrations">Migraciones versionadas de Flyway</a></p>
+<h3 id="integración-con-spring-boot">Integración con Spring Boot<a class="headerlink" href="#integración-con-spring-boot" title="Permanent link">&para;</a></h3>
+<p>En Spring Boot 4, declara el starter en el <code>pom.xml</code> para que las migraciones se ejecuten al arrancar. Con PostgreSQL, añade también <code>org.flywaydb:flyway-database-postgresql</code> y el controlador JDBC de PostgreSQL. <a href="https://docs.spring.io/spring-boot/how-to/data-initialization.html">Migraciones al arrancar con Spring Boot</a></p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;dependency&gt;</span>
+<span class="w">    </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-starter-flyway<span class="nt">&lt;/artifactId&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
 </code></pre></div>
-<p>Activa el perfil <code>dev</code> con el comando del capítulo de configuración. Los datos de esa base desaparecen al acabar el proceso. Para una base persistente, crea el esquema mediante migraciones, por ejemplo Flyway, y usa <code>ddl-auto=validate</code> para comprobarlo. <code>create</code> y <code>create-drop</code> recrean tablas y se reservan para bases desechables.</p>
+<p>Spring Boot usa la conexión configurada en <code>spring.datasource</code> y busca los scripts en <code>src/main/resources/db/migration</code> por defecto. Un nombre como <code>V1__crear_catalogo.sql</code> indica la versión <code>1</code> seguida de dos guiones bajos y una descripción. Esta es la primera tabla que crea la migración inicial del catálogo. <a href="https://github.com/cristinagom/catalogo-productos/blob/main/catalogo/src/main/resources/db/migration/V1__crear_catalogo.sql">SQL completo de la migración V1</a></p>
+<div class="highlight"><pre><span></span><code><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">productos</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">generated</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="k">identity</span><span class="w"> </span><span class="k">primary</span><span class="w"> </span><span class="k">key</span><span class="p">,</span>
+<span class="w">    </span><span class="n">nombre</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">150</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">marca</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span>
+<span class="p">);</span>
+</code></pre></div>
+<p>En <code>application.yaml</code>, la propiedad <code>spring.jpa.hibernate.ddl-auto</code> vale <code>validate</code>. Una vez que Flyway termina, Hibernate comprueba que las tablas coinciden con lo que esperan las entidades JPA.</p>
+<h3 id="probar-una-migración-nueva-en-el-catálogo">Probar una migración nueva en el catálogo<a class="headerlink" href="#probar-una-migración-nueva-en-el-catálogo" title="Permanent link">&para;</a></h3>
+<p>Con el perfil <code>dev</code>, <code>application-dev.yaml</code> añade <code>classpath:db/demo</code> a las ubicaciones de Flyway. Allí está <code>V2__datos_de_clase.sql</code>, que inserta tres productos de ejemplo en H2. Con <code>prod</code>, Flyway aplica en PostgreSQL los scripts de <code>db/migration</code>.</p>
+<p>Para practicar, guarda este SQL en <code>catalogo/src/main/resources/db/migration/V3__indice_productos_marca.sql</code>. La versión <code>2</code> ya está reservada para los datos de clase.</p>
+<div class="highlight"><pre><span></span><code><span class="k">create</span><span class="w"> </span><span class="k">index</span><span class="w"> </span><span class="n">idx_productos_marca</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">productos</span><span class="w"> </span><span class="p">(</span><span class="n">marca</span><span class="p">);</span>
+</code></pre></div>
+<p>Arranca desde la raíz del repositorio con <code>./mvnw -pl catalogo spring-boot:run -Dspring-boot.run.profiles=dev</code>. Busca en el registro las migraciones <code>V1</code>, <code>V2</code> y <code>V3</code>. Para modificar un esquema que ya está desplegado, añade una versión nueva como en este ejercicio. Flyway guarda una suma de comprobación de cada script aplicado y valida que su contenido siga coincidiendo con el registrado. <a href="https://documentation.red-gate.com/flyway/flyway-concepts/migrations/flyway-schema-history-table">Historial de migraciones de Flyway</a></p>
 <h2 id="entidad">Entidad<a class="headerlink" href="#entidad" title="Permanent link">&para;</a></h2>
 <p>Guarda la clase en <code>es.iesteis.inventario.model</code>. El constructor protected sin argumentos permite a JPA reconstruir instancias. Al indicar el nombre de la tabla, podemos relacionar de forma directa el código con el SQL.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">es.iesteis.inventario.model</span><span class="p">;</span>
