@@ -38,7 +38,7 @@ ProductoRepository productos() {
 }
 ```
 
-Este método es una alternativa al escaneo de `ProductoRepositoryMemoria`. En la práctica siguiente se usa el escaneo para las tres clases.
+Este método es una alternativa al escaneo de `ProductoRepositoryMemoria`.
 
 ## Cuántas instancias gestiona Spring
 
