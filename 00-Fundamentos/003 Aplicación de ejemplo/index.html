@@ -1774,7 +1774,7 @@
     M -. "Producto: Cuaderno, 3 unidades" .-&gt; R
     R -. "Producto encontrado" .-&gt; S
     S -. "3 unidades" .-&gt; C</code></pre>
-<p>El ejemplo empieza con clases Java para que se pueda seguir la llamada entre capas. En el <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/#después-con-spring">apartado de inyección</a> se añaden las anotaciones y se ejecuta el mismo caso desde Spring.</p>
+<p>Los fragmentos muestran las anotaciones de Spring que usa el proyecto del catálogo. En el <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/#después-con-spring">apartado de inyección</a> se ejecuta la consulta con estas mismas clases.</p>
 <h2 id="el-modelo">El modelo<a class="headerlink" href="#el-modelo" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">es.iesteis.catalogo.model</span><span class="p">;</span>
 
@@ -1796,7 +1796,9 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">es.iesteis.catalogo.model.Producto</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Optional</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.stereotype.Repository</span><span class="p">;</span>
 
+<span class="nd">@Repository</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ProductoRepositoryMemoria</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">ProductoRepository</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">Long</span><span class="p">,</span><span class="w"> </span><span class="n">Producto</span><span class="o">&gt;</span><span class="w"> </span><span class="n">productos</span><span class="w"> </span><span class="o">=</span>
 <span class="w">        </span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">1L</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Producto</span><span class="p">(</span><span class="mi">1L</span><span class="p">,</span><span class="w"> </span><span class="s">"Cuaderno"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">));</span>
@@ -1813,7 +1815,9 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">es.iesteis.catalogo.model.Producto</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">es.iesteis.catalogo.repository.ProductoRepository</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.stereotype.Service</span><span class="p">;</span>
 
+<span class="nd">@Service</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ProductoService</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ProductoRepository</span><span class="w"> </span><span class="n">repositorio</span><span class="p">;</span>
 
@@ -1833,7 +1837,9 @@
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">es.iesteis.catalogo.controller</span><span class="p">;</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">es.iesteis.catalogo.service.ProductoService</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.stereotype.Controller</span><span class="p">;</span>
 
+<span class="nd">@Controller</span>
 <span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ProductoController</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ProductoService</span><span class="w"> </span><span class="n">servicio</span><span class="p">;</span>
 

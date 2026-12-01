@@ -1578,8 +1578,7 @@
 </code></pre></div>
 <p>El resultado es <code>Unidades disponibles: 3</code>. El servicio conoce el contrato <code>ProductoRepository</code>. Si se sustituye el repositorio por otro que simule un producto con cero unidades, la misma clase permite probar ese caso.</p>
 <h2 id="después-con-spring">Después con Spring<a class="headerlink" href="#después-con-spring" title="Permanent link">&para;</a></h2>
-<p>Para ejecutar la misma consulta a través de Spring, se añade <code>@Repository</code> a la clase concreta del repositorio, <code>@Service</code> a <code>ProductoService</code> y <code>@Controller</code> a <code>ProductoController</code>. Cada anotación se importa desde <code>org.springframework.stereotype</code>. Se conservan los constructores de las clases anteriores.</p>
-<p>Con Spring en las dependencias del proyecto, la siguiente clase abre un contexto local que escanea el paquete del catálogo. La consulta sigue siendo una llamada Java.</p>
+<p>El ejemplo reutiliza las clases anotadas del catálogo. La siguiente clase abre un contexto de Spring y escanea los paquetes del controlador, del servicio y del repositorio. La consulta se realiza desde Java.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">es.iesteis.catalogo</span><span class="p">;</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">es.iesteis.catalogo.controller.ProductoController</span><span class="p">;</span>
@@ -1587,7 +1586,10 @@
 
 <span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">DemoCatalogoSpring</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">contexto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AnnotationConfigApplicationContext</span><span class="p">(</span><span class="s">"es.iesteis.catalogo"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">contexto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AnnotationConfigApplicationContext</span><span class="p">(</span>
+<span class="w">                </span><span class="s">"es.iesteis.catalogo.controller"</span><span class="p">,</span>
+<span class="w">                </span><span class="s">"es.iesteis.catalogo.service"</span><span class="p">,</span>
+<span class="w">                </span><span class="s">"es.iesteis.catalogo.repository"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="kd">var</span><span class="w"> </span><span class="n">controlador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">contexto</span><span class="p">.</span><span class="na">getBean</span><span class="p">(</span><span class="n">ProductoController</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
 <span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">controlador</span><span class="p">.</span><span class="na">mostrarStock</span><span class="p">(</span><span class="mi">1L</span><span class="p">));</span>
 <span class="w">        </span><span class="p">}</span>
