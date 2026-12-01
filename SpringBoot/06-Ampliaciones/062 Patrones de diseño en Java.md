@@ -11,7 +11,7 @@ Un **patrón de diseño** describe una forma habitual de resolver un problema de
 | Comportamiento | Strategy | Sustituir una regla o un algoritmo sin reescribir la clase que lo utiliza. |
 | Comportamiento | Observer | Notificar un cambio a los componentes suscritos. |
 
-Los patrones de diseño anteriores resuelven problemas en el código. Una arquitectura en capas organiza responsabilidades a escala de una aplicación. En el [catálogo en memoria](../00-Fundamentos/003%20Capas%20y%20modelo.md), las capas separan el acceso a datos, las reglas y la presentación.
+Los patrones de diseño anteriores resuelven problemas en el código. Una arquitectura en capas organiza responsabilidades a escala de una aplicación. En el [catálogo en memoria](../00-Fundamentos/003%20Aplicaci%C3%B3n%20de%20ejemplo.md), las capas separan el acceso a datos, las reglas y la presentación.
 
 ## Ejemplo. Elegir la regla de entrega con Strategy
 

@@ -35,8 +35,8 @@ nav:
   - 00 Fundamentos:
       - 00-Fundamentos/001 Qué es Spring.md
       - 00-Fundamentos/002 Arquitectura de un proyecto Spring Boot.md
-      - 00-Fundamentos/003 Capas y modelo.md
-      - 00-Fundamentos/004 Beans y contenedor.md
+      - 00-Fundamentos/003 Aplicación de ejemplo.md
+      - 00-Fundamentos/004 Beans.md
       - 00-Fundamentos/005 Inyección de dependencias.md
       - 00-Fundamentos/006 DTO y mapeadores.md
       - 00-Fundamentos/007 Gestión de excepciones.md

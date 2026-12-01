@@ -6,8 +6,8 @@ Apuntes de Acceso a Datos para 2.º de DAM. Los ejemplos usan **Spring Boot 4.2.
 
 - [001 Qué es Spring](00-Fundamentos/001%20Qu%C3%A9%20es%20Spring.md)
 - [002 Arquitectura de un proyecto Spring Boot](00-Fundamentos/002%20Arquitectura%20de%20un%20proyecto%20Spring%20Boot.md)
-- [003 Capas y modelo](00-Fundamentos/003%20Capas%20y%20modelo.md)
-- [004 Beans y contenedor](00-Fundamentos/004%20Beans%20y%20contenedor.md)
+- [003 Aplicación de ejemplo](00-Fundamentos/003%20Aplicaci%C3%B3n%20de%20ejemplo.md)
+- [004 Beans](00-Fundamentos/004%20Beans.md)
 - [005 Inyección de dependencias](00-Fundamentos/005%20Inyecci%C3%B3n%20de%20dependencias.md)
 - [006 DTO y mapeadores](00-Fundamentos/006%20DTO%20y%20mapeadores.md)
 - [007 Gestión de excepciones](00-Fundamentos/007%20Gesti%C3%B3n%20de%20excepciones.md)

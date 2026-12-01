@@ -51,7 +51,7 @@ En una aplicación pequeña, el código se puede agrupar por responsabilidades. 
 | `exception` | Excepciones propias que conviene compartir en la aplicación. |
 | `config` | Clases de configuración de Spring. |
 
-El [capítulo de capas y modelo](003%20Capas%20y%20modelo.md) desarrolla las responsabilidades y muestra cómo se conectan en un ejemplo.
+El [capítulo Aplicación de ejemplo](003%20Aplicaci%C3%B3n%20de%20ejemplo.md) desarrolla las responsabilidades y muestra cómo se conectan en un ejemplo.
 
 ## La clase principal y el arranque
 
@@ -93,7 +93,7 @@ El fichero `pom.xml` declara las coordenadas del proyecto, el JDK que se usa par
 | `com.h2database:h2`, ámbito `runtime`                     | Base SQL local en memoria                                  |
 | `org.postgresql:postgresql`, ámbito `runtime`             | Controlador JDBC para PostgreSQL, cuando se use ese perfil |
 
-En el proyecto web del catálogo, el starter base y los módulos del [núcleo de Spring Framework](001%20Qu%C3%A9%20es%20Spring.md#spring-core), como `spring-core`, `spring-beans` y `spring-context`, llegan como **dependencias transitivas** de `spring-boot-starter-webmvc`. El árbol de Maven muestra qué dependencia incorpora cada artefacto.
+En el proyecto web del catálogo, el starter base y los módulos del núcleo de Spring Framework, como `spring-core`, `spring-beans` y `spring-context`, llegan como **dependencias transitivas** de `spring-boot-starter-webmvc`. El árbol de Maven muestra qué dependencia incorpora cada artefacto.
 
 ```shell
 ./mvnw dependency:tree

@@ -1,6 +1,6 @@
-[Índice de Spring Boot](../index.md) · [Anterior: beans y contenedor](004%20Beans%20y%20contenedor.md)
+[Índice de Spring Boot](../index.md) · [Anterior: Beans](004%20Beans.md)
 
-En el [catálogo en memoria](003%20Capas%20y%20modelo.md), `ProductoService` necesita un objeto que implemente `ProductoRepository`. Esa necesidad se declara en el constructor. El servicio guarda el repositorio que recibe y lo utiliza para consultar productos.
+En el [catálogo en memoria](003%20Aplicaci%C3%B3n%20de%20ejemplo.md), `ProductoService` necesita un objeto que implemente `ProductoRepository`. Esa necesidad se declara en el constructor. El servicio guarda el repositorio que recibe y lo utiliza para consultar productos.
 
 - **Inyección de dependencias (DI).** Un objeto recibe desde fuera los colaboradores que necesita. En este ejemplo, el repositorio se pasa al constructor del servicio.
 - **Inversión de control (IoC).** El control sobre la creación y conexión de los componentes se delega al contenedor de Spring. El contenedor elige los beans y los pasa a los constructores.
@@ -19,7 +19,7 @@ En los dos casos la lógica del catálogo es la misma. Lo que cambia es **quién
 
 ## Primero con Java
 
-Esta clase puede ejecutarse junto con las clases de [Capas y modelo](003%20Capas%20y%20modelo.md). El método `main` conecta los objetos por orden y llama al controlador.
+Esta clase puede ejecutarse junto con las clases de [Aplicación de ejemplo](003%20Aplicaci%C3%B3n%20de%20ejemplo.md). El método `main` conecta los objetos por orden y llama al controlador.
 
 ```java
 package es.iesteis.catalogo;

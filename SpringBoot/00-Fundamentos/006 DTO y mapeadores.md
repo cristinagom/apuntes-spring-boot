@@ -1,4 +1,4 @@
-[Índice de Spring Boot](../index.md) · [Capas y modelo](003%20Capas%20y%20modelo.md) · [Siguiente: excepciones](007%20Gesti%C3%B3n%20de%20excepciones.md)
+[Índice de Spring Boot](../index.md) · [Aplicación de ejemplo](003%20Aplicaci%C3%B3n%20de%20ejemplo.md) · [Siguiente: excepciones](007%20Gesti%C3%B3n%20de%20excepciones.md)
 
 Un **DTO** (*Data Transfer Object*) reúne los datos que se entregan a otra parte de la aplicación. El **modelo** representa el concepto completo que usa la lógica del catálogo. Un **mapper** o mapeador convierte un objeto de un tipo en otro.
 

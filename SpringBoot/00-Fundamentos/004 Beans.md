@@ -1,8 +1,8 @@
-[Índice de Spring Boot](../index.md) · [Anterior: capas y modelo](003%20Capas%20y%20modelo.md) · [Siguiente: inyección de dependencias](005%20Inyecci%C3%B3n%20de%20dependencias.md)
+[Índice de Spring Boot](../index.md) · [Anterior: Aplicación de ejemplo](003%20Aplicaci%C3%B3n%20de%20ejemplo.md) · [Siguiente: inyección de dependencias](005%20Inyecci%C3%B3n%20de%20dependencias.md)
 
 Un **bean** es un objeto que gestiona el contenedor de Spring. Una clase describe cómo es un objeto. El contenedor, representado habitualmente por un `ApplicationContext`, registra cómo crear los beans y se ocupa de su creación, configuración y ciclo de vida.
 
-En el [catálogo en memoria](003%20Capas%20y%20modelo.md), el servicio y el repositorio son colaboradores de la aplicación. Sus instancias pueden registrarse como beans. Los productos del catálogo son datos. Cada instancia de `Producto` se crea según las necesidades del catálogo.
+En el [catálogo en memoria](003%20Aplicaci%C3%B3n%20de%20ejemplo.md), el servicio y el repositorio son colaboradores de la aplicación. Sus instancias pueden registrarse como beans. Los productos del catálogo son datos. Cada instancia de `Producto` se crea según las necesidades del catálogo.
 
 ```mermaid
 flowchart LR

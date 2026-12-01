@@ -1,4 +1,4 @@
-[Índice de Spring Boot](../index.md) · [Siguiente: beans y contenedor](004%20Beans%20y%20contenedor.md)
+[Índice de Spring Boot](../index.md) · [Siguiente: Beans](004%20Beans.md)
 
 Una aplicación en capas agrupa sus clases por responsabilidades. El nombre del paquete ayuda a localizar cada pieza al leer el proyecto. Las anotaciones de Spring identifican el papel de algunas clases y permiten que se detecten como componentes cuando sus paquetes se escanean.
 
@@ -18,7 +18,7 @@ El **repositorio** reúne las operaciones con las que se obtienen o guardan dato
 
 El **modelo** reúne los tipos que representan los conceptos del problema. Una **entidad del modelo** tiene identidad propia. Si cambian sus propiedades, sigue representando el mismo objeto del dominio mientras conserve esa identidad. En este nivel, una entidad del modelo se puede representar con una clase o un record de Java. La anotación de persistencia `@Entity` se estudiará en el bloque de SQL.
 
-El paquete indica **dónde está la clase**. La anotación indica **qué papel reconoce Spring**. El [apartado de beans](004%20Beans%20y%20contenedor.md) explica cómo incorpora Spring los componentes al contenedor.
+El paquete indica **dónde está la clase**. La anotación indica **qué papel reconoce Spring**. El [apartado de beans](004%20Beans.md) explica cómo incorpora Spring los componentes al contenedor.
 
 ## Otros paquetes de la arquitectura básica
 
