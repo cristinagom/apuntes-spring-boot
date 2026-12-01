@@ -1524,7 +1524,7 @@
 
 <p><a href="../../">Índice de Spring Boot</a> · <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/">Anterior: Aplicación de ejemplo</a> · <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/">Siguiente: inyección de dependencias</a></p>
 <p>Un <strong>bean</strong> es un objeto que gestiona el contenedor de Spring. Una clase describe cómo es un objeto. El contenedor, representado habitualmente por un <code>ApplicationContext</code>, registra cómo crear los beans y se ocupa de su creación, configuración y ciclo de vida.</p>
-<p>En el <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/">catálogo en memoria</a>, el servicio y el repositorio son colaboradores de la aplicación. Sus instancias pueden registrarse como beans. Los productos del catálogo son datos. Cada instancia de <code>Producto</code> se crea según las necesidades del catálogo.</p>
+<p>En el <a href="../003%20Aplicaci%C3%B3n%20de%20ejemplo/">catálogo de productos</a>, el servicio y el repositorio son colaboradores de la aplicación. Sus instancias pueden registrarse como beans. Los productos del catálogo son datos. Cada instancia de <code>Producto</code> se crea según las necesidades del catálogo.</p>
 <pre class="mermaid"><code>flowchart LR
     Clases["Clases detectadas&lt;br/&gt;por el escaneo"] --&gt; Contexto
     Config["Métodos @Bean&lt;br/&gt;de configuración"] --&gt; Contexto
