@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/01-Web/010%20Spring%20MVC%20y%20datos%20de%20la%20petici%C3%B3n/">
+        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/01-Web/010%20Spring%20MVC/">
       
       
         <link rel="prev" href="../../00-Fundamentos/008%20Flujo%20de%20una%20petici%C3%B3n%20POST/">
@@ -27,7 +27,7 @@
     
     
       
-        <title>010 Spring MVC y datos de la petición - Apuntes de Spring Boot</title>
+        <title>010 Spring MVC - Apuntes de Spring Boot</title>
       
     
     
@@ -112,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              010 Spring MVC y datos de la petición
+              010 Spring MVC
             
           </span>
         </div>
@@ -576,7 +576,7 @@
   <span class="md-ellipsis">
     
   
-    010 Spring MVC y datos de la petición
+    010 Spring MVC
   
 
     
@@ -594,7 +594,7 @@
   <span class="md-ellipsis">
     
   
-    010 Spring MVC y datos de la petición
+    010 Spring MVC
   
 
     
@@ -663,10 +663,49 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#datos-serializados-con-requestbody" class="md-nav__link">
+  <a href="#cuerpo-de-la-petición-con-requestbody" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Datos serializados con @RequestBody
+        Cuerpo de la petición con @RequestBody
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuerpo-de-la-respuesta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuerpo de la respuesta
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cuerpo de la respuesta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#escribir-directamente-en-el-cuerpo-con-responsebody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escribir directamente en el cuerpo con @ResponseBody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generar-el-html-con-thymeleaf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generar el HTML con Thymeleaf
       
     </span>
   </a>
@@ -1577,10 +1616,49 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#datos-serializados-con-requestbody" class="md-nav__link">
+  <a href="#cuerpo-de-la-petición-con-requestbody" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Datos serializados con @RequestBody
+        Cuerpo de la petición con @RequestBody
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuerpo-de-la-respuesta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuerpo de la respuesta
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cuerpo de la respuesta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#escribir-directamente-en-el-cuerpo-con-responsebody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escribir directamente en el cuerpo con @ResponseBody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generar-el-html-con-thymeleaf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generar el HTML con Thymeleaf
       
     </span>
   </a>
@@ -1620,7 +1698,7 @@
 
 
 
-  <h1>010 Spring MVC y datos de la petición</h1>
+  <h1>010 Spring MVC</h1>
 
 <p><a href="../../">Índice de Spring Boot</a> · <a href="../011%20Thymeleaf%20y%20formularios/">Thymeleaf y formularios</a> · <a href="../012%20API%20REST%20y%20validaci%C3%B3n/">API REST y validación</a></p>
 <h2 id="qué-es-spring-mvc">Qué es Spring MVC<a class="headerlink" href="#qué-es-spring-mvc" title="Permanent link">&para;</a></h2>
@@ -1632,7 +1710,7 @@
 <li>Spring MVC prepara los argumentos del método. Por ejemplo, convierte un identificador de la URL a <code>Long</code> o lee el JSON del cuerpo.</li>
 <li>El controlador delega el trabajo en el servicio y prepara la respuesta. Con <code>@Controller</code> puede proporcionar un modelo y el nombre de una vista. Con <code>@RestController</code>, el valor devuelto va al cuerpo de la respuesta, normalmente como JSON en el catálogo.</li>
 </ol>
-<p>El mismo mecanismo de Spring MVC permite servir <a href="../011%20Thymeleaf%20y%20formularios/">páginas con Thymeleaf</a> y construir una <a href="../012%20API%20REST%20y%20validaci%C3%B3n/">API REST</a>.</p>
+<p>Las anotaciones <code>@GetMapping</code> y <code>@PostMapping</code> indican qué método Java atiende un <code>GET</code> o un <code>POST</code>. En el catálogo, <code>GET /productos</code> muestra el listado y <code>POST /api/productos</code> da de alta un producto. El cuerpo de entrada y el formato de la respuesta se deciden por separado.</p>
 <h2 id="de-dónde-vienen-los-datos-de-una-petición">De dónde vienen los datos de una petición<a class="headerlink" href="#de-dónde-vienen-los-datos-de-una-petición" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1677,23 +1755,48 @@
 <span class="p">}</span>
 </code></pre></div>
 <p>Si falta <code>nombre</code> o llega vacío, este método recibe la cadena vacía y muestra los productos sin filtrar. Un parámetro declarado con <code>@RequestParam</code> sin valor por defecto es obligatorio salvo que se indique, por ejemplo, <code>required = false</code>.</p>
-<h3 id="datos-serializados-con-requestbody">Datos serializados con <code>@RequestBody</code><a class="headerlink" href="#datos-serializados-con-requestbody" title="Permanent link">&para;</a></h3>
-<p><code>POST /api/productos</code> lleva los datos del nuevo producto en el cuerpo. La cabecera <code>Content-Type: application/json</code> indica el formato. Spring MVC <strong>deserializa</strong> el JSON, es decir, lo convierte en un objeto Java <code>ProductoEntrada</code>.</p>
+<h3 id="cuerpo-de-la-petición-con-requestbody">Cuerpo de la petición con <code>@RequestBody</code><a class="headerlink" href="#cuerpo-de-la-petición-con-requestbody" title="Permanent link">&para;</a></h3>
+<p>El <strong>cuerpo de la petición</strong> (<em>request body</em>) es el contenido que el cliente envía después de las cabeceras. En <code>POST /api/productos</code> contiene los datos del nuevo producto. La cabecera <code>Content-Type: application/json</code> indica que llegan en JSON.</p>
 <div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/api/productos</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 <span class="na">Host</span><span class="o">:</span> <span class="l">localhost:8080</span>
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
 
-<span class="p">{</span><span class="nt">"nombre"</span><span class="p">:</span><span class="s2">"Cuaderno A5"</span><span class="p">,</span><span class="nt">"marca"</span><span class="p">:</span><span class="s2">"Papel Norte"</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"nombre"</span><span class="p">:</span><span class="s2">"Libreta A6"</span><span class="p">,</span><span class="nt">"marca"</span><span class="p">:</span><span class="s2">"Papel Norte"</span><span class="p">}</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="nd">@PostMapping</span>
+<div class="highlight"><pre><span></span><code><span class="nd">@PostMapping</span><span class="p">(</span><span class="n">consumes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MediaType</span><span class="p">.</span><span class="na">APPLICATION_JSON_VALUE</span><span class="p">)</span>
 <span class="kd">public</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="o">&lt;</span><span class="n">ProductoSalida</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">crear</span><span class="p">(</span><span class="nd">@Valid</span><span class="w"> </span><span class="nd">@RequestBody</span><span class="w"> </span><span class="n">ProductoEntrada</span><span class="w"> </span><span class="n">entrada</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">producto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">crear</span><span class="p">(</span><span class="n">entrada</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="p">.</span><span class="na">created</span><span class="p">(</span><span class="n">URI</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">"/api/productos/"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">producto</span><span class="p">.</span><span class="na">id</span><span class="p">())).</span><span class="na">body</span><span class="p">(</span><span class="n">producto</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">ubicacion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ServletUriComponentsBuilder</span><span class="p">.</span><span class="na">fromCurrentRequestUri</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">path</span><span class="p">(</span><span class="s">"/{id}"</span><span class="p">).</span><span class="na">buildAndExpand</span><span class="p">(</span><span class="n">producto</span><span class="p">.</span><span class="na">id</span><span class="p">()).</span><span class="na">toUri</span><span class="p">();</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="p">.</span><span class="na">created</span><span class="p">(</span><span class="n">ubicacion</span><span class="p">).</span><span class="na">body</span><span class="p">(</span><span class="n">producto</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><code>@RequestBody</code> indica de dónde se obtienen los datos. <code>@Valid</code> aplica las restricciones del DTO una vez convertido. Con datos válidos, el método responde <code>201 Created</code>. Un JSON mal formado o unos campos inválidos suelen producir <code>400 Bad Request</code>, aunque se trata de errores distintos.</p>
+<p><code>@RequestBody</code> indica a Spring que lea el cuerpo y <strong>deserialice</strong> el JSON, es decir, que lo convierta en un objeto <code>ProductoEntrada</code>. Después, <code>@Valid</code> comprueba las restricciones del DTO. Si el JSON está mal formado o los campos incumplen esas restricciones, Spring puede responder <code>400 Bad Request</code>. <code>consumes</code> declara que este método recibe JSON. <a href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestbody.html">Documentación de <code>@RequestBody</code></a></p>
+<p>Un formulario HTML enviado mediante <code>POST</code> también puede llevar los campos en el cuerpo. El formulario del catálogo envía <code>nombre=Libreta+A6&amp;marca=Papel+Norte</code> con <code>Content-Type: application/x-www-form-urlencoded</code>. El controlador web usa <code>@ModelAttribute</code> para recoger esos campos en un objeto Java. <a href="../011%20Thymeleaf%20y%20formularios/">Thymeleaf y formularios</a></p>
+<h2 id="cuerpo-de-la-respuesta">Cuerpo de la respuesta<a class="headerlink" href="#cuerpo-de-la-respuesta" title="Permanent link">&para;</a></h2>
+<p>El <strong>cuerpo de la respuesta</strong> (<em>response body</em>) es el contenido que el servidor devuelve al cliente. En la siguiente respuesta del alta, <code>201 Created</code> es el estado, <code>Location</code> indica la URL del producto creado y, tras la línea en blanco, el JSON es el cuerpo. El <code>Content-Type</code> de la respuesta indica cómo interpretar ese contenido.</p>
+<div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">201</span> <span class="ne">Created</span>
+<span class="na">Location</span><span class="o">:</span> <span class="l">http://localhost:8080/api/productos/4</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+
+<span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span><span class="nt">"nombre"</span><span class="p">:</span><span class="s2">"Libreta A6"</span><span class="p">,</span><span class="nt">"marca"</span><span class="p">:</span><span class="s2">"Papel Norte"</span><span class="p">}</span>
+</code></pre></div>
+<p>El método <code>crear</code> usa <code>ResponseEntity</code> para indicar el estado, las cabeceras y el objeto que va en el cuerpo. Spring <strong>serializa</strong> el objeto <code>ProductoSalida</code>, es decir, lo convierte en JSON. Una respuesta <code>204 No Content</code> lleva el estado y las cabeceras que correspondan y sale sin cuerpo. <a href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html">Documentación de <code>ResponseEntity</code></a></p>
+<h3 id="escribir-directamente-en-el-cuerpo-con-responsebody">Escribir directamente en el cuerpo con <code>@ResponseBody</code><a class="headerlink" href="#escribir-directamente-en-el-cuerpo-con-responsebody" title="Permanent link">&para;</a></h3>
+<p>En un <code>@Controller</code>, <code>@ResponseBody</code> indica que Spring debe escribir el valor devuelto por el método en el cuerpo. <code>@RestController</code> combina <code>@Controller</code> y <code>@ResponseBody</code>, por eso el <code>listar</code> de la API del catálogo devuelve la lista de productos como JSON. En el proyecto de saludos, el controlador usa <code>@ResponseBody</code> en el método que envía el texto <code>Hola Leia</code>. <a href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responsebody.html">Documentación de <code>@ResponseBody</code></a></p>
+<p>El formato depende del contenido y de cómo se prepara la respuesta. Por ejemplo, podemos enviar texto con <code>text/plain</code>, HTML con <code>text/html</code>, datos con <code>application/json</code> o un fichero PDF con <code>application/pdf</code>. Para enviar HTML escrito en Java, podríamos devolver <code>ResponseEntity.ok().contentType(MediaType.TEXT_HTML).body("&lt;h1&gt;Catálogo&lt;/h1&gt;")</code> desde un método del controlador.</p>
+<h3 id="generar-el-html-con-thymeleaf">Generar el HTML con Thymeleaf<a class="headerlink" href="#generar-el-html-con-thymeleaf" title="Permanent link">&para;</a></h3>
+<p>En el controlador web del catálogo, el método <code>listado</code> devuelve <code>"productos"</code> como <strong>nombre de la vista</strong> y añade los datos al <code>Model</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/productos"</span><span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">listado</span><span class="p">(</span><span class="nd">@RequestParam</span><span class="p">(</span><span class="n">defaultValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">)</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">Model</span><span class="w"> </span><span class="n">modelo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">modelo</span><span class="p">.</span><span class="na">addAttribute</span><span class="p">(</span><span class="s">"productos"</span><span class="p">,</span><span class="w"> </span><span class="n">catalogo</span><span class="p">.</span><span class="na">listar</span><span class="p">(</span><span class="n">nombre</span><span class="p">));</span>
+<span class="w">    </span><span class="n">modelo</span><span class="p">.</span><span class="na">addAttribute</span><span class="p">(</span><span class="s">"nombre"</span><span class="p">,</span><span class="w"> </span><span class="n">nombre</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"productos"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Thymeleaf procesa <code>templates/productos.html</code> con los datos del modelo en el servidor. El navegador recibe el <strong>HTML generado</strong> en el cuerpo de la respuesta, con <code>Content-Type: text/html</code>. <a href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/return-types.html">Valores de retorno de un controlador Spring MVC</a></p>
 <h2 id="comprobar-el-resultado">Comprobar el resultado<a class="headerlink" href="#comprobar-el-resultado" title="Permanent link">&para;</a></h2>
-<p>En la <a href="../014%20OpenAPI%20y%20Swagger%20UI/">práctica con Swagger UI</a> se puede crear un producto, usar el identificador obtenido para consultarlo y comparar el listado con y sin el filtro <code>nombre</code>. El <a href="../../00-Fundamentos/008%20Flujo%20de%20una%20petici%C3%B3n%20POST/">diagrama del POST</a> muestra qué camino sigue el cuerpo de la petición.</p>
+<p>En la <a href="../014%20OpenAPI%20y%20Swagger%20UI/">práctica con Swagger UI</a>, crea un producto y compara el JSON que envías con el que recibes. Abre también <code>/productos</code> y <code>/api/productos</code> y busca el <code>Content-Type</code> de ambas respuestas en la pestaña <strong>Red</strong> de las herramientas del navegador. El <a href="../../00-Fundamentos/008%20Flujo%20de%20una%20petici%C3%B3n%20POST/">diagrama del POST</a> muestra qué camino sigue el cuerpo de la petición.</p>
 
 
 
