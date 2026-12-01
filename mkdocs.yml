@@ -42,7 +42,7 @@ nav:
       - 00-Fundamentos/007 Gestión de excepciones.md
       - 00-Fundamentos/008 Flujo de una petición POST.md
   - 01 Web:
-      - 01-Web/010 Spring MVC y datos de la petición.md
+      - 01-Web/010 Spring MVC.md
       - 01-Web/011 Thymeleaf y formularios.md
       - 01-Web/012 API REST y validación.md
       - 01-Web/013 CSS y Tailwind.md

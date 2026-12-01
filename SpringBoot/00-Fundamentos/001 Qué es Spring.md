@@ -27,7 +27,7 @@ Para generar un proyecto desde cero, podemos elegir las dependencias y descargar
 
 | Necesidad | Tecnología | Papel en la aplicación |
 | --- | --- | --- |
-| Atender peticiones web | [Spring MVC](../01-Web/010%20Spring%20MVC%20y%20datos%20de%20la%20petici%C3%B3n.md) | Dirige las peticiones HTTP al controlador y permite devolver vistas HTML o datos de una API REST. Forma parte de Spring Framework. |
+| Atender peticiones web | [Spring MVC](../01-Web/010%20Spring%20MVC.md) | Dirige las peticiones HTTP al controlador y permite devolver vistas HTML o datos de una API REST. Forma parte de Spring Framework. |
 | Guardar y consultar datos | [Spring Data JPA](../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL.md) y [Spring Data MongoDB](../04-NoSQL/041%20MongoDB%20con%20Spring%20Data.md) | Proporcionan repositorios para una base relacional y una base documental, respectivamente. Son proyectos de Spring Data. |
 | Aplicar autenticación y autorización | [Spring Security](../06-Ampliaciones/061%20Spring%20Security%20y%20GraphQL.md) | Permite identificar a los usuarios y controlar el acceso a las operaciones. |
 | Comprobar el comportamiento | [Soporte de pruebas de Spring y Spring Boot](../03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC.md) | Permite probar los controladores y ejecutar pruebas que cargan componentes de la aplicación. |

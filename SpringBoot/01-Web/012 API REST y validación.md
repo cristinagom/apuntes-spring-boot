@@ -1,4 +1,4 @@
-[Índice de Spring Boot](../index.md) · [Implementación del servicio y repositorio](../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL.md) · [Cómo recibe los datos Spring MVC](010%20Spring%20MVC%20y%20datos%20de%20la%20petici%C3%B3n.md)
+[Índice de Spring Boot](../index.md) · [Implementación del servicio y repositorio](../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL.md) · [Spring MVC](010%20Spring%20MVC.md)
 
 ## Qué es una API REST
 

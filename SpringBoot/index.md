@@ -15,7 +15,7 @@ Apuntes de Acceso a Datos para 2.º de DAM. Los ejemplos usan **Spring Boot 4.2.
 
 ## 01 Web
 
-- [010 Spring MVC y datos de la petición](01-Web/010%20Spring%20MVC%20y%20datos%20de%20la%20petici%C3%B3n.md)
+- [010 Spring MVC](01-Web/010%20Spring%20MVC.md)
 - [011 Thymeleaf y formularios](01-Web/011%20Thymeleaf%20y%20formularios.md)
 - [012 API REST y validación](01-Web/012%20API%20REST%20y%20validaci%C3%B3n.md)
 - [013 CSS y Tailwind](01-Web/013%20CSS%20y%20Tailwind.md)

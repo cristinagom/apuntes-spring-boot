@@ -1,4 +1,4 @@
-[Índice de Spring Boot](../index.md) · [Siguiente: API REST](012%20API%20REST%20y%20validaci%C3%B3n.md) · [Cómo recibe los datos Spring MVC](010%20Spring%20MVC%20y%20datos%20de%20la%20petici%C3%B3n.md)
+[Índice de Spring Boot](../index.md) · [Siguiente: API REST](012%20API%20REST%20y%20validaci%C3%B3n.md) · [Spring MVC](010%20Spring%20MVC.md)
 
 Un `@Controller` puede devolver el nombre de una vista. Con Thymeleaf, Spring busca la plantilla correspondiente en `src/main/resources/templates`. El objeto `Model` contiene los datos que el controlador entrega a esa plantilla. Un método de `@RestController` escribe su valor de retorno en el cuerpo HTTP.
 
