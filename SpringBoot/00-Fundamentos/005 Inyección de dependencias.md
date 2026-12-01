@@ -43,9 +43,7 @@ El resultado es `Unidades disponibles: 3`. El servicio conoce el contrato `Produ
 
 ## Después con Spring
 
-Para ejecutar la misma consulta a través de Spring, se añade `@Repository` a la clase concreta del repositorio, `@Service` a `ProductoService` y `@Controller` a `ProductoController`. Cada anotación se importa desde `org.springframework.stereotype`. Se conservan los constructores de las clases anteriores.
-
-Con Spring en las dependencias del proyecto, la siguiente clase abre un contexto local que escanea el paquete del catálogo. La consulta sigue siendo una llamada Java.
+El ejemplo reutiliza las clases anotadas del catálogo. La siguiente clase abre un contexto de Spring y escanea los paquetes del controlador, del servicio y del repositorio. La consulta se realiza desde Java.
 
 ```java
 package es.iesteis.catalogo;
@@ -55,7 +53,10 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 
 public class DemoCatalogoSpring {
     public static void main(String[] args) {
-        try (var contexto = new AnnotationConfigApplicationContext("es.iesteis.catalogo")) {
+        try (var contexto = new AnnotationConfigApplicationContext(
+                "es.iesteis.catalogo.controller",
+                "es.iesteis.catalogo.service",
+                "es.iesteis.catalogo.repository")) {
             var controlador = contexto.getBean(ProductoController.class);
             System.out.println(controlador.mostrarStock(1L));
         }

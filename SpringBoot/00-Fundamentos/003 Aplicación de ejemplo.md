@@ -46,7 +46,7 @@ flowchart LR
     S -. "3 unidades" .-> C
 ```
 
-El ejemplo empieza con clases Java para que se pueda seguir la llamada entre capas. En el [apartado de inyección](005%20Inyecci%C3%B3n%20de%20dependencias.md#después-con-spring) se añaden las anotaciones y se ejecuta el mismo caso desde Spring.
+Los fragmentos muestran las anotaciones de Spring que usa el proyecto del catálogo. En el [apartado de inyección](005%20Inyecci%C3%B3n%20de%20dependencias.md#después-con-spring) se ejecuta la consulta con estas mismas clases.
 
 ## El modelo
 
@@ -77,7 +77,9 @@ package es.iesteis.catalogo.repository;
 import es.iesteis.catalogo.model.Producto;
 import java.util.Map;
 import java.util.Optional;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class ProductoRepositoryMemoria implements ProductoRepository {
     private final Map<Long, Producto> productos =
         Map.of(1L, new Producto(1L, "Cuaderno", 3));
@@ -98,7 +100,9 @@ package es.iesteis.catalogo.service;
 
 import es.iesteis.catalogo.model.Producto;
 import es.iesteis.catalogo.repository.ProductoRepository;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ProductoService {
     private final ProductoRepository repositorio;
 
@@ -122,7 +126,9 @@ El controlador delega la consulta y convierte el resultado en un mensaje. Para s
 package es.iesteis.catalogo.controller;
 
 import es.iesteis.catalogo.service.ProductoService;
+import org.springframework.stereotype.Controller;
 
+@Controller
 public class ProductoController {
     private final ProductoService servicio;
 
