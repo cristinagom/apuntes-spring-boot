@@ -348,6 +348,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="¿Qué es Spring Framework?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#piezas-del-ecosistema-que-utiliza-el-temario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Piezas del ecosistema que utiliza el temario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#otros-módulos-y-proyectos-de-spring-fuera-del-temario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Otros módulos y proyectos de Spring fuera del temario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1518,6 +1546,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="¿Qué es Spring Framework?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#piezas-del-ecosistema-que-utiliza-el-temario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Piezas del ecosistema que utiliza el temario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#otros-módulos-y-proyectos-de-spring-fuera-del-temario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Otros módulos y proyectos de Spring fuera del temario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1586,6 +1642,47 @@
 <li>Spring se encarga de la <strong>gestión de componentes</strong> como controladores y servicios. A esos objetos se les llama <strong>beans</strong>. <a href="../004%20Beans/">Beans</a></li>
 <li>Con la <strong>inyección de dependencias</strong>, una clase declara qué objetos necesita y Spring se los proporciona. Por ejemplo, en la aplicación de saludos el controlador recibe de Spring el servicio que prepara <code>Hola Leia</code>. <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/">Inyección de dependencias</a></li>
 <li>Su <strong>diseño modular</strong> permite usar las piezas que necesite el proyecto. Por ejemplo, Spring MVC atiende peticiones HTTP, el soporte de acceso a datos ayuda a trabajar con bases de datos y las herramientas de pruebas permiten comprobar el funcionamiento de la aplicación.</li>
+</ul>
+<h3 id="piezas-del-ecosistema-que-utiliza-el-temario">Piezas del ecosistema que utiliza el temario<a class="headerlink" href="#piezas-del-ecosistema-que-utiliza-el-temario" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Tecnología</th>
+<th>Papel en la aplicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atender peticiones web</td>
+<td><a href="../../01-Web/010%20Spring%20MVC%20y%20datos%20de%20la%20petici%C3%B3n/">Spring MVC</a></td>
+<td>Dirige las peticiones HTTP al controlador y permite devolver vistas HTML o datos de una API REST. Forma parte de Spring Framework.</td>
+</tr>
+<tr>
+<td>Guardar y consultar datos</td>
+<td><a href="../../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL/">Spring Data JPA</a> y <a href="../../04-NoSQL/041%20MongoDB%20con%20Spring%20Data/">Spring Data MongoDB</a></td>
+<td>Proporcionan repositorios para una base relacional y una base documental, respectivamente. Son proyectos de Spring Data.</td>
+</tr>
+<tr>
+<td>Aplicar autenticación y autorización</td>
+<td><a href="../../06-Ampliaciones/061%20Spring%20Security%20y%20GraphQL/">Spring Security</a></td>
+<td>Permite identificar a los usuarios y controlar el acceso a las operaciones.</td>
+</tr>
+<tr>
+<td>Comprobar el comportamiento</td>
+<td><a href="../../03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC/">Soporte de pruebas de Spring y Spring Boot</a></td>
+<td>Permite probar los controladores y ejecutar pruebas que cargan componentes de la aplicación.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="otros-módulos-y-proyectos-de-spring-fuera-del-temario">Otros módulos y proyectos de Spring fuera del temario<a class="headerlink" href="#otros-módulos-y-proyectos-de-spring-fuera-del-temario" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Spring WebFlux</strong> es el módulo de Spring Framework para desarrollar aplicaciones web reactivas. Una API puede usarlo para consultar servicios externos mediante operaciones de entrada y salida no bloqueantes. <a href="https://docs.spring.io/spring-framework/reference/web/webflux.html">Documentación de Spring WebFlux</a></li>
+<li><strong>Spring Batch</strong> permite procesar grandes volúmenes de datos por lotes. Por ejemplo, podemos importar miles de productos y reanudar la importación si se interrumpe. <a href="https://spring.io/projects/spring-batch/">Documentación de Spring Batch</a></li>
+<li><strong>Spring Integration</strong> conecta sistemas mediante flujos de mensajes. Por ejemplo, podemos recibir un fichero de un proveedor, transformar sus datos y enviarlos a una aplicación de inventario. <a href="https://spring.io/projects/spring-integration/">Documentación de Spring Integration</a></li>
+<li><strong>Spring Cloud</strong> reúne herramientas para sistemas distribuidos. Por ejemplo, en una aplicación con microservicios, el servicio de pedidos puede localizar al de inventario y ambos pueden cargar su configuración desde un punto central. <a href="https://spring.io/projects/spring-cloud/">Documentación de Spring Cloud</a></li>
+<li><strong>Spring Modulith</strong> ayuda a organizar una aplicación Spring Boot en módulos, como catálogo, pedidos e inventario, y permite comprobar las dependencias entre ellos. <a href="https://spring.io/projects/spring-modulith/">Documentación de Spring Modulith</a></li>
+<li><strong>Spring AI</strong> integra modelos de inteligencia artificial en aplicaciones Java. Por ejemplo, permite crear un asistente que busque información en los manuales de productos y la use para responder preguntas. <a href="https://docs.spring.io/spring-ai/reference/">Documentación de Spring AI</a></li>
 </ul>
 <h2 id="qué-es-spring-boot">¿Qué es Spring Boot?<a class="headerlink" href="#qué-es-spring-boot" title="Permanent link">&para;</a></h2>
 <p><strong>Spring Boot</strong> es un proyecto que se apoya en Spring Framework y simplifica la creación, configuración y ejecución de sus aplicaciones. <a href="https://spring.io/projects/spring-boot/">Spring Boot</a></p>
