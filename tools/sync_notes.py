@@ -16,8 +16,10 @@ def published_files():
     index = (VAULT / "INDICE.md").read_text(encoding="utf-8")
     intro, separator, after_intro = index.partition("\n## Abrir en Obsidian\n")
     if separator:
-        _, _, rest = after_intro.partition("\n## Repaso\n")
-        index = intro + "\n## Repaso\n" + rest if rest else index
+        index = intro.rstrip("\n") + "\n"
+        next_heading = re.search(r"^## ", after_intro, re.MULTILINE)
+        if next_heading:
+            index += "\n" + after_intro[next_heading.start():]
     files = {Path("index.md"): index.encode("utf-8")}
 
     for folder in sorted(VAULT.iterdir()):
