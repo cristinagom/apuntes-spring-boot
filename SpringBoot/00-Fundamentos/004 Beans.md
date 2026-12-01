@@ -2,7 +2,7 @@
 
 Un **bean** es un objeto que gestiona el contenedor de Spring. Una clase describe cómo es un objeto. El contenedor, representado habitualmente por un `ApplicationContext`, registra cómo crear los beans y se ocupa de su creación, configuración y ciclo de vida.
 
-En el [catálogo en memoria](003%20Aplicaci%C3%B3n%20de%20ejemplo.md), el servicio y el repositorio son colaboradores de la aplicación. Sus instancias pueden registrarse como beans. Los productos del catálogo son datos. Cada instancia de `Producto` se crea según las necesidades del catálogo.
+En el [catálogo de productos](003%20Aplicaci%C3%B3n%20de%20ejemplo.md), el servicio y el repositorio son colaboradores de la aplicación. Sus instancias pueden registrarse como beans. Los productos del catálogo son datos. Cada instancia de `Producto` se crea según las necesidades del catálogo.
 
 ```mermaid
 flowchart LR
