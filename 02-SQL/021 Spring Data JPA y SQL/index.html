@@ -1797,7 +1797,7 @@
 </table>
 <p>El constructor <code>protected Product()</code> permite a JPA reconstruir la entidad al leerla. El constructor con <code>name</code> y <code>brand</code> permite crearla desde el servicio antes de guardarla.</p>
 <h2 id="jparepository-o-crudrepository">JpaRepository o CrudRepository<a class="headerlink" href="#jparepository-o-crudrepository" title="Permanent link">&para;</a></h2>
-<p>Para el catálogo recomiendo extender <code>JpaRepository&lt;Product, Long&gt;</code>. Así tenemos las operaciones CRUD, listados como <code>List</code> y paginación con <code>Pageable</code>. <code>Product</code> es la entidad y <code>Long</code> es el tipo de su identificador.</p>
+<p>En el catálogo de productos se extiende la interfaz <code>JpaRepository&lt;Product, Long&gt;</code>. Así tenemos las operaciones CRUD, listados como <code>List</code> y paginación con <code>Pageable</code>. <code>Product</code> es la entidad y <code>Long</code> es el tipo de su identificador.</p>
 <table>
 <thead>
 <tr>
