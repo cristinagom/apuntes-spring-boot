@@ -1884,7 +1884,7 @@
     M -. "Product: Notebook, 3 units" .-&gt; R
     R -. "Product found" .-&gt; S
     S -. "3 units" .-&gt; C</code></pre>
-<p>Los fragmentos muestran las anotaciones de Spring que usa el proyecto del catálogo. En el <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/#inyección-por-constructor">apartado de inyección</a> se explica cómo Spring conecta estas clases al arrancar.</p>
+<p>Los fragmentos muestran las anotaciones de Spring que usa el proyecto del catálogo. En el <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/#después-con-spring">apartado de inyección</a> se explica cómo Spring conecta estas clases al arrancar.</p>
 <h2 id="el-modelo">El modelo<a class="headerlink" href="#el-modelo" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nn">es.iesteis.catalog.model</span><span class="p">;</span>
 
@@ -1962,7 +1962,7 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><strong>Actividad.</strong> ¿En qué clase se cambiaría el texto «Unidades disponibles»? ¿Dónde se añadiría otro producto de ejemplo? ¿Qué clase decide qué ocurre cuando el identificador no existe? El <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/#inyección-por-constructor">ejemplo de inyección por constructor</a> permite comprobar las respuestas.</p>
+<p><strong>Actividad.</strong> ¿En qué clase se cambiaría el texto «Units available»? ¿Dónde se añadiría otro producto de ejemplo? ¿Qué clase decide qué ocurre cuando el identificador no existe? El <a href="../005%20Inyecci%C3%B3n%20de%20dependencias/#primero-con-java">ejemplo con Java</a> permite comprobar las respuestas.</p>
 <h2 id="probar-el-catálogo-de-productos">Probar el catálogo de productos<a class="headerlink" href="#probar-el-catálogo-de-productos" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/cristinagom/catalogo-productos">Repositorio del catálogo de productos en GitHub</a></p>
 <p>El proyecto incluye el ejemplo en memoria de este capítulo y el catálogo web. Para probar la versión web, se clona el repositorio y se arranca la aplicación con el <strong>JDK 25</strong> instalado.</p>
