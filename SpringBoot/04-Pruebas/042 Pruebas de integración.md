@@ -1,4 +1,4 @@
-[Índice de Spring Boot](../index.md) · [Pruebas unitarias y MVC](031%20Pruebas%20unitarias%20y%20MVC.md) · [Siguiente: pruebas de extremo a extremo](033%20Pruebas%20de%20extremo%20a%20extremo.md)
+[Índice de Spring Boot](../index.md) · [Pruebas unitarias y MVC](041%20Pruebas%20unitarias%20y%20MVC.md) · [Siguiente: pruebas de extremo a extremo](043%20Pruebas%20de%20extremo%20a%20extremo.md)
 
 Una prueba de integración comprueba que varias piezas funcionan juntas. Una prueba del repositorio, por ejemplo, ejecuta el método Java, el mapeo de Hibernate y la consulta contra una base de datos. Así puede descubrir un nombre de propiedad mal escrito o un mapeo incorrecto que un repositorio simulado no detectaría.
 
@@ -10,12 +10,12 @@ Una prueba de integración comprueba que varias piezas funcionan juntas. Una pru
 
 ## Probar una consulta del catálogo
 
-Este ejemplo usa `Producto` y `ProductoRepository` del [capítulo de JPA](../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL.md). Se coloca en `src/test/java/es/iesteis/inventario/repository/ProductoRepositoryTest.java`. El proyecto necesita `spring-boot-starter-data-jpa-test` con ámbito `test` y H2 disponible al ejecutar las pruebas.
+Este ejemplo usa `Product` y `ProductRepository` del [capítulo de JPA](../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL.md). Se coloca en `src/test/java/es/iesteis/inventory/repository/ProductRepositoryTest.java`. El proyecto necesita `spring-boot-starter-data-jpa-test` con ámbito `test` y H2 disponible al ejecutar las pruebas.
 
 ```java
-package es.iesteis.inventario.repository;
+package es.iesteis.inventory.repository;
 
-import es.iesteis.inventario.model.Producto;
+import es.iesteis.inventory.model.Product;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.test.context.TestConstructor;
@@ -23,22 +23,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
 @TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
-class ProductoRepositoryTest {
-    private final ProductoRepository productos;
+class ProductRepositoryTest {
+    private final ProductRepository products;
 
-    ProductoRepositoryTest(ProductoRepository productos) {
-        this.productos = productos;
+    ProductRepositoryTest(ProductRepository products) {
+        this.products = products;
     }
 
     @Test
-    void filtraPorNombreSinDistinguirMayusculas() {
-        productos.saveAndFlush(new Producto("Cuaderno A5", "Papel Norte"));
-        productos.saveAndFlush(new Producto("Bolígrafo azul", "Trazo Sur"));
+    void filtersByNameIgnoringCase() {
+        products.saveAndFlush(new Product("A5 Notebook", "North Paper"));
+        products.saveAndFlush(new Product("Blue Pen", "South Stroke"));
 
-        var resultado = productos.findByNombreContainingIgnoreCaseOrderByNombreAsc("CUADERNO");
+        var result = products.findByNameContainingIgnoreCaseOrderByNameAsc("NOTEBOOK");
 
-        assertThat(resultado).extracting(Producto::getNombre)
-            .containsExactly("Cuaderno A5");
+        assertThat(result).extracting(Product::getName)
+            .containsExactly("A5 Notebook");
     }
 }
 ```

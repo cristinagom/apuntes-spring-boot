@@ -23,8 +23,8 @@
   <rect class="card" x="42" y="137" width="303" height="150" rx="16"/>
   <text class="step" x="62" y="169">01 · CLIENTE</text>
   <text class="heading" x="62" y="205">Envía el producto</text>
-  <text class="body" x="62" y="239">POST /api/productos</text>
-  <text class="body" x="62" y="265">JSON con nombre y marca</text>
+  <text class="body" x="62" y="239">POST /api/products</text>
+  <text class="body" x="62" y="265">JSON con name y brand</text>
 
   <rect class="card" x="398" y="137" width="303" height="150" rx="16"/>
   <text class="step" x="418" y="169">02 · SPRING MVC</text>

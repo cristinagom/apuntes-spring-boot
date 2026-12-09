@@ -2,18 +2,18 @@
 
 Un **bean** es un objeto que gestiona el contenedor de Spring. Una clase describe cómo es un objeto. El contenedor, representado habitualmente por un `ApplicationContext`, registra cómo crear los beans y se ocupa de su creación, configuración y ciclo de vida.
 
-En el [catálogo de productos](003%20Aplicaci%C3%B3n%20de%20ejemplo.md), el servicio y el repositorio son colaboradores de la aplicación. Sus instancias pueden registrarse como beans. Los productos del catálogo son datos. Cada instancia de `Producto` se crea según las necesidades del catálogo.
+En el [catálogo de productos](003%20Aplicaci%C3%B3n%20de%20ejemplo.md), el servicio y el repositorio son colaboradores de la aplicación. Sus instancias pueden registrarse como beans. Los productos del catálogo son datos. Cada instancia de `Product` se crea según las necesidades del catálogo.
 
 ```mermaid
 flowchart LR
     Clases["Clases detectadas<br/>por el escaneo"] --> Contexto
     Config["Métodos @Bean<br/>de configuración"] --> Contexto
     subgraph Spring["Contenedor de Spring"]
-        Contexto["ApplicationContext"] --> C["Bean ProductoController"]
-        Contexto --> S["Bean ProductoService"]
-        Contexto --> R["Bean ProductoRepositoryMemoria"]
+        Contexto["ApplicationContext"] --> C["Bean ProductController"]
+        Contexto --> S["Bean ProductService"]
+        Contexto --> R["Bean InMemoryProductRepository"]
     end
-    R --> Datos["Datos: Cuaderno, 3 unidades"]
+    R --> Datos["Data: Notebook, 3 units"]
 ```
 
 ## Cómo se registra un bean
@@ -23,9 +23,9 @@ Una forma habitual es marcar una clase con una anotación que indique su papel. 
 | Anotación | Qué indica | En el catálogo |
 | --- | --- | --- |
 | `@Component` | Componente genérico gestionado por Spring. | Útil cuando una clase colaboradora carece de un papel más específico. |
-| `@Controller` | Componente de presentación. | Se coloca en la clase `ProductoController`. |
-| `@Service` | Componente con lógica de negocio. | Se coloca en `ProductoService`. |
-| `@Repository` | Componente de acceso a datos. | Se coloca en la clase concreta `ProductoRepositoryMemoria`. |
+| `@Controller` | Componente de presentación. | Se coloca en la clase `ProductController`. |
+| `@Service` | Componente con lógica de negocio. | Se coloca en `ProductService`. |
+| `@Repository` | Componente de acceso a datos. | Se coloca en la clase concreta `InMemoryProductRepository`. |
 
 Las tres últimas son especializaciones de `@Component`. Las anotaciones pertenecen al paquete `org.springframework.stereotype`.
 
@@ -33,15 +33,15 @@ Otra forma consiste en declarar un método `@Bean` en una clase `@Configuration`
 
 ```java
 @Bean
-ProductoRepository productos() {
-    return new ProductoRepositoryMemoria();
+ProductRepository products() {
+    return new InMemoryProductRepository();
 }
 ```
 
-Este método es una alternativa al escaneo de `ProductoRepositoryMemoria`.
+Este método es una alternativa al escaneo de `InMemoryProductRepository`.
 
 ## Cuántas instancias gestiona Spring
 
-El ámbito habitual es **singleton**. El contenedor comparte una instancia por definición de bean. Por ejemplo, el mismo servicio puede atender varias consultas. Los datos temporales de cada consulta permanecen en variables locales o en parámetros.
+El ámbito habitual es **Singleton**. El contenedor comparte una instancia por definición de bean. Por ejemplo, el mismo servicio puede atender varias consultas. Los datos temporales de cada consulta permanecen en variables locales o en parámetros.
 
-**Actividad.** La expresión `new Producto(2L, "Lápiz", 10)` crea un objeto. ¿Por qué ese objeto no pasa automáticamente al contenedor? ¿Qué diferencia hay con el valor que devuelve un método `@Bean`?
+**Actividad.** La expresión `new Product(2L, "Lápiz", 10)` crea un objeto. ¿Por qué ese objeto no pasa automáticamente al contenedor? ¿Qué diferencia hay con el valor que devuelve un método `@Bean`?

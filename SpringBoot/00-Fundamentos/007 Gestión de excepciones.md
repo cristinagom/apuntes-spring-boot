@@ -6,30 +6,30 @@ En el catálogo, la búsqueda en el repositorio devuelve `Optional.empty()` cuan
 
 ```mermaid
 flowchart LR
-    A["Buscar producto 99"] --> R["Repositorio<br/>Optional vacío"]
-    R --> S["Servicio<br/>ProductoNoEncontradoException"]
-    S --> C["Límite de la aplicación<br/>Mensaje para quien consulta"]
+    A["Search product 99"] --> R["Repositorio<br/>Optional vacío"]
+    R --> S["Servicio<br/>ProductNotFoundException"]
+    S --> C["Límite de la aplicación<br/>Mensaje para quien query"]
 ```
 
 ## Crear y lanzar una excepción propia
 
 ```java
-package es.iesteis.catalogo.service;
+package es.iesteis.catalog.service;
 
-public class ProductoNoEncontradoException extends RuntimeException {
-    public ProductoNoEncontradoException(long id) {
-        super("No existe el producto " + id);
+public class ProductNotFoundException extends RuntimeException {
+    public ProductNotFoundException(long id) {
+        super("Product not found " + id);
     }
 }
 ```
 
-En `ProductoService`, la excepción sustituye a `IllegalArgumentException` dentro del método que ya se usaba en el catálogo.
+En `ProductService`, la excepción sustituye a `IllegalArgumentException` dentro del método que ya se usaba en el catálogo.
 
 ```java
-public int consultarStock(long id) {
-    return repositorio.buscarPorId(id)
-        .map(Producto::existencias)
-        .orElseThrow(() -> new ProductoNoEncontradoException(id));
+public int findStock(long id) {
+    return repository.findById(id)
+        .map(Product::stock)
+        .orElseThrow(() -> new ProductNotFoundException(id));
 }
 ```
 
@@ -39,8 +39,8 @@ En una ejecución de consola, el método que muestra el resultado puede tratar e
 
 ```java
 try {
-    System.out.println(controlador.mostrarStock(99L));
-} catch (ProductoNoEncontradoException ex) {
+    System.out.println(controller.showStock(99L));
+} catch (ProductNotFoundException ex) {
     System.out.println(ex.getMessage());
 }
 ```
@@ -48,11 +48,11 @@ try {
 | Caso | Tratamiento en el catálogo |
 | --- | --- |
 | La consulta en memoria no encuentra un registro. | El repositorio devuelve `Optional.empty()`. |
-| El caso de uso necesita un producto que no existe. | El servicio lanza `ProductoNoEncontradoException`. |
+| El caso de uso necesita un producto que no existe. | El servicio lanza `ProductNotFoundException`. |
 | La consulta finaliza con un error previsto. | El código que presenta el resultado decide el mensaje o la acción. |
 | Aparece un fallo inesperado. | Se deja propagar hasta el nivel que pueda gestionarlo y se conserva la causa para el diagnóstico. |
 
-`ProductoNoEncontradoException` extiende `RuntimeException`, por lo que Java no obliga a declararla con `throws`. En una excepción comprobada, como `IOException`, el compilador sí exige capturarla o declararla cuando corresponde. Capturar `Exception` en cada método dificulta distinguir el error esperado de un fallo de programación.
+`ProductNotFoundException` extiende `RuntimeException`, por lo que Java no obliga a declararla con `throws`. En una excepción comprobada, como `IOException`, el compilador sí exige capturarla o declararla cuando corresponde. Capturar `Exception` en cada método dificulta distinguir el error esperado de un fallo de programación.
 
 **Actividad.** Se consulta el producto `1` y luego el `99`. ¿En qué llamada se ejecuta el bloque `catch`? ¿Debe tratarse del mismo modo un producto existente con cero unidades?
 

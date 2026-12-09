@@ -14,7 +14,7 @@ flowchart LR
 El código Java se encuentra en `src/main/java` y las pruebas en `src/test/java`. Las plantillas se guardan en `src/main/resources/templates` y los archivos estáticos públicos en `src/main/resources/static`. Los recursos empaquetados se leen desde el classpath. Los archivos que la aplicación deba crear o modificar se guardan en una ruta externa al JAR.
 
 ```text
-inventario/
+inventory/
 ├── .mvn/wrapper/
 ├── mvnw
 ├── mvnw.cmd
@@ -55,7 +55,7 @@ El [capítulo Aplicación de ejemplo](003%20Aplicaci%C3%B3n%20de%20ejemplo.md) d
 
 ## La clase principal y el arranque
 
-En el árbol anterior, la clase de entrada es `App` y está en el paquete raíz `es.iesteis.app`. La ejecución de Java comienza en su método `main`. La llamada a `SpringApplication.run(App.class, args)` inicia Spring Boot, crea el contexto y utiliza los argumentos de la aplicación. La clase generada por Spring Initializr puede tener otro nombre, por ejemplo `InventarioApplication`.
+En el árbol anterior, la clase de entrada es `App` y está en el paquete raíz `es.iesteis.app`. La ejecución de Java comienza en su método `main`. La llamada a `SpringApplication.run(App.class, args)` inicia Spring Boot, crea el contexto y utiliza los argumentos de la aplicación. La clase generada por Spring Initializr puede tener otro nombre, por ejemplo `InventoryApplication`.
 
 ```java
 package es.iesteis.app;
@@ -110,7 +110,7 @@ Spring Boot carga la configuración general desde `src/main/resources`. La confi
 **En `application.properties`** cada ajuste ocupa una línea `clave=valor`. Los puntos indican los niveles de la clave.
 
 ```properties
-spring.application.name=inventario
+spring.application.name=inventory
 server.port=8080
 ```
 
@@ -119,12 +119,12 @@ server.port=8080
 ```yaml
 spring:
   application:
-    name: inventario
+    name: inventory
 server:
   port: 8080
 ```
 
-La ruta YAML `spring → application → name` equivale a `spring.application.name`. Los dos ejemplos configuran la aplicación con el nombre `inventario` y el puerto `8080`. Se recomienda utilizar un solo formato de configuración en el proyecto. Si un archivo `.properties` y uno YAML definen la misma propiedad en la misma ubicación, prevalece `.properties`.
+La ruta YAML `spring → application → name` equivale a `spring.application.name`. Los dos ejemplos configuran la aplicación con el nombre `inventory` y el puerto `8080`. Se recomienda utilizar un solo formato de configuración en el proyecto. Si un archivo `.properties` y uno YAML definen la misma propiedad en la misma ubicación, prevalece `.properties`.
 
 ### Configuración por perfil
 
@@ -143,7 +143,7 @@ server:
   port: 8081
 ```
 
-Con `dev` activo, el puerto cambia a `8081` y el nombre sigue siendo `inventario` porque el perfil solo cambia el puerto. El perfil `prod` sigue el mismo patrón con `application-prod.properties`, `application-prod.yaml` o `application-prod.yml`. Una variable de entorno como `SERVER_PORT` tiene prioridad sobre el archivo. El argumento de arranque `--server.port=8082` tiene prioridad sobre ambos. En producción, las credenciales se proporcionan mediante variables de entorno o el mecanismo de secretos del entorno de despliegue.
+Con `dev` activo, el puerto cambia a `8081` y el nombre sigue siendo `inventory` porque el perfil solo cambia el puerto. El perfil `prod` sigue el mismo patrón con `application-prod.properties`, `application-prod.yaml` o `application-prod.yml`. Una variable de entorno como `SERVER_PORT` tiene prioridad sobre el archivo. El argumento de arranque `--server.port=8082` tiene prioridad sobre ambos. En producción, las credenciales se proporcionan mediante variables de entorno o el mecanismo de secretos del entorno de despliegue.
 
 ```shell
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev

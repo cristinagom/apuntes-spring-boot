@@ -1,73 +1,36 @@
 [Índice de Spring Boot](../index.md) · [Anterior: Beans](004%20Beans.md)
 
-En el [catálogo en memoria](003%20Aplicaci%C3%B3n%20de%20ejemplo.md), `ProductoService` necesita un objeto que implemente `ProductoRepository`. Esa necesidad se declara en el constructor. El servicio guarda el repositorio que recibe y lo utiliza para consultar productos.
+La **inyección de dependencias** consiste en proporcionar a un objeto los colaboradores que necesita. En el catálogo, `ProductService` necesita un repositorio para buscar productos. Declara esa dependencia en su constructor.
 
-- **Inyección de dependencias (DI).** Un objeto recibe desde fuera los colaboradores que necesita. En este ejemplo, el repositorio se pasa al constructor del servicio.
-- **Inversión de control (IoC).** El control sobre la creación y conexión de los componentes se delega al contenedor de Spring. El contenedor elige los beans y los pasa a los constructores.
+## Inyección por constructor
+
+Este es el servicio del [catálogo de ejemplo](003%20Aplicaci%C3%B3n%20de%20ejemplo.md).
+
+```java
+@Service
+public class ProductService {
+    private final ProductRepository repository;
+
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
+    }
+
+    public int findStock(long id) {
+        return repository.findById(id)
+            .map(Product::stock)
+            .orElseThrow(() -> new ProductNotFoundException(id));
+    }
+}
+```
+
+En el ejemplo en memoria, `SpringCatalogDemo` inicia el contexto. Al escanear las clases, Spring encuentra `InMemoryProductRepository` mediante `@Repository`. Cuando crea `ProductService`, le pasa ese bean al constructor. El servicio ya tiene el repositorio cuando el controlador llama a `findStock`.
 
 ```mermaid
 flowchart LR
-    subgraph Java["Ensamblaje manual"]
-        Main["Método main"] -->|"Construye y conecta"| Uno["Repositorio → Servicio → Controlador"]
-    end
-    subgraph Spring["Ensamblaje con Spring"]
-        Ctx["ApplicationContext"] -->|"Localiza y conecta los beans"| Dos["Repositorio → Servicio → Controlador"]
-    end
+    R["InMemoryProductRepository"] -->|"Spring lo pasa al constructor"| S["ProductService"]
+    S -->|"Spring lo pasa al constructor"| C["ProductController"]
 ```
 
-En los dos casos la lógica del catálogo es la misma. Lo que cambia es **quién suministra las dependencias**.
+Cuando la clase tiene un único constructor, Spring lo utiliza automáticamente. La firma permite identificar las dependencias de la clase y el campo `private final` guarda la referencia que recibió.
 
-## Primero con Java
-
-Esta clase puede ejecutarse junto con las clases de [Aplicación de ejemplo](003%20Aplicaci%C3%B3n%20de%20ejemplo.md). El método `main` conecta los objetos por orden y llama al controlador.
-
-```java
-package es.iesteis.catalogo;
-
-import es.iesteis.catalogo.controller.ProductoController;
-import es.iesteis.catalogo.repository.ProductoRepositoryMemoria;
-import es.iesteis.catalogo.service.ProductoService;
-
-public class DemoCatalogo {
-    public static void main(String[] args) {
-        var repositorio = new ProductoRepositoryMemoria();
-        var servicio = new ProductoService(repositorio);
-        var controlador = new ProductoController(servicio);
-
-        System.out.println(controlador.mostrarStock(1L));
-    }
-}
-```
-
-El resultado es `Unidades disponibles: 3`. El servicio conoce el contrato `ProductoRepository`. Si se sustituye el repositorio por otro que simule un producto con cero unidades, la misma clase permite probar ese caso.
-
-## Después con Spring
-
-El ejemplo reutiliza las clases anotadas del catálogo. La siguiente clase abre un contexto de Spring y escanea los paquetes del controlador, del servicio y del repositorio. La consulta se realiza desde Java.
-
-```java
-package es.iesteis.catalogo;
-
-import es.iesteis.catalogo.controller.ProductoController;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-
-public class DemoCatalogoSpring {
-    public static void main(String[] args) {
-        try (var contexto = new AnnotationConfigApplicationContext(
-                "es.iesteis.catalogo.controller",
-                "es.iesteis.catalogo.service",
-                "es.iesteis.catalogo.repository")) {
-            var controlador = contexto.getBean(ProductoController.class);
-            System.out.println(controlador.mostrarStock(1L));
-        }
-    }
-}
-```
-
-Spring detecta las tres clases. Para crear el servicio, busca un bean que implemente `ProductoRepository` y lo entrega al constructor. Para crear el controlador, entrega el servicio. **Cuando una clase gestionada tiene un único constructor, Spring lo utiliza aunque no esté anotado con `@Autowired`.** Si existen varios constructores, `@Autowired` puede señalar cuál debe utilizarse.
-
-## Qué facilita el constructor
-
-Los parámetros muestran de qué depende cada clase. Las referencias a los colaboradores se pueden guardar en campos `private final`. Una prueba también puede construir el servicio por su cuenta y pasarle un repositorio de prueba.
-
-**Actividad.** Se puede repetir la consulta para el identificador `99` y localizar la clase que decide el resultado. Después, se puede retirar temporalmente `@Repository` del ejemplo con Spring y observar qué dependencia queda sin resolver al iniciar el contexto.
+En una prueba podemos pasar al mismo constructor un repositorio que devuelva datos preparados para el caso. El servicio conserva su lógica y la prueba puede comprobar qué hace con esos datos. [Pruebas unitarias y MVC](../04-Pruebas/041%20Pruebas%20unitarias%20y%20MVC.md)

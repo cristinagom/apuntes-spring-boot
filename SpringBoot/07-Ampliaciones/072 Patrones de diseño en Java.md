@@ -1,4 +1,4 @@
-[Índice de Spring Boot](../index.md) · [Siguiente: principios SOLID](063%20Principios%20SOLID%20en%20Java.md)
+[Índice de Spring Boot](../index.md) · [Siguiente: principios SOLID](073%20Principios%20SOLID%20en%20Java.md)
 
 Un **patrón de diseño** describe una forma habitual de resolver un problema de diseño que se repite. La utilidad del patrón depende del cambio que se espera en el programa.
 
@@ -20,44 +20,44 @@ Una tienda permite recoger un producto en el punto de venta o enviarlo mediante 
 ```java
 import java.math.BigDecimal;
 
-interface ReglaEntrega {
-    BigDecimal coste(int unidades);
+interface DeliveryRule {
+    BigDecimal cost(int units);
 }
 
-class RecogidaEnCentro implements ReglaEntrega {
-    public BigDecimal coste(int unidades) {
+class StorePickup implements DeliveryRule {
+    public BigDecimal cost(int units) {
         return BigDecimal.ZERO;
     }
 }
 
-class Mensajeria implements ReglaEntrega {
-    public BigDecimal coste(int unidades) {
-        return new BigDecimal("2.50").multiply(BigDecimal.valueOf(unidades));
+class CourierDelivery implements DeliveryRule {
+    public BigDecimal cost(int units) {
+        return new BigDecimal("2.50").multiply(BigDecimal.valueOf(units));
     }
 }
 
-class ServicioEntrega {
-    private final ReglaEntrega regla;
+class DeliveryService {
+    private final DeliveryRule rule;
 
-    ServicioEntrega(ReglaEntrega regla) {
-        this.regla = regla;
+    DeliveryService(DeliveryRule rule) {
+        this.rule = rule;
     }
 
-    BigDecimal calcularCoste(int unidades) {
-        if (unidades < 1) {
-            throw new IllegalArgumentException("Debe haber al menos una unidad");
+    BigDecimal calculateCost(int units) {
+        if (units < 1) {
+            throw new IllegalArgumentException("At least one unit is required");
         }
-        return regla.coste(unidades);
+        return rule.cost(units);
     }
 }
 ```
 
-`new ServicioEntrega(new Mensajeria()).calcularCoste(2)` devuelve `5.00`. Si se usa `RecogidaEnCentro`, se obtiene cero. Una nueva modalidad de entrega se incorpora como otra implementación de `ReglaEntrega`.
+`new DeliveryService(new CourierDelivery()).calculateCost(2)` devuelve `5.00`. Si se usa `StorePickup`, se obtiene cero. Una nueva modalidad de entrega se incorpora como otra implementación de `DeliveryRule`.
 
 ```mermaid
 flowchart LR
-    S["ServicioEntrega"] --> R["ReglaEntrega"]
-    A["RecogidaEnCentro"] -. "implementa" .-> R
+    S["DeliveryService"] --> R["DeliveryRule"]
+    A["StorePickup"] -. "implementa" .-> R
     B["Mensajería"] -. "implementa" .-> R
 ```
 

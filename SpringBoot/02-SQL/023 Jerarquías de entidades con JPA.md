@@ -1,6 +1,6 @@
-[Índice de Spring Boot](../index.md) · [Anterior: relaciones](022%20Relaciones%20entre%20entidades%20con%20Hibernate.md)
+[Índice de Spring Boot](../index.md) · [Anterior: relaciones](022%20Relaciones%20entre%20entidades%20con%20Hibernate.md) · [Siguiente: Flyway](024%20Migraciones%20con%20Flyway.md)
 
-El catálogo distingue entre **productos físicos** y **productos digitales**. Los dos tienen identificador y nombre. El producto físico tiene un peso en gramos y el digital tiene un formato de archivo. JPA ofrece tres formas de distribuir esa jerarquía en tablas.
+Una **jerarquía de entidades** se usa cuando varios tipos comparten identidad y estado. En el catálogo, `PhysicalProduct` y `DigitalProduct` son tipos de `CatalogItem`. Los dos heredan el identificador y el nombre. El producto físico añade el peso en gramos y el digital añade el formato del archivo. `@Inheritance` en la clase raíz decide cómo se distribuyen los datos en tablas. [Estrategias de herencia de Jakarta Persistence](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2#inheritance)
 
 | Estrategia | Dónde se guardan los datos | Consecuencia al consultar todo el catálogo |
 | --- | --- | --- |
@@ -10,8 +10,8 @@ El catálogo distingue entre **productos físicos** y **productos digitales**. L
 
 ```mermaid
 flowchart TD
-    A["MaterialCatalogo: id y nombre"] --> B["ProductoFisico: peso en gramos"]
-    A --> C["ProductoDigital: formato"]
+    A["CatalogItem: id y name"] --> B["PhysicalProduct: peso en gramos"]
+    A --> C["DigitalProduct: format"]
 ```
 
 ## Ejemplo completo con `SINGLE_TABLE`
@@ -22,20 +22,20 @@ Cada clase se guarda en el mismo paquete, en su propio fichero. Los identificado
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "material_catalogo")
+@Table(name = "catalog_items")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "tipo")
-public abstract class MaterialCatalogo {
+@DiscriminatorColumn(name = "kind")
+public abstract class CatalogItem {
     @Id
     private Long id;
 
-    private String nombre;
+    private String name;
 
-    protected MaterialCatalogo() {}
+    protected CatalogItem() {}
 
-    protected MaterialCatalogo(Long id, String nombre) {
+    protected CatalogItem(Long id, String name) {
         this.id = id;
-        this.nombre = nombre;
+        this.name = name;
     }
 }
 ```
@@ -44,16 +44,16 @@ public abstract class MaterialCatalogo {
 import jakarta.persistence.*;
 
 @Entity
-@DiscriminatorValue("FISICO")
-public class ProductoFisico extends MaterialCatalogo {
-    @Column(name = "peso_gramos")
-    private Integer pesoGramos;
+@DiscriminatorValue("PHYSICAL")
+public class PhysicalProduct extends CatalogItem {
+    @Column(name = "weight_grams")
+    private Integer weightGrams;
 
-    protected ProductoFisico() {}
+    protected PhysicalProduct() {}
 
-    public ProductoFisico(Long id, String nombre, int pesoGramos) {
-        super(id, nombre);
-        this.pesoGramos = pesoGramos;
+    public PhysicalProduct(Long id, String name, int weightGrams) {
+        super(id, name);
+        this.weightGrams = weightGrams;
     }
 }
 ```
@@ -63,32 +63,62 @@ import jakarta.persistence.*;
 
 @Entity
 @DiscriminatorValue("DIGITAL")
-public class ProductoDigital extends MaterialCatalogo {
-    private String formato;
+public class DigitalProduct extends CatalogItem {
+    private String format;
 
-    protected ProductoDigital() {}
+    protected DigitalProduct() {}
 
-    public ProductoDigital(Long id, String nombre, String formato) {
-        super(id, nombre);
-        this.formato = formato;
+    public DigitalProduct(Long id, String name, String format) {
+        super(id, name);
+        this.format = format;
     }
 }
 ```
 
 Al guardar un producto de cada tipo, Hibernate genera filas equivalentes a las siguientes.
 
-| id | nombre | tipo | peso_gramos | formato |
+| id | name | kind | weight_grams | format |
 | --- | --- | --- | --- | --- |
-| 1 | Cuaderno A5 | FISICO | 220 | NULL |
-| 2 | Plantilla de inventario | DIGITAL | NULL | XLSX |
+| 1 | A5 Notebook | PHYSICAL | 220 | NULL |
+| 2 | Inventory Template | DIGITAL | NULL | XLSX |
+
+El discriminador `kind` indica qué clase Java debe reconstruir Hibernate para cada fila. Una consulta sobre la clase raíz recupera ambos subtipos. Se llama **consulta polimórfica**.
+
+```java
+List<CatalogItem> items = em.createQuery(
+    "select item from CatalogItem item order by item.id", CatalogItem.class
+).getResultList();
+```
+
+La primera posición contiene un `PhysicalProduct` y la segunda un `DigitalProduct`. `JpaModelsTest` comprueba ese comportamiento en el catálogo.
 
 ## Probar `JOINED` o `TABLE_PER_CLASS`
 
 Las estrategias se prueban por separado cambiando las anotaciones sobre las mismas clases y utilizando una base de prácticas nueva para cada ejecución.
 
-- **JOINED.** La clase raíz usa `@Inheritance(strategy = InheritanceType.JOINED)`. Se retiran las anotaciones de discriminador del ejemplo y se añade `@Table(name = "productos_fisicos")` a `ProductoFisico` y `@Table(name = "productos_digitales")` a `ProductoDigital`. La raíz conserva `material_catalogo(id, nombre)`. Las tablas hijas guardan `(id, peso_gramos)` y `(id, formato)`.
-- **TABLE_PER_CLASS.** La clase raíz usa `@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)`. En esta variante, la raíz abstracta se deja sin `@Table` y sin discriminador. Las dos clases concretas conservan sus nombres de tabla y se retiran sus `@DiscriminatorValue`. Cada tabla guarda `id`, `nombre` y su campo específico.
+### JOINED
+
+Pon `@Inheritance(strategy = InheritanceType.JOINED)` en la raíz y retira las anotaciones de discriminador. Añade `@Table(name = "physical_products")` a `PhysicalProduct` y `@Table(name = "digital_products")` a `DigitalProduct`.
+
+| Tabla | Filas de ejemplo |
+| --- | --- |
+| `catalog_items(id, name)` | `(1, 'A5 Notebook')` y `(2, 'Inventory Template')` |
+| `physical_products(id, weight_grams)` | `(1, 220)` |
+| `digital_products(id, format)` | `(2, 'XLSX')` |
+
+El `id` de cada tabla hija es su clave primaria y referencia la fila de la tabla raíz. Los datos de `PhysicalProduct(1)` se reconstruyen uniendo las dos filas con ID 1.
+
+### TABLE_PER_CLASS
+
+Pon `@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)` en la raíz abstracta y retira su `@Table` y las anotaciones de discriminador. Mantén en las clases concretas los nombres de tabla del ejemplo anterior.
+
+| Tabla | Fila de ejemplo |
+| --- | --- |
+| `physical_products(id, name, weight_grams)` | `(1, 'A5 Notebook', 220)` |
+| `digital_products(id, name, format)` | `(2, 'Inventory Template', 'XLSX')` |
+
+Cada subtipo guarda sus campos y los heredados en la misma tabla. Para recuperar toda la jerarquía, Hibernate puede reunir las filas con una unión SQL.
 
 El nombre de la estrategia de herencia es **`JOINED`**. La anotación **`@JoinTable`** del [apartado de relaciones](022%20Relaciones%20entre%20entidades%20con%20Hibernate.md) declara la tabla que vincula dos entidades asociadas.
 
-**Actividad.** Se persisten dos materiales con identificadores distintos. Después se dibujan las tablas resultantes de cada estrategia y se comprueba dónde queda almacenado el nombre. El registro SQL permite comparar las inserciones y las consultas.
+**Actividad.** En una base H2 de prácticas nueva, ejecuta `JpaModelsTest` con cada estrategia y observa el SQL del método `queriesPhysicalAndDigitalProductsTogether`. Para las alternativas, deja que Hibernate genere el esquema temporal con `-Dspring.flyway.enabled=false -Dspring.jpa.hibernate.ddl-auto=create-drop`. Comprueba en qué tabla queda almacenado el nombre en cada caso.

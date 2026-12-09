@@ -51,19 +51,22 @@ nav:
       - 02-SQL/021 Spring Data JPA y SQL.md
       - 02-SQL/022 Relaciones entre entidades con Hibernate.md
       - 02-SQL/023 Jerarquías de entidades con JPA.md
-  - 03 Pruebas:
-      - 03-Pruebas/031 Pruebas unitarias y MVC.md
-      - 03-Pruebas/032 Pruebas de integración.md
-      - 03-Pruebas/033 Pruebas de extremo a extremo.md
-  - 04 NoSQL:
-      - 04-NoSQL/041 MongoDB con Spring Data.md
-      - 04-NoSQL/042 Consultas e índices en MongoDB.md
-  - 05 Despliegue:
-      - 05-Despliegue/051 Despliegue en AWS.md
-      - 05-Despliegue/052 Docker con Spring Boot.md
-  - 06 Ampliaciones:
-      - 06-Ampliaciones/061 Spring Security y GraphQL.md
-      - 06-Ampliaciones/062 Patrones de diseño en Java.md
-      - 06-Ampliaciones/063 Principios SOLID en Java.md
-      - 06-Ampliaciones/064 Tipos de API web.md
-      - 06-Ampliaciones/065 Testing en Java.md
+      - 02-SQL/024 Migraciones con Flyway.md
+  - 03 Spring Security:
+      - 03-Seguridad/031 Spring Security.md
+  - 04 Pruebas:
+      - 04-Pruebas/041 Pruebas unitarias y MVC.md
+      - 04-Pruebas/042 Pruebas de integración.md
+      - 04-Pruebas/043 Pruebas de extremo a extremo.md
+  - 05 NoSQL:
+      - 05-NoSQL/051 MongoDB con Spring Data.md
+      - 05-NoSQL/052 Consultas e índices en MongoDB.md
+  - 06 Despliegue:
+      - 06-Despliegue/061 Despliegue en AWS.md
+      - 06-Despliegue/062 Docker con Spring Boot.md
+  - 07 Ampliaciones:
+      - 07-Ampliaciones/071 GraphQL.md
+      - 07-Ampliaciones/072 Patrones de diseño en Java.md
+      - 07-Ampliaciones/073 Principios SOLID en Java.md
+      - 07-Ampliaciones/074 Tipos de API web.md
+      - 07-Ampliaciones/075 Testing en Java.md

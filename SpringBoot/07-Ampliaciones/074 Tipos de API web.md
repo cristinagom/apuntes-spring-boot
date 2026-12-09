@@ -1,10 +1,10 @@
-[Índice de Spring Boot](../index.md) · [Introducción a REST](../01-Web/012%20API%20REST%20y%20validaci%C3%B3n.md) · [Ejemplo con GraphQL](061%20Spring%20Security%20y%20GraphQL.md)
+[Índice de Spring Boot](../index.md) · [Introducción a REST](../01-Web/012%20API%20REST%20y%20validaci%C3%B3n.md) · [Ejemplo con GraphQL](071%20GraphQL.md)
 
 Una misma aplicación puede ofrecer formas diferentes de comunicarse. La decisión depende de quién inicia el intercambio, qué espera recibir y si ambos lados necesitan enviar mensajes durante la interacción.
 
 | Enfoque | Cómo se comunica | Ejemplo con el catálogo |
 | --- | --- | --- |
-| **REST** | El cliente solicita o modifica recursos mediante peticiones HTTP. | `GET /api/productos/12` consulta un producto. |
+| **REST** | El cliente solicita o modifica recursos mediante peticiones HTTP. | `GET /api/products/12` consulta un producto. |
 | **GraphQL** | El cliente elige los campos que necesita según un esquema. Suele enviar la operación por HTTP. | Una pantalla solicita nombre y marca, mientras que otra pide también disponibilidad. |
 | **Webhook** | Un servicio envía una petición HTTP a la URL de otro servicio al producirse un evento. | El catálogo notifica a otro sistema que se añadió un producto. |
 | **WebSocket** | El cliente y el servidor intercambian mensajes sobre una conexión abierta. | Dos personas colaboran en la misma pantalla de inventario. |
@@ -15,7 +15,7 @@ flowchart LR
     C["Cliente"] <-->|"Consulta y respuesta: REST o GraphQL"| S["Servidor"]
     C <-->|"Mensajes: WebSocket"| S
     S -->|"Eventos: SSE"| C
-    S -->|"HTTP tras un evento: webhook"| R["Otro servicio"]
+    S -->|"HTTP tras un evento: webhook"| R["Otro service"]
 ```
 
 ## Ejemplo. Un producto nuevo, cuatro necesidades
