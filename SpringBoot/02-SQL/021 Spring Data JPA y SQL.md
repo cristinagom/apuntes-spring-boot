@@ -49,7 +49,7 @@ El constructor `protected Product()` permite a JPA reconstruir la entidad al lee
 
 ## JpaRepository o CrudRepository
 
-Para el catálogo recomiendo extender `JpaRepository<Product, Long>`. Así tenemos las operaciones CRUD, listados como `List` y paginación con `Pageable`. `Product` es la entidad y `Long` es el tipo de su identificador.
+En el catálogo de productos se extiende la interfaz `JpaRepository<Product, Long>`. Así tenemos las operaciones CRUD, listados como `List` y paginación con `Pageable`. `Product` es la entidad y `Long` es el tipo de su identificador.
 
 | Interfaz | Qué ofrece |
 | --- | --- |
