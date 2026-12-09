@@ -46,7 +46,7 @@ flowchart LR
     S -. "3 units" .-> C
 ```
 
-Los fragmentos muestran las anotaciones de Spring que usa el proyecto del catálogo. En el [apartado de inyección](005%20Inyecci%C3%B3n%20de%20dependencias.md#inyección-por-constructor) se explica cómo Spring conecta estas clases al arrancar.
+Los fragmentos muestran las anotaciones de Spring que usa el proyecto del catálogo. En el [apartado de inyección](005%20Inyecci%C3%B3n%20de%20dependencias.md#después-con-spring) se explica cómo Spring conecta estas clases al arrancar.
 
 ## El modelo
 
@@ -142,7 +142,7 @@ public class ProductController {
 }
 ```
 
-**Actividad.** ¿En qué clase se cambiaría el texto «Unidades disponibles»? ¿Dónde se añadiría otro producto de ejemplo? ¿Qué clase decide qué ocurre cuando el identificador no existe? El [ejemplo de inyección por constructor](005%20Inyecci%C3%B3n%20de%20dependencias.md#inyección-por-constructor) permite comprobar las respuestas.
+**Actividad.** ¿En qué clase se cambiaría el texto «Units available»? ¿Dónde se añadiría otro producto de ejemplo? ¿Qué clase decide qué ocurre cuando el identificador no existe? El [ejemplo con Java](005%20Inyecci%C3%B3n%20de%20dependencias.md#primero-con-java) permite comprobar las respuestas.
 
 ## Probar el catálogo de productos
 
