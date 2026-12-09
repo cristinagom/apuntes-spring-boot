@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/products/new');
   await expect(page).toHaveURL(/\/login$/);
   await page.locator('input[name="username"]').fill('editor');
-  await page.locator('input[name="password"]').fill('catalog-demo');
+  await page.locator('input[name="password"]').fill('editor');
   await page.getByRole('button', { name: /sign in/i }).click();
   await expect(page).toHaveURL(/\/products\/new(?:\?continue)?$/);
 });

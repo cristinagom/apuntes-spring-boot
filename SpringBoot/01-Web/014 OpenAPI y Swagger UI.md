@@ -14,7 +14,7 @@ En Spring Boot **4.2.0**, el starter de springdoc **3.2.1** es compatible con Sp
 </dependency>
 ```
 
-El ejemplo utiliza el catálogo con [JPA y H2](../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL.md). Desde la raíz se ejecuta `./mvnw -pl catalog spring-boot:run -Dspring-boot.run.profiles=dev`. Inicia sesión como `editor` con `catalog-demo` y abre una de estas rutas. Si el perfil modifica el puerto, la dirección se ajusta al puerto que muestra el registro.
+El ejemplo utiliza el catálogo con [JPA y H2](../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL.md). Desde la raíz se ejecuta `./mvnw -pl catalog spring-boot:run -Dspring-boot.run.profiles=dev`. Inicia sesión como `editor` con `editor` y abre una de estas rutas. Si el perfil modifica el puerto, la dirección se ajusta al puerto que muestra el registro.
 
 | Ruta local habitual                     | Qué muestra                                                     |
 | --------------------------------------- | --------------------------------------------------------------- |

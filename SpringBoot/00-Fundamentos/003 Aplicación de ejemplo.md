@@ -156,4 +156,4 @@ cd product-catalog
 ./mvnw -pl catalog spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-En Windows se usa `.\mvnw.cmd` en lugar de `./mvnw`. Cuando termine el arranque, se puede [abrir el catálogo en el navegador](http://localhost:8080/products) e iniciar sesión como `editor` con `catalog-demo` para probar el listado, la búsqueda y el alta. El [apartado de Spring Security](../03-Seguridad/031%20Spring%20Security.md) explica las cuentas de prácticas. El perfil `dev` carga datos de ejemplo en H2, que se ejecuta en memoria.
+En Windows se usa `.\mvnw.cmd` en lugar de `./mvnw`. Cuando termine el arranque, se puede [abrir el catálogo en el navegador](http://localhost:8080/products) e iniciar sesión como `editor` con `editor` para probar el listado, la búsqueda y el alta. El [apartado de Spring Security](../03-Seguridad/031%20Spring%20Security.md) explica las cuentas de prácticas. El perfil `dev` carga datos de ejemplo en H2, que se ejecuta en memoria.

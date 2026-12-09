@@ -14,8 +14,8 @@ Arranca el módulo `catalog` y abre `http://localhost:8080/products`. El navegad
 
 | Usuario de prácticas | Contraseña local | Permisos |
 | --- | --- | --- |
-| `reader` | `reader-demo` | Puede ver y buscar productos. |
-| `editor` | `catalog-demo` | Puede consultar y dar de alta productos. |
+| `reader` | `reader` | Puede ver y buscar productos. |
+| `editor` | `editor` | Puede consultar y dar de alta productos. |
 
 1. Entra como `reader` y comprueba que puedes ver `/products`. Si abres `/products/new`, recibirás `403 Forbidden`.
 2. Pulsa **Sign out** en el listado e inicia sesión como `editor`. Abre **New product**, guarda un producto y comprueba que aparece en el listado.
