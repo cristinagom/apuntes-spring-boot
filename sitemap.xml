@@ -2,118 +2,126 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/001%20Qu%C3%A9%20es%20Spring/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/002%20Arquitectura%20de%20un%20proyecto%20Spring%20Boot/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/003%20Aplicaci%C3%B3n%20de%20ejemplo/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/004%20Beans/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/005%20Inyecci%C3%B3n%20de%20dependencias/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/006%20DTO%20y%20mapeadores/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/007%20Gesti%C3%B3n%20de%20excepciones/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/00-Fundamentos/008%20Flujo%20de%20una%20petici%C3%B3n%20POST/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/01-Web/010%20Spring%20MVC/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/01-Web/011%20Thymeleaf%20y%20formularios/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/01-Web/012%20API%20REST%20y%20validaci%C3%B3n/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/01-Web/013%20CSS%20y%20Tailwind/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/01-Web/014%20OpenAPI%20y%20Swagger%20UI/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/02-SQL/021%20Spring%20Data%20JPA%20y%20SQL/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/02-SQL/022%20Relaciones%20entre%20entidades%20con%20Hibernate/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
          <loc>https://cristinagom.github.io/apuntes-spring-boot/02-SQL/023%20Jerarqu%C3%ADas%20de%20entidades%20con%20JPA/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/02-SQL/024%20Migraciones%20con%20Flyway/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/03-Pruebas/032%20Pruebas%20de%20integraci%C3%B3n/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/03-Seguridad/031%20Spring%20Security/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/03-Pruebas/033%20Pruebas%20de%20extremo%20a%20extremo/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/04-Pruebas/041%20Pruebas%20unitarias%20y%20MVC/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/04-NoSQL/041%20MongoDB%20con%20Spring%20Data/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/04-Pruebas/042%20Pruebas%20de%20integraci%C3%B3n/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/04-NoSQL/042%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/04-Pruebas/043%20Pruebas%20de%20extremo%20a%20extremo/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/05-Despliegue/051%20Despliegue%20en%20AWS/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/05-NoSQL/051%20MongoDB%20con%20Spring%20Data/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/05-Despliegue/052%20Docker%20con%20Spring%20Boot/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/05-NoSQL/052%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/06-Ampliaciones/061%20Spring%20Security%20y%20GraphQL/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/06-Despliegue/061%20Despliegue%20en%20AWS/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/06-Ampliaciones/062%20Patrones%20de%20dise%C3%B1o%20en%20Java/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/06-Despliegue/062%20Docker%20con%20Spring%20Boot/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/06-Ampliaciones/063%20Principios%20SOLID%20en%20Java/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/07-Ampliaciones/071%20GraphQL/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/06-Ampliaciones/064%20Tipos%20de%20API%20web/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/07-Ampliaciones/072%20Patrones%20de%20dise%C3%B1o%20en%20Java/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
     <url>
-         <loc>https://cristinagom.github.io/apuntes-spring-boot/06-Ampliaciones/065%20Testing%20en%20Java/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/07-Ampliaciones/073%20Principios%20SOLID%20en%20Java/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/07-Ampliaciones/074%20Tipos%20de%20API%20web/</loc>
+         <lastmod>2026-12-09</lastmod>
+    </url>
+    <url>
+         <loc>https://cristinagom.github.io/apuntes-spring-boot/07-Ampliaciones/075%20Testing%20en%20Java/</loc>
+         <lastmod>2026-12-09</lastmod>
     </url>
 </urlset>

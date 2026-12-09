@@ -10,11 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/06-Ampliaciones/065%20Testing%20en%20Java/">
+        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/05-NoSQL/051%20MongoDB%20con%20Spring%20Data/">
       
       
-        <link rel="prev" href="../064%20Tipos%20de%20API%20web/">
+        <link rel="prev" href="../../04-Pruebas/043%20Pruebas%20de%20extremo%20a%20extremo/">
       
+      
+        <link rel="next" href="../052%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/">
       
       
         
@@ -25,7 +27,7 @@
     
     
       
-        <title>065 Testing en Java - Apuntes de Spring Boot</title>
+        <title>051 MongoDB con Spring Data - Apuntes de Spring Boot</title>
       
     
     
@@ -74,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ejemplo-con-junit-jupiter" class="md-skip">
+        <a href="#guardar-y-buscar-documentos" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -110,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              065 Testing en Java
+              051 MongoDB con Spring Data
             
           </span>
         </div>
@@ -829,6 +831,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-SQL/024%20Migraciones%20con%20Flyway/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    024 Migraciones con Flyway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -861,7 +891,7 @@
   <span class="md-ellipsis">
     
   
-    03 Pruebas
+    03 Spring Security
   
 
     
@@ -877,7 +907,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    03 Pruebas
+    03 Spring Security
   
 
           </label>
@@ -890,70 +920,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC/" class="md-nav__link">
+      <a href="../../03-Seguridad/031%20Spring%20Security/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    031 Pruebas unitarias y MVC
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../03-Pruebas/032%20Pruebas%20de%20integraci%C3%B3n/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    032 Pruebas de integración
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../03-Pruebas/033%20Pruebas%20de%20extremo%20a%20extremo/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    033 Pruebas de extremo a extremo
+    031 Spring Security
   
 
     
@@ -999,7 +973,7 @@
   <span class="md-ellipsis">
     
   
-    04 NoSQL
+    04 Pruebas
   
 
     
@@ -1015,7 +989,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    04 NoSQL
+    04 Pruebas
   
 
           </label>
@@ -1028,14 +1002,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../04-NoSQL/041%20MongoDB%20con%20Spring%20Data/" class="md-nav__link">
+      <a href="../../04-Pruebas/041%20Pruebas%20unitarias%20y%20MVC/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    041 MongoDB con Spring Data
+    041 Pruebas unitarias y MVC
   
 
     
@@ -1056,96 +1030,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../04-NoSQL/042%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/" class="md-nav__link">
+      <a href="../../04-Pruebas/042%20Pruebas%20de%20integraci%C3%B3n/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    042 Consultas e índices en MongoDB
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    05 Despliegue
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    05 Despliegue
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-Despliegue/051%20Despliegue%20en%20AWS/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    051 Despliegue en AWS
+    042 Pruebas de integración
   
 
     
@@ -1166,14 +1058,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../05-Despliegue/052%20Docker%20con%20Spring%20Boot/" class="md-nav__link">
+      <a href="../../04-Pruebas/043%20Pruebas%20de%20extremo%20a%20extremo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    052 Docker con Spring Boot
+    043 Pruebas de extremo a extremo
   
 
     
@@ -1211,17 +1103,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    06 Ampliaciones
+    05 NoSQL
   
 
     
@@ -1232,128 +1124,16 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    06 Ampliaciones
+    05 NoSQL
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../061%20Spring%20Security%20y%20GraphQL/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    061 Spring Security y GraphQL
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../062%20Patrones%20de%20dise%C3%B1o%20en%20Java/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    062 Patrones de diseño en Java
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../063%20Principios%20SOLID%20en%20Java/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    063 Principios SOLID en Java
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../064%20Tipos%20de%20API%20web/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    064 Tipos de API web
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -1376,7 +1156,7 @@
   <span class="md-ellipsis">
     
   
-    065 Testing en Java
+    051 MongoDB con Spring Data
   
 
     
@@ -1394,7 +1174,7 @@
   <span class="md-ellipsis">
     
   
-    065 Testing en Java
+    051 MongoDB con Spring Data
   
 
     
@@ -1418,32 +1198,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ejemplo-con-junit-jupiter" class="md-nav__link">
+  <a href="#guardar-y-buscar-documentos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ejemplo con JUnit Jupiter
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dobles-de-prueba" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dobles de prueba
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#elegir-qué-comprobar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Elegir qué comprobar
+        Guardar y buscar documentos
       
     </span>
   </a>
@@ -1454,6 +1212,338 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../052%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    052 Consultas e índices en MongoDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 Despliegue
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    06 Despliegue
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-Despliegue/061%20Despliegue%20en%20AWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    061 Despliegue en AWS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-Despliegue/062%20Docker%20con%20Spring%20Boot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    062 Docker con Spring Boot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 Ampliaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    07 Ampliaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-Ampliaciones/071%20GraphQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    071 GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-Ampliaciones/072%20Patrones%20de%20dise%C3%B1o%20en%20Java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    072 Patrones de diseño en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-Ampliaciones/073%20Principios%20SOLID%20en%20Java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    073 Principios SOLID en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-Ampliaciones/074%20Tipos%20de%20API%20web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    074 Tipos de API web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-Ampliaciones/075%20Testing%20en%20Java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    075 Testing en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1491,32 +1581,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ejemplo-con-junit-jupiter" class="md-nav__link">
+  <a href="#guardar-y-buscar-documentos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ejemplo con JUnit Jupiter
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dobles-de-prueba" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dobles de prueba
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#elegir-qué-comprobar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Elegir qué comprobar
+        Guardar y buscar documentos
       
     </span>
   </a>
@@ -1540,63 +1608,67 @@
 
 
 
-  <h1>065 Testing en Java</h1>
+  <h1>051 MongoDB con Spring Data</h1>
 
-<p><a href="../../">Índice de Spring Boot</a> · <a href="../../03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC/">Pruebas en una aplicación Spring Boot</a></p>
-<p>Una prueba automatizada expresa qué resultado se espera de un comportamiento. Si la prueba se estructura en <strong>preparar</strong>, <strong>ejecutar</strong> y <strong>comprobar</strong>, es más fácil leer qué condición se está verificando. En un proyecto Java con Maven, el código principal se encuentra en <code>src/main/java</code> y las pruebas en <code>src/test/java</code>. En las prácticas se ejecutan con <code>./mvnw test</code>.</p>
-<h2 id="ejemplo-con-junit-jupiter">Ejemplo con JUnit Jupiter<a class="headerlink" href="#ejemplo-con-junit-jupiter" title="Permanent link">&para;</a></h2>
-<p>La clase de prueba pertenece al mismo paquete que el ejemplo de <a href="../062%20Patrones%20de%20dise%C3%B1o%20en%20Java/">Strategy</a>. El primer caso comprueba un resultado. El segundo verifica una excepción.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.math.BigDecimal</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Test</span><span class="p">;</span>
-<span class="kn">import static</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Assertions.assertEquals</span><span class="p">;</span>
-<span class="kn">import static</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Assertions.assertThrows</span><span class="p">;</span>
-
-<span class="kd">class</span> <span class="nc">ServicioEntregaTest</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nd">@Test</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">calculaElCosteDeDosUnidades</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">servicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ServicioEntrega</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Mensajeria</span><span class="p">());</span>
-
-<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">coste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">servicio</span><span class="p">.</span><span class="na">calcularCoste</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
-
-<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">BigDecimal</span><span class="p">(</span><span class="s">"5.00"</span><span class="p">),</span><span class="w"> </span><span class="n">coste</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="nd">@Test</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">rechazaUnaCantidadQueNoEsPositiva</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">servicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ServicioEntrega</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">RecogidaEnCentro</span><span class="p">());</span>
-
-<span class="w">        </span><span class="n">assertThrows</span><span class="p">(</span><span class="n">IllegalArgumentException</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">servicio</span><span class="p">.</span><span class="na">calcularCoste</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
-<p>En este caso <code>new BigDecimal("5.00")</code> conserva la escala esperada. Si el contrato exige solo equivalencia numérica, conviene comparar mediante <code>compareTo</code>.</p>
-<h2 id="dobles-de-prueba">Dobles de prueba<a class="headerlink" href="#dobles-de-prueba" title="Permanent link">&para;</a></h2>
+<p><a href="../../">Índice de Spring Boot</a> · <a href="../../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL/">Modelo SQL para comparar</a></p>
+<p>En la versión SQL del catálogo, los productos son filas. En MongoDB, los productos pueden ser documentos BSON guardados en una colección. El documento puede contener listas y objetos. Modela según cómo se consultan y cambian los datos.</p>
 <table>
 <thead>
 <tr>
-<th>Doble</th>
-<th>Cuándo se utiliza</th>
+<th>Decisión</th>
+<th>Cuándo encaja</th>
+<th>Ejemplo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Stub</td>
-<td>Devuelve un resultado preparado para el escenario.</td>
+<td>Embeber datos</td>
+<td>Se leen con el producto, tienen tamaño acotado y comparten su ciclo de vida</td>
+<td>Etiquetas o dimensiones del producto</td>
 </tr>
 <tr>
-<td>Fake</td>
-<td>Tiene una implementación funcional simplificada, como un repositorio en memoria.</td>
-</tr>
-<tr>
-<td>Mock</td>
-<td>Permite comprobar que se produjo una interacción concreta con una dependencia.</td>
+<td>Referenciar por ID</td>
+<td>Muchos productos comparten la misma información y esta cambia de forma independiente</td>
+<td>Fabricante con datos de contacto y catálogo propio</td>
 </tr>
 </tbody>
 </table>
-<p>Una lambda como <code>ReglaEntrega sinCoste = cantidad -&gt; BigDecimal.ZERO</code> sirve de stub. Un mock de Mockito puede ser útil si el comportamiento exige, por ejemplo, emitir una notificación una sola vez. Para comprobar un cálculo suele bastar con verificar el resultado observable. Conviene mantener reales el código y la regla que se quieren comprobar.</p>
-<h2 id="elegir-qué-comprobar">Elegir qué comprobar<a class="headerlink" href="#elegir-qué-comprobar" title="Permanent link">&para;</a></h2>
-<p>Para una regla se utiliza una prueba unitaria con casos normales, límites y errores. Para verificar que piezas distintas colaboran, se diseña una prueba de <a href="../../03-Pruebas/032%20Pruebas%20de%20integraci%C3%B3n/">integración</a>. Para verificar un recorrido completo desde el punto de vista de quien usa la aplicación, se emplea una prueba de <a href="../../03-Pruebas/033%20Pruebas%20de%20extremo%20a%20extremo/">extremo a extremo</a>.</p>
-<p><strong>Actividad.</strong> Se prueba una regla de envío con un mínimo de tres unidades, comprobando dos y tres. Los nombres de las pruebas deben indicar qué condición activa cada resultado.</p>
+<p>El módulo <code>mongodb</code> del catálogo incluye el ejemplo y la dependencia <code>spring-boot-starter-data-mongodb</code>. Usa una instancia local MongoDB en el puerto 27017 o configura <code>MONGODB_URI</code> para tu entorno de prácticas.</p>
+<div class="highlight"><pre><span></span><code><span class="na">spring.mongodb.uri</span><span class="o">=</span><span class="s">${MONGODB_URI:mongodb://localhost:27017/inventory}</span>
+</code></pre></div>
+<p>En Boot 4 la configuración de conexión usa <code>spring.mongodb.uri</code>. Los tutoriales de Boot 3 suelen mostrar <code>spring.data.mongodb.uri</code>.</p>
+<h2 id="guardar-y-buscar-documentos">Guardar y buscar documentos<a class="headerlink" href="#guardar-y-buscar-documentos" title="Permanent link">&para;</a></h2>
+<p>Crea <code>ProductDocument.java</code> y <code>ProductDocumentRepository.java</code> por separado. En este modelo <code>@Document</code> indica la colección y <code>@Id</code> se corresponde con el campo BSON <code>_id</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.data.annotation.Id</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.data.mongodb.core.mapping.Document</span><span class="p">;</span>
+
+<span class="nd">@Document</span><span class="p">(</span><span class="n">collection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"products"</span><span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">ProductDocument</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@Id</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">brand</span><span class="p">,</span>
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">tags</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.data.mongodb.repository.MongoRepository</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">ProductDocumentRepository</span>
+<span class="w">        </span><span class="kd">extends</span><span class="w"> </span><span class="n">MongoRepository</span><span class="o">&lt;</span><span class="n">ProductDocument</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ProductDocument</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">findByTagsContaining</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">tag</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Desde un servicio que reciba el repositorio por constructor, guarda un documento con <code>repository.save(new ProductDocument(null, "A5 Notebook", "North Paper", List.of("stationery")))</code>. Comprueba que la instancia que devuelve <code>save</code> tiene un ID. Ejecuta <code>findByTagsContaining("stationery")</code> y compara los resultados.</p>
+<p>Conéctate con <code>mongosh</code> y comprueba los documentos directamente.</p>
+<div class="highlight"><pre><span></span><code><span class="nx">use</span><span class="w"> </span><span class="nx">inventory</span>
+<span class="nx">db</span><span class="p">.</span><span class="nx">products</span><span class="p">.</span><span class="nx">find</span><span class="p">({</span><span class="w"> </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="s2">"stationery"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="p">})</span>
+<span class="nx">db</span><span class="p">.</span><span class="nx">products</span><span class="p">.</span><span class="nx">createIndex</span><span class="p">({</span><span class="w"> </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">})</span>
+<span class="nx">db</span><span class="p">.</span><span class="nx">products</span><span class="p">.</span><span class="nx">find</span><span class="p">({</span><span class="w"> </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="s2">"stationery"</span><span class="w"> </span><span class="p">}).</span><span class="nx">explain</span><span class="p">(</span><span class="s2">"executionStats"</span><span class="p">)</span>
+</code></pre></div>
+<p>El índice facilita consultas por etiqueta en colecciones grandes. En una colección pequeña, el planificador puede elegir un recorrido completo. Para consultas dinámicas, proyecciones o actualizaciones concretas, inyecta <code>MongoTemplate</code> en el constructor. Por ejemplo, <code>Query.query(Criteria.where("tags").is("stationery"))</code> permite construir el filtro desde Java y pasarlo a <code>mongoTemplate.find(query, ProductDocument.class)</code>.</p>
+<p><strong>Práctica.</strong> Se añaden las dimensiones como objeto embebido y se crea otro producto con dos etiquetas. Se consulta por una etiqueta y una dimensión. Después se decide cómo representar a un fabricante cuando su teléfono debe actualizarse para todos los productos que lo comparten.</p>
+<p><a href="../052%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/">Siguiente: consultas e índices en MongoDB</a>.</p>
 
 
 

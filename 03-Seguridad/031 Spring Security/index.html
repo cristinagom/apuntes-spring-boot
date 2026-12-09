@@ -10,13 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/06-Ampliaciones/062%20Patrones%20de%20dise%C3%B1o%20en%20Java/">
+        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/03-Seguridad/031%20Spring%20Security/">
       
       
-        <link rel="prev" href="../061%20Spring%20Security%20y%20GraphQL/">
+        <link rel="prev" href="../../02-SQL/024%20Migraciones%20con%20Flyway/">
       
       
-        <link rel="next" href="../063%20Principios%20SOLID%20en%20Java/">
+        <link rel="next" href="../../04-Pruebas/041%20Pruebas%20unitarias%20y%20MVC/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>062 Patrones de diseño en Java - Apuntes de Spring Boot</title>
+        <title>031 Spring Security - Apuntes de Spring Boot</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ejemplo-elegir-la-regla-de-entrega-con-strategy" class="md-skip">
+        <a href="#probar-el-login-del-catálogo" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -112,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              062 Patrones de diseño en Java
+              031 Spring Security
             
           </span>
         </div>
@@ -831,6 +831,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-SQL/024%20Migraciones%20con%20Flyway/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    024 Migraciones con Flyway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -842,18 +870,20 @@
       
   
   
+    
   
   
+  
     
     
     
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
           <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
@@ -863,7 +893,7 @@
   <span class="md-ellipsis">
     
   
-    03 Pruebas
+    03 Spring Security
   
 
     
@@ -874,12 +904,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    03 Pruebas
+    03 Spring Security
   
 
           </label>
@@ -889,17 +919,42 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../../03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    031 Spring Security
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    031 Pruebas unitarias y MVC
+    031 Spring Security
   
 
     
@@ -908,62 +963,57 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../03-Pruebas/032%20Pruebas%20de%20integraci%C3%B3n/" class="md-nav__link">
+      
         
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    032 Pruebas de integración
-  
 
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
   
   
   
   
-    <li class="md-nav__item">
-      <a href="../../03-Pruebas/033%20Pruebas%20de%20extremo%20a%20extremo/" class="md-nav__link">
-        
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#probar-el-login-del-catálogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Probar el login del catálogo
+      
+    </span>
+  </a>
   
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#las-reglas-del-catálogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las reglas del catálogo
+      
+    </span>
+  </a>
   
-  <span class="md-ellipsis">
-    
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#una-primera-idea-de-jwt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una primera idea de JWT
+      
+    </span>
+  </a>
   
-    033 Pruebas de extremo a extremo
+</li>
+      
+    </ul>
   
-
-    
-  </span>
-  
-  
-
-      </a>
+</nav>
+      
     </li>
   
 
@@ -1001,7 +1051,7 @@
   <span class="md-ellipsis">
     
   
-    04 NoSQL
+    04 Pruebas
   
 
     
@@ -1017,7 +1067,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    04 NoSQL
+    04 Pruebas
   
 
           </label>
@@ -1030,14 +1080,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../04-NoSQL/041%20MongoDB%20con%20Spring%20Data/" class="md-nav__link">
+      <a href="../../04-Pruebas/041%20Pruebas%20unitarias%20y%20MVC/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    041 MongoDB con Spring Data
+    041 Pruebas unitarias y MVC
   
 
     
@@ -1058,14 +1108,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../../04-NoSQL/042%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/" class="md-nav__link">
+      <a href="../../04-Pruebas/042%20Pruebas%20de%20integraci%C3%B3n/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    042 Consultas e índices en MongoDB
+    042 Pruebas de integración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-Pruebas/043%20Pruebas%20de%20extremo%20a%20extremo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    043 Pruebas de extremo a extremo
   
 
     
@@ -1111,7 +1189,7 @@
   <span class="md-ellipsis">
     
   
-    05 Despliegue
+    05 NoSQL
   
 
     
@@ -1127,7 +1205,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    05 Despliegue
+    05 NoSQL
   
 
           </label>
@@ -1140,14 +1218,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../05-Despliegue/051%20Despliegue%20en%20AWS/" class="md-nav__link">
+      <a href="../../05-NoSQL/051%20MongoDB%20con%20Spring%20Data/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    051 Despliegue en AWS
+    051 MongoDB con Spring Data
   
 
     
@@ -1168,14 +1246,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../05-Despliegue/052%20Docker%20con%20Spring%20Boot/" class="md-nav__link">
+      <a href="../../05-NoSQL/052%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    052 Docker con Spring Boot
+    052 Consultas e índices en MongoDB
   
 
     
@@ -1200,20 +1278,18 @@
       
   
   
-    
   
   
-  
     
     
     
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
@@ -1223,7 +1299,7 @@
   <span class="md-ellipsis">
     
   
-    06 Ampliaciones
+    06 Despliegue
   
 
     
@@ -1234,12 +1310,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
-    06 Ampliaciones
+    06 Despliegue
   
 
           </label>
@@ -1252,14 +1328,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../061%20Spring%20Security%20y%20GraphQL/" class="md-nav__link">
+      <a href="../../06-Despliegue/061%20Despliegue%20en%20AWS/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    061 Spring Security y GraphQL
+    061 Despliegue en AWS
   
 
     
@@ -1277,24 +1353,63 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-Despliegue/062%20Docker%20con%20Spring%20Boot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
     
   
+    062 Docker con Spring Boot
+  
+
+    
+  </span>
   
   
-    <li class="md-nav__item md-nav__item--active">
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+    </li>
+  
+
+    
       
       
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
           
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
     
   
-    062 Patrones de diseño en Java
+    07 Ampliaciones
   
 
     
@@ -1302,58 +1417,19 @@
   
   
 
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
   
-  
-  <span class="md-ellipsis">
-    
-  
-    062 Patrones de diseño en Java
-  
-
-    
-  </span>
-  
+    07 Ampliaciones
   
 
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Tabla de contenidos
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#ejemplo-elegir-la-regla-de-entrega-con-strategy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ejemplo. Elegir la regla de entrega con Strategy
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1362,14 +1438,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../063%20Principios%20SOLID%20en%20Java/" class="md-nav__link">
+      <a href="../../07-Ampliaciones/071%20GraphQL/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    063 Principios SOLID en Java
+    071 GraphQL
   
 
     
@@ -1390,14 +1466,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../064%20Tipos%20de%20API%20web/" class="md-nav__link">
+      <a href="../../07-Ampliaciones/072%20Patrones%20de%20dise%C3%B1o%20en%20Java/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    064 Tipos de API web
+    072 Patrones de diseño en Java
   
 
     
@@ -1418,14 +1494,70 @@
   
   
     <li class="md-nav__item">
-      <a href="../065%20Testing%20en%20Java/" class="md-nav__link">
+      <a href="../../07-Ampliaciones/073%20Principios%20SOLID%20en%20Java/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    065 Testing en Java
+    073 Principios SOLID en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-Ampliaciones/074%20Tipos%20de%20API%20web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    074 Tipos de API web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-Ampliaciones/075%20Testing%20en%20Java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    075 Testing en Java
   
 
     
@@ -1471,10 +1603,32 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ejemplo-elegir-la-regla-de-entrega-con-strategy" class="md-nav__link">
+  <a href="#probar-el-login-del-catálogo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ejemplo. Elegir la regla de entrega con Strategy
+        Probar el login del catálogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#las-reglas-del-catálogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las reglas del catálogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#una-primera-idea-de-jwt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una primera idea de JWT
       
     </span>
   </a>
@@ -1498,93 +1652,60 @@
 
 
 
-  <h1>062 Patrones de diseño en Java</h1>
+  <h1>031 Spring Security</h1>
 
-<p><a href="../../">Índice de Spring Boot</a> · <a href="../063%20Principios%20SOLID%20en%20Java/">Siguiente: principios SOLID</a></p>
-<p>Un <strong>patrón de diseño</strong> describe una forma habitual de resolver un problema de diseño que se repite. La utilidad del patrón depende del cambio que se espera en el programa.</p>
+<p><a href="../../">Índice de Spring Boot</a> · <a href="../../02-SQL/024%20Migraciones%20con%20Flyway/">Anterior: Flyway</a> · <a href="../../04-Pruebas/041%20Pruebas%20unitarias%20y%20MVC/">Siguiente: pruebas</a></p>
+<p><strong>Spring Security</strong> comprueba quién hace una petición y qué puede hacer. La <strong>autenticación</strong> identifica al usuario cuando inicia sesión. La <strong>autorización</strong> decide si ese usuario tiene permiso para usar una ruta o ejecutar una operación.</p>
+<h2 id="probar-el-login-del-catálogo">Probar el login del catálogo<a class="headerlink" href="#probar-el-login-del-catálogo" title="Permanent link">&para;</a></h2>
+<p>Al añadir <code>spring-boot-starter-security</code> a una aplicación web, Spring Boot activa una configuración de seguridad. Cuando se deja la configuración inicial, Spring Boot proporciona un usuario de desarrollo y Spring Security genera la página de login. El catálogo conserva esa página y define sus propias cuentas y reglas. <a href="https://docs.spring.io/spring-boot/reference/web/spring-security.html">Seguridad web con Spring Boot</a> · <a href="https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/form.html">Inicio de sesión por formulario</a></p>
+<p>Arranca el módulo <code>catalog</code> y abre <code>http://localhost:8080/products</code>. El navegador irá a <code>/login</code>. Después de iniciar sesión volverá al listado.</p>
+<div class="highlight"><pre><span></span><code>./mvnw<span class="w"> </span>-pl<span class="w"> </span>catalog<span class="w"> </span>spring-boot:run<span class="w"> </span>-Dspring-boot.run.profiles<span class="o">=</span>dev
+</code></pre></div>
 <table>
 <thead>
 <tr>
-<th>Familia</th>
-<th>Patrón</th>
-<th>Problema que ayuda a resolver</th>
+<th>Usuario de prácticas</th>
+<th>Contraseña local</th>
+<th>Permisos</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Creación</td>
-<td>Factory Method</td>
-<td>Dejar que una subclase decida qué implementación crear dentro de un proceso común.</td>
+<td><code>reader</code></td>
+<td><code>reader-demo</code></td>
+<td>Puede ver y buscar productos.</td>
 </tr>
 <tr>
-<td>Creación</td>
-<td>Builder</td>
-<td>Construir paso a paso un objeto con varias opciones.</td>
-</tr>
-<tr>
-<td>Estructura</td>
-<td>Adapter</td>
-<td>Adaptar la interfaz de un código existente al contrato que necesita el programa.</td>
-</tr>
-<tr>
-<td>Estructura</td>
-<td>Decorator</td>
-<td>Añadir un comportamiento envolviendo un objeto sin cambiar el contrato.</td>
-</tr>
-<tr>
-<td>Comportamiento</td>
-<td>Strategy</td>
-<td>Sustituir una regla o un algoritmo sin reescribir la clase que lo utiliza.</td>
-</tr>
-<tr>
-<td>Comportamiento</td>
-<td>Observer</td>
-<td>Notificar un cambio a los componentes suscritos.</td>
+<td><code>editor</code></td>
+<td><code>catalog-demo</code></td>
+<td>Puede consultar y dar de alta productos.</td>
 </tr>
 </tbody>
 </table>
-<p>Los patrones de diseño anteriores resuelven problemas en el código. Una arquitectura en capas organiza responsabilidades a escala de una aplicación. En el <a href="../../00-Fundamentos/003%20Aplicaci%C3%B3n%20de%20ejemplo/">catálogo en memoria</a>, las capas separan el acceso a datos, las reglas y la presentación.</p>
-<h2 id="ejemplo-elegir-la-regla-de-entrega-con-strategy">Ejemplo. Elegir la regla de entrega con Strategy<a class="headerlink" href="#ejemplo-elegir-la-regla-de-entrega-con-strategy" title="Permanent link">&para;</a></h2>
-<p>Una tienda permite recoger un producto en el punto de venta o enviarlo mediante mensajería. Cada opción calcula su propio coste. La clase que prepara el importe recibe la regla como parámetro del constructor.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.math.BigDecimal</span><span class="p">;</span>
-
-<span class="kd">interface</span> <span class="nc">ReglaEntrega</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">BigDecimal</span><span class="w"> </span><span class="nf">coste</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">unidades</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="kd">class</span> <span class="nc">RecogidaEnCentro</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">ReglaEntrega</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">BigDecimal</span><span class="w"> </span><span class="nf">coste</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">unidades</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">BigDecimal</span><span class="p">.</span><span class="na">ZERO</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-
-<span class="kd">class</span> <span class="nc">Mensajeria</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">ReglaEntrega</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">BigDecimal</span><span class="w"> </span><span class="nf">coste</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">unidades</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">BigDecimal</span><span class="p">(</span><span class="s">"2.50"</span><span class="p">).</span><span class="na">multiply</span><span class="p">(</span><span class="n">BigDecimal</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="n">unidades</span><span class="p">));</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-
-<span class="kd">class</span> <span class="nc">ServicioEntrega</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ReglaEntrega</span><span class="w"> </span><span class="n">regla</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">ServicioEntrega</span><span class="p">(</span><span class="n">ReglaEntrega</span><span class="w"> </span><span class="n">regla</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">regla</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">regla</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">BigDecimal</span><span class="w"> </span><span class="nf">calcularCoste</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">unidades</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">unidades</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span><span class="s">"Debe haber al menos una unidad"</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">regla</span><span class="p">.</span><span class="na">coste</span><span class="p">(</span><span class="n">unidades</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
+<ol>
+<li>Entra como <code>reader</code> y comprueba que puedes ver <code>/products</code>. Si abres <code>/products/new</code>, recibirás <code>403 Forbidden</code>.</li>
+<li>Pulsa <strong>Sign out</strong> en el listado e inicia sesión como <code>editor</code>. Abre <strong>New product</strong>, guarda un producto y comprueba que aparece en el listado.</li>
+</ol>
+<p>El perfil <code>prod</code> requiere definir <code>CATALOG_EDITOR_PASSWORD</code>. Para disponer también de una cuenta <code>reader</code> en ese perfil, define <code>CATALOG_READER_PASSWORD</code>. Las cuentas se cargan en memoria mediante <code>InMemoryUserDetailsManager</code>. <code>PasswordEncoderFactories.createDelegatingPasswordEncoder()</code> permite registrar las contraseñas codificadas.</p>
+<h2 id="las-reglas-del-catálogo">Las reglas del catálogo<a class="headerlink" href="#las-reglas-del-catálogo" title="Permanent link">&para;</a></h2>
+<p>Este es el método de configuración de <code>SecurityConfig</code>. Las reglas se evalúan en orden y la primera que coincide decide el acceso. <code>hasRole("EDITOR")</code> permite al editor acceder al formulario de alta y crear productos desde la web o la API.</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@Bean</span>
+<span class="n">SecurityFilterChain</span><span class="w"> </span><span class="nf">securityFilterChain</span><span class="p">(</span><span class="n">HttpSecurity</span><span class="w"> </span><span class="n">http</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">http</span>
+<span class="w">        </span><span class="p">.</span><span class="na">authorizeHttpRequests</span><span class="p">(</span><span class="n">auth</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">auth</span>
+<span class="w">            </span><span class="p">.</span><span class="na">requestMatchers</span><span class="p">(</span><span class="s">"/css/**"</span><span class="p">,</span><span class="w"> </span><span class="s">"/actuator/health"</span><span class="p">,</span><span class="w"> </span><span class="s">"/error"</span><span class="p">).</span><span class="na">permitAll</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">requestMatchers</span><span class="p">(</span><span class="n">HttpMethod</span><span class="p">.</span><span class="na">GET</span><span class="p">,</span><span class="w"> </span><span class="s">"/products/new"</span><span class="p">).</span><span class="na">hasRole</span><span class="p">(</span><span class="s">"EDITOR"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">requestMatchers</span><span class="p">(</span><span class="n">HttpMethod</span><span class="p">.</span><span class="na">POST</span><span class="p">,</span><span class="w"> </span><span class="s">"/api/products"</span><span class="p">,</span><span class="w"> </span><span class="s">"/products"</span><span class="p">).</span><span class="na">hasRole</span><span class="p">(</span><span class="s">"EDITOR"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">anyRequest</span><span class="p">().</span><span class="na">authenticated</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="na">formLogin</span><span class="p">(</span><span class="n">Customizer</span><span class="p">.</span><span class="na">withDefaults</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="na">csrf</span><span class="p">(</span><span class="n">csrf</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">csrf</span><span class="p">.</span><span class="na">spa</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><code>new ServicioEntrega(new Mensajeria()).calcularCoste(2)</code> devuelve <code>5.00</code>. Si se usa <code>RecogidaEnCentro</code>, se obtiene cero. Una nueva modalidad de entrega se incorpora como otra implementación de <code>ReglaEntrega</code>.</p>
-<pre class="mermaid"><code>flowchart LR
-    S["ServicioEntrega"] --&gt; R["ReglaEntrega"]
-    A["RecogidaEnCentro"] -. "implementa" .-&gt; R
-    B["Mensajería"] -. "implementa" .-&gt; R</code></pre>
-<p><strong>Actividad.</strong> Se añade una regla que aplica envío gratuito a partir de tres unidades. Se comprueban los casos de dos y tres unidades.</p>
+<p>Tras el login, Spring guarda la autenticación en la sesión. El navegador envía la cookie de sesión en las peticiones siguientes. Los formularios Thymeleaf envían un token <strong>CSRF</strong>, que permite comprobar que la petición de escritura se originó en la aplicación. En Swagger UI, la configuración del catálogo envía el token en la cabecera <code>X-XSRF-TOKEN</code> para que también puedas practicar el alta desde la API con la sesión iniciada. <a href="https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html">Protección CSRF en Spring Security</a></p>
+<h2 id="una-primera-idea-de-jwt">Una primera idea de JWT<a class="headerlink" href="#una-primera-idea-de-jwt" title="Permanent link">&para;</a></h2>
+<p>Un <strong>JWT</strong> es un formato de token. En una API que utilice JWT firmados, un emisor de confianza entrega un token al cliente. El cliente lo presenta en cada petición mediante <code>Authorization: Bearer &lt;token&gt;</code>. El servidor comprueba la firma, quién lo emitió, a qué API va dirigido y si ha caducado. Después aplica las reglas de acceso usando los datos validados del token. <a href="https://www.rfc-editor.org/rfc/rfc7519.html">Estándar JWT</a> · <a href="https://www.rfc-editor.org/rfc/rfc8725.html">Buenas prácticas de validación de JWT</a></p>
+<p>La firma permite comprobar que el contenido es auténtico. El contenido de un JWT firmado puede leerse, así que las contraseñas y otros secretos se mantienen fuera del token. Spring Security ofrece <code>JwtDecoder</code> para verificar y leer JWT. En la práctica del catálogo usaremos el formulario y la sesión que acabas de probar. <a href="https://docs.spring.io/spring-security/reference/api/java/org/springframework/security/oauth2/jwt/JwtDecoder.html">API de JwtDecoder</a></p>
 
 
 

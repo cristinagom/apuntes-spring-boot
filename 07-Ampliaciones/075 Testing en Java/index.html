@@ -10,13 +10,11 @@
       
       
       
-        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/05-Despliegue/051%20Despliegue%20en%20AWS/">
+        <link rel="canonical" href="https://cristinagom.github.io/apuntes-spring-boot/07-Ampliaciones/075%20Testing%20en%20Java/">
       
       
-        <link rel="prev" href="../../04-NoSQL/042%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/">
+        <link rel="prev" href="../074%20Tipos%20de%20API%20web/">
       
-      
-        <link rel="next" href="../052%20Docker%20con%20Spring%20Boot/">
       
       
         
@@ -27,7 +25,7 @@
     
     
       
-        <title>051 Despliegue en AWS - Apuntes de Spring Boot</title>
+        <title>075 Testing en Java - Apuntes de Spring Boot</title>
       
     
     
@@ -76,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#preparar-el-jar" class="md-skip">
+        <a href="#ejemplo-con-junit-jupiter" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -112,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              051 Despliegue en AWS
+              075 Testing en Java
             
           </span>
         </div>
@@ -831,6 +829,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-SQL/024%20Migraciones%20con%20Flyway/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    024 Migraciones con Flyway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -863,7 +889,7 @@
   <span class="md-ellipsis">
     
   
-    03 Pruebas
+    03 Spring Security
   
 
     
@@ -879,7 +905,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    03 Pruebas
+    03 Spring Security
   
 
           </label>
@@ -892,70 +918,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../03-Pruebas/031%20Pruebas%20unitarias%20y%20MVC/" class="md-nav__link">
+      <a href="../../03-Seguridad/031%20Spring%20Security/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    031 Pruebas unitarias y MVC
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../03-Pruebas/032%20Pruebas%20de%20integraci%C3%B3n/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    032 Pruebas de integración
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../03-Pruebas/033%20Pruebas%20de%20extremo%20a%20extremo/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    033 Pruebas de extremo a extremo
+    031 Spring Security
   
 
     
@@ -1001,7 +971,7 @@
   <span class="md-ellipsis">
     
   
-    04 NoSQL
+    04 Pruebas
   
 
     
@@ -1017,7 +987,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    04 NoSQL
+    04 Pruebas
   
 
           </label>
@@ -1030,14 +1000,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../04-NoSQL/041%20MongoDB%20con%20Spring%20Data/" class="md-nav__link">
+      <a href="../../04-Pruebas/041%20Pruebas%20unitarias%20y%20MVC/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    041 MongoDB con Spring Data
+    041 Pruebas unitarias y MVC
   
 
     
@@ -1058,14 +1028,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../../04-NoSQL/042%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/" class="md-nav__link">
+      <a href="../../04-Pruebas/042%20Pruebas%20de%20integraci%C3%B3n/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    042 Consultas e índices en MongoDB
+    042 Pruebas de integración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-Pruebas/043%20Pruebas%20de%20extremo%20a%20extremo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    043 Pruebas de extremo a extremo
   
 
     
@@ -1090,20 +1088,18 @@
       
   
   
-    
   
   
-  
     
     
     
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
           <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
@@ -1113,7 +1109,7 @@
   <span class="md-ellipsis">
     
   
-    05 Despliegue
+    05 NoSQL
   
 
     
@@ -1124,12 +1120,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    05 Despliegue
+    05 NoSQL
   
 
           </label>
@@ -1139,42 +1135,17 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    051 Despliegue en AWS
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../../05-NoSQL/051%20MongoDB%20con%20Spring%20Data/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    051 Despliegue en AWS
+    051 MongoDB con Spring Data
   
 
     
@@ -1183,57 +1154,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Tabla de contenidos
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#preparar-el-jar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Preparar el JAR
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#crear-el-entorno-de-prácticas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Crear el entorno de prácticas
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ampliación-con-sql-persistente" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ampliación con SQL persistente
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -1246,14 +1166,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../052%20Docker%20con%20Spring%20Boot/" class="md-nav__link">
+      <a href="../../05-NoSQL/052%20Consultas%20e%20%C3%ADndices%20en%20MongoDB/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    052 Docker con Spring Boot
+    052 Consultas e índices en MongoDB
   
 
     
@@ -1299,7 +1219,7 @@
   <span class="md-ellipsis">
     
   
-    06 Ampliaciones
+    06 Despliegue
   
 
     
@@ -1315,7 +1235,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    06 Ampliaciones
+    06 Despliegue
   
 
           </label>
@@ -1328,14 +1248,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../06-Ampliaciones/061%20Spring%20Security%20y%20GraphQL/" class="md-nav__link">
+      <a href="../../06-Despliegue/061%20Despliegue%20en%20AWS/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    061 Spring Security y GraphQL
+    061 Despliegue en AWS
   
 
     
@@ -1356,14 +1276,98 @@
   
   
     <li class="md-nav__item">
-      <a href="../../06-Ampliaciones/062%20Patrones%20de%20dise%C3%B1o%20en%20Java/" class="md-nav__link">
+      <a href="../../06-Despliegue/062%20Docker%20con%20Spring%20Boot/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    062 Patrones de diseño en Java
+    062 Docker con Spring Boot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 Ampliaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    07 Ampliaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../071%20GraphQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    071 GraphQL
   
 
     
@@ -1384,14 +1388,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../06-Ampliaciones/063%20Principios%20SOLID%20en%20Java/" class="md-nav__link">
+      <a href="../072%20Patrones%20de%20dise%C3%B1o%20en%20Java/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    063 Principios SOLID en Java
+    072 Patrones de diseño en Java
   
 
     
@@ -1412,14 +1416,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../06-Ampliaciones/064%20Tipos%20de%20API%20web/" class="md-nav__link">
+      <a href="../073%20Principios%20SOLID%20en%20Java/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    064 Tipos de API web
+    073 Principios SOLID en Java
   
 
     
@@ -1440,14 +1444,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../06-Ampliaciones/065%20Testing%20en%20Java/" class="md-nav__link">
+      <a href="../074%20Tipos%20de%20API%20web/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    065 Testing en Java
+    074 Tipos de API web
   
 
     
@@ -1456,6 +1460,110 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    075 Testing en Java
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    075 Testing en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ejemplo-con-junit-jupiter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo con JUnit Jupiter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dobles-de-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dobles de prueba
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elegir-qué-comprobar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elegir qué comprobar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -1493,10 +1601,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#preparar-el-jar" class="md-nav__link">
+  <a href="#ejemplo-con-junit-jupiter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Preparar el JAR
+        Ejemplo con JUnit Jupiter
       
     </span>
   </a>
@@ -1504,10 +1612,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#crear-el-entorno-de-prácticas" class="md-nav__link">
+  <a href="#dobles-de-prueba" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Crear el entorno de prácticas
+        Dobles de prueba
       
     </span>
   </a>
@@ -1515,10 +1623,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ampliación-con-sql-persistente" class="md-nav__link">
+  <a href="#elegir-qué-comprobar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ampliación con SQL persistente
+        Elegir qué comprobar
       
     </span>
   </a>
@@ -1542,38 +1650,63 @@
 
 
 
-  <h1>051 Despliegue en AWS</h1>
+  <h1>075 Testing en Java</h1>
 
-<p><a href="../../">Índice de Spring Boot</a> · <a href="../../01-Web/012%20API%20REST%20y%20validaci%C3%B3n/">Catálogo REST</a></p>
-<p><strong>Objetivo.</strong> Empaquetar la aplicación de saludo y desplegarla en un entorno de prácticas autorizado y demostrar desde el navegador que funciona. Usa <strong>Elastic Beanstalk Java SE en Amazon Linux 2023 con Corretto 25</strong> si está habilitado en las cuentas del grupo. Como primer paso puedes desplegar solo la demo de <a href="../../00-Fundamentos/001%20Qu%C3%A9%20es%20Spring/#nuestro-primer-proyecto-spring-boot">Nuestro primer proyecto</a>, que no requiere una base remota. El catálogo queda como segundo paso.</p>
-<h2 id="preparar-el-jar">Preparar el JAR<a class="headerlink" href="#preparar-el-jar" title="Permanent link">&para;</a></h2>
-<p>Trabaja desde un proyecto que ya arranca localmente. Ejecuta las pruebas y empaqueta con el Wrapper.</p>
-<div class="highlight"><pre><span></span><code>./mvnw<span class="w"> </span>clean<span class="w"> </span>verify
-java<span class="w"> </span>-jar<span class="w"> </span>target/spring-boot-saludos-0.0.1-SNAPSHOT.jar<span class="w"> </span>--server.port<span class="o">=</span><span class="m">5000</span>
-curl<span class="w"> </span>-i<span class="w"> </span>http://localhost:5000/saludo/Leia
+<p><a href="../../">Índice de Spring Boot</a> · <a href="../../04-Pruebas/041%20Pruebas%20unitarias%20y%20MVC/">Pruebas en una aplicación Spring Boot</a></p>
+<p>Una prueba automatizada expresa qué resultado se espera de un comportamiento. Si la prueba se estructura en <strong>preparar</strong>, <strong>ejecutar</strong> y <strong>comprobar</strong>, es más fácil leer qué condición se está verificando. En un proyecto Java con Maven, el código principal se encuentra en <code>src/main/java</code> y las pruebas en <code>src/test/java</code>. En las prácticas se ejecutan con <code>./mvnw test</code>.</p>
+<h2 id="ejemplo-con-junit-jupiter">Ejemplo con JUnit Jupiter<a class="headerlink" href="#ejemplo-con-junit-jupiter" title="Permanent link">&para;</a></h2>
+<p>La clase de prueba pertenece al mismo paquete que el ejemplo de <a href="../072%20Patrones%20de%20dise%C3%B1o%20en%20Java/">Strategy</a>. El primer caso comprueba un resultado. El segundo verifica una excepción.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.math.BigDecimal</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Test</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Assertions.assertEquals</span><span class="p">;</span>
+<span class="kn">import static</span><span class="w"> </span><span class="nn">org.junit.jupiter.api.Assertions.assertThrows</span><span class="p">;</span>
+
+<span class="kd">class</span> <span class="nc">DeliveryServiceTest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Test</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">calculatesCostForTwoUnits</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">service</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DeliveryService</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">CourierDelivery</span><span class="p">());</span>
+
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">service</span><span class="p">.</span><span class="na">calculateCost</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">BigDecimal</span><span class="p">(</span><span class="s">"5.00"</span><span class="p">),</span><span class="w"> </span><span class="n">cost</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Test</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">rejectsNonPositiveQuantity</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">service</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DeliveryService</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">StorePickup</span><span class="p">());</span>
+
+<span class="w">        </span><span class="n">assertThrows</span><span class="p">(</span><span class="n">IllegalArgumentException</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">service</span><span class="p">.</span><span class="na">calculateCost</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
-<p>Ejecuta el comando curl en otra terminal. En Elastic Beanstalk, nginx reenvía de forma predeterminada al puerto interno 5000. Configura <code>SERVER_PORT=5000</code> en las propiedades del entorno de la aplicación. Usa el dominio del entorno para probar el servicio desplegado.</p>
-<h2 id="crear-el-entorno-de-prácticas">Crear el entorno de prácticas<a class="headerlink" href="#crear-el-entorno-de-prácticas" title="Permanent link">&para;</a></h2>
-<ol>
-<li>En la región asignada, crea una aplicación de Elastic Beanstalk y un entorno de servidor web con la plataforma <strong>Java SE</strong>. Para esta práctica usa una instancia si el entorno del grupo lo permite.</li>
-<li>Sube el único JAR ejecutable generado por Maven. La plataforma Java SE puede arrancar ese JAR directamente. Establece <code>SERVER_PORT=5000</code> y selecciona los roles de servicio e instancia indicados por el laboratorio.</li>
-<li>Cuando el entorno esté disponible, abre <code>/saludo/Leia</code> y conserva el código de respuesta. Si configuras una ruta de comprobación de salud, usa una ruta GET que ya devuelva 200.</li>
-<li>Cambia el texto del saludo, genera otro JAR y publica una nueva versión. Verifica el cambio en la misma URL.</li>
-<li>Si aparece <code>502</code>, revisa primero que arranque Java y que el puerto de Spring coincida con el del proxy. Si aparece <code>404</code>, comprueba la ruta. Consulta los registros del entorno para distinguir ambos casos.</li>
-</ol>
-<h2 id="ampliación-con-sql-persistente">Ampliación con SQL persistente<a class="headerlink" href="#ampliación-con-sql-persistente" title="Permanent link">&para;</a></h2>
-<p>Para desplegar el catálogo de productos como segundo ejercicio, se empaqueta ese proyecto con el driver de PostgreSQL y se habilita el perfil <code>prod</code>. Usa una base de prácticas proporcionada o, si el laboratorio autoriza crearla, una instancia privada de Amazon RDS. Mantén el acceso al puerto JDBC limitado al grupo de seguridad de la aplicación. Usa datos de ejemplo y un mecanismo de acceso autorizado para una API con escrituras. Configura credenciales con los mecanismos del laboratorio y protege el acceso externo con HTTPS cuando se habilite para el grupo.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># application-prod.properties</span>
-<span class="na">spring.datasource.url</span><span class="o">=</span><span class="s">${DB_URL}</span>
-<span class="na">spring.datasource.username</span><span class="o">=</span><span class="s">${DB_USER}</span>
-<span class="na">spring.datasource.password</span><span class="o">=</span><span class="s">${DB_PASSWORD}</span>
-<span class="na">spring.jpa.hibernate.ddl-auto</span><span class="o">=</span><span class="s">validate</span>
-<span class="na">spring.jpa.open-in-view</span><span class="o">=</span><span class="s">false</span>
-</code></pre></div>
-<p>Al arrancar el catálogo con el perfil <code>prod</code>, Spring Boot ejecuta Flyway sobre la base de PostgreSQL configurada. Flyway aplica las migraciones pendientes del proyecto y después Hibernate valida el esquema. <a href="../../02-SQL/021%20Spring%20Data%20JPA%20y%20SQL/#migraciones-de-base-de-datos-con-flyway">Migraciones de base de datos con Flyway</a></p>
-<p>Establece <code>SPRING_PROFILES_ACTIVE=prod</code> en el entorno. Verifica que el catálogo conserva un registro de prueba al volver a desplegar. La actividad se puede evaluar con el estado HTTP observado, la versión publicada, una línea pertinente del registro y la comprobación de los datos persistidos.</p>
-<p>Termina el entorno al finalizar la práctica y revisa los recursos que creaste, incluida la base si era exclusiva del ejercicio. Elastic Beanstalk no tiene tarifa propia, pero los recursos asociados pueden facturarse mientras existan.</p>
-<p><a href="../052%20Docker%20con%20Spring%20Boot/">Práctica complementaria: Docker con Spring Boot</a>.</p>
+<p>En este caso <code>new BigDecimal("5.00")</code> conserva la escala esperada. Si el contrato exige solo equivalencia numérica, conviene comparar mediante <code>compareTo</code>.</p>
+<h2 id="dobles-de-prueba">Dobles de prueba<a class="headerlink" href="#dobles-de-prueba" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Doble</th>
+<th>Cuándo se utiliza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stub</td>
+<td>Devuelve un resultado preparado para el escenario.</td>
+</tr>
+<tr>
+<td>Fake</td>
+<td>Tiene una implementación funcional simplificada, como un repositorio en memoria.</td>
+</tr>
+<tr>
+<td>Mock</td>
+<td>Permite comprobar que se produjo una interacción concreta con una dependencia.</td>
+</tr>
+</tbody>
+</table>
+<p>Una lambda como <code>DeliveryRule freeDelivery = quantity -&gt; BigDecimal.ZERO</code> sirve de stub. Un mock de Mockito puede ser útil si el comportamiento exige, por ejemplo, emitir una notificación una sola vez. Para comprobar un cálculo suele bastar con verificar el resultado observable. Conviene mantener reales el código y la regla que se quieren comprobar.</p>
+<h2 id="elegir-qué-comprobar">Elegir qué comprobar<a class="headerlink" href="#elegir-qué-comprobar" title="Permanent link">&para;</a></h2>
+<p>Para una regla se utiliza una prueba unitaria con casos normales, límites y errores. Para verificar que piezas distintas colaboran, se diseña una prueba de <a href="../../04-Pruebas/042%20Pruebas%20de%20integraci%C3%B3n/">integración</a>. Para verificar un recorrido completo desde el punto de vista de quien usa la aplicación, se emplea una prueba de <a href="../../04-Pruebas/043%20Pruebas%20de%20extremo%20a%20extremo/">extremo a extremo</a>.</p>
+<p><strong>Actividad.</strong> Se prueba una regla de envío con un mínimo de tres unidades, comprobando dos y tres. Los nombres de las pruebas deben indicar qué condición activa cada resultado.</p>
 
 
 
