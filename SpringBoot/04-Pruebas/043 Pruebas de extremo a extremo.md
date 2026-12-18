@@ -47,4 +47,4 @@ test('shows validation messages for both fields', async ({ page }) => {
 });
 ```
 
-El repositorio incluye además una prueba que verifica el alta REST, la consulta GraphQL y el documento OpenAPI. La sesión de navegador se comparte en esas peticiones. El token CSRF se añade a las peticiones `POST`. [Spring Security en el catálogo](../03-Seguridad/031%20Spring%20Security.md)
+El repositorio incluye además una prueba que verifica el alta REST, la consulta GraphQL y el documento OpenAPI. La sesión de navegador se comparte en esas peticiones. El token CSRF se añade a las peticiones `POST`. [Spring Security en el catálogo](../03-Seguridad/index.md)

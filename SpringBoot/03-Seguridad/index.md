@@ -1,3 +1,5 @@
+# 03 Spring Security
+
 [Índice de Spring Boot](../index.md) · [Anterior: Flyway](../02-SQL/024%20Migraciones%20con%20Flyway.md) · [Siguiente: pruebas](../04-Pruebas/041%20Pruebas%20unitarias%20y%20MVC.md)
 
 **Spring Security** es el módulo del ecosistema Spring que permite controlar el acceso a una aplicación. Se integra con Spring Boot y Spring MVC y proporciona mecanismos de autenticación, autorización y protección frente a ataques habituales en aplicaciones web.

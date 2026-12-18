@@ -14,6 +14,9 @@ theme:
 plugins:
   - search:
       lang: es
+  - redirects:
+      redirect_maps:
+        '03-Seguridad/031 Spring Security.md': '03-Seguridad/index.md'
 markdown_extensions:
   - tables
   - toc:
@@ -52,8 +55,7 @@ nav:
       - 02-SQL/022 Relaciones entre entidades con Hibernate.md
       - 02-SQL/023 Jerarquías de entidades con JPA.md
       - 02-SQL/024 Migraciones con Flyway.md
-  - 03 Spring Security:
-      - 03-Seguridad/031 Spring Security.md
+  - 03 Spring Security: 03-Seguridad/index.md
   - 04 Pruebas:
       - 04-Pruebas/041 Pruebas unitarias y MVC.md
       - 04-Pruebas/042 Pruebas de integración.md

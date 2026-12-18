@@ -1,4 +1,4 @@
-[Índice de Spring Boot](../index.md) · [Spring Security](../03-Seguridad/031%20Spring%20Security.md)
+[Índice de Spring Boot](../index.md) · [Spring Security](../03-Seguridad/index.md)
 
 ## Introducción a GraphQL
 

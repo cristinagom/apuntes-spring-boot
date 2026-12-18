@@ -20,18 +20,23 @@ def published_files():
         next_heading = re.search(r"^## ", after_intro, re.MULTILINE)
         if next_heading:
             index += "\n" + after_intro[next_heading.start():]
-    files = {Path("index.md"): index.encode("utf-8")}
+    files = {Path("index.md"): index.replace("/INDICE.md", "/index.md").encode("utf-8")}
 
     for folder in sorted(VAULT.iterdir()):
         if folder.is_symlink() or not folder.is_dir():
             continue
         if CHAPTER.fullmatch(folder.name):
-            for note in sorted(folder.glob("[0-9][0-9][0-9] *.md")):
+            notes = sorted(folder.glob("[0-9][0-9][0-9] *.md"))
+            notes.append(folder / "INDICE.md")
+            for note in notes:
                 if note.is_symlink() or not note.is_file():
                     continue
                 content = note.read_text(encoding="utf-8")
-                content = content.replace("](../INDICE.md", "](../index.md")
-                files[note.relative_to(VAULT)] = content.encode("utf-8")
+                content = content.replace("/INDICE.md", "/index.md")
+                relative_path = note.relative_to(VAULT)
+                if note.name == "INDICE.md":
+                    relative_path = relative_path.with_name("index.md")
+                files[relative_path] = content.encode("utf-8")
         if folder.name == "recursos":
             for resource in sorted(folder.glob("*.svg")):
                 if resource.is_file() and not resource.is_symlink():

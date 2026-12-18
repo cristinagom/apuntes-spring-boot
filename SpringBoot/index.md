@@ -28,9 +28,7 @@ Apuntes de Acceso a Datos para 2.º de DAM. Los ejemplos usan **Spring Boot 4.2.
 - [023 Jerarquías de entidades con JPA](02-SQL/023%20Jerarqu%C3%ADas%20de%20entidades%20con%20JPA.md)
 - [024 Migraciones con Flyway](02-SQL/024%20Migraciones%20con%20Flyway.md)
 
-## 03 Spring Security
-
-- [031 Spring Security](03-Seguridad/031%20Spring%20Security.md)
+## [03 Spring Security](03-Seguridad/index.md)
 
 ## 04 Pruebas
 

@@ -1,4 +1,4 @@
-[Índice de Spring Boot](../index.md) · [Anterior: jerarquías con JPA](023%20Jerarqu%C3%ADas%20de%20entidades%20con%20JPA.md) · [Siguiente: Spring Security](../03-Seguridad/031%20Spring%20Security.md)
+[Índice de Spring Boot](../index.md) · [Anterior: jerarquías con JPA](023%20Jerarqu%C3%ADas%20de%20entidades%20con%20JPA.md) · [Siguiente: Spring Security](../03-Seguridad/index.md)
 
 **Flyway** aplica cambios a la estructura o a los datos de una base. Cada cambio, como crear una tabla o añadir un índice, se escribe en un fichero SQL numerado que se guarda en Git junto con la aplicación. Flyway ejecuta las migraciones pendientes por orden de versión y registra las aplicadas y sus sumas de comprobación en `flyway_schema_history`. Con una base persistente, el siguiente arranque continúa desde el estado registrado. [Migraciones versionadas de Flyway](https://documentation.red-gate.com/flyway/flyway-concepts/migrations/versioned-migrations)
 

@@ -36,6 +36,6 @@ El ejemplo utiliza el catálogo con [JPA y H2](../02-SQL/021%20Spring%20Data%20J
 3. Se comprueba el estado **201**, el identificador asignado y la cabecera **Location**. La ruta indicada se puede consultar con `GET /api/products/{id}`.
 4. Se vuelve a ejecutar el POST con `"name": ""`. Se comprueba el estado **400** y el detalle de validación. Se compara el resultado con la rama de error del [diagrama de la petición](../00-Fundamentos/008%20Flujo%20de%20una%20petici%C3%B3n%20POST.md).
 
-Swagger UI toma el token CSRF de la cookie `XSRF-TOKEN` y lo envía en la cabecera `X-XSRF-TOKEN`. [Login y permisos del catálogo](../03-Seguridad/031%20Spring%20Security.md)
+Swagger UI toma el token CSRF de la cookie `XSRF-TOKEN` y lo envía en la cabecera `X-XSRF-TOKEN`. [Login y permisos del catálogo](../03-Seguridad/index.md)
 
 El bloque **Server response** muestra la respuesta real. La documentación generada puede describir una operación sin enumerar todos sus errores de negocio. Si se quiere que el contrato muestre expresamente los estados esperados, se pueden documentar con anotaciones como `@ApiResponse` después de verificar el comportamiento real.
