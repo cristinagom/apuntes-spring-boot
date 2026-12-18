@@ -16,7 +16,7 @@
         <link rel="prev" href="../023%20Jerarqu%C3%ADas%20de%20entidades%20con%20JPA/">
       
       
-        <link rel="next" href="../../03-Seguridad/031%20Spring%20Security/">
+        <link rel="next" href="../../03-Seguridad/">
       
       
         
@@ -950,62 +950,15 @@
   
   
   
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    03 Spring Security
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    03 Spring Security
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
-      <a href="../../03-Seguridad/031%20Spring%20Security/" class="md-nav__link">
+      <a href="../../03-Seguridad/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    031 Spring Security
+    03 Spring Security
   
 
     
@@ -1014,14 +967,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -1654,7 +1599,7 @@
 
   <h1>024 Migraciones con Flyway</h1>
 
-<p><a href="../../">Índice de Spring Boot</a> · <a href="../023%20Jerarqu%C3%ADas%20de%20entidades%20con%20JPA/">Anterior: jerarquías con JPA</a> · <a href="../../03-Seguridad/031%20Spring%20Security/">Siguiente: Spring Security</a></p>
+<p><a href="../../">Índice de Spring Boot</a> · <a href="../023%20Jerarqu%C3%ADas%20de%20entidades%20con%20JPA/">Anterior: jerarquías con JPA</a> · <a href="../../03-Seguridad/">Siguiente: Spring Security</a></p>
 <p><strong>Flyway</strong> aplica cambios a la estructura o a los datos de una base. Cada cambio, como crear una tabla o añadir un índice, se escribe en un fichero SQL numerado que se guarda en Git junto con la aplicación. Flyway ejecuta las migraciones pendientes por orden de versión y registra las aplicadas y sus sumas de comprobación en <code>flyway_schema_history</code>. Con una base persistente, el siguiente arranque continúa desde el estado registrado. <a href="https://documentation.red-gate.com/flyway/flyway-concepts/migrations/versioned-migrations">Migraciones versionadas de Flyway</a></p>
 <h2 id="integración-con-spring-boot">Integración con Spring Boot<a class="headerlink" href="#integración-con-spring-boot" title="Permanent link">&para;</a></h2>
 <p>En Spring Boot 4, declara el starter en el <code>pom.xml</code> para que las migraciones se ejecuten al arrancar. Para PostgreSQL, el proyecto también incluye <code>org.flywaydb:flyway-database-postgresql</code> y su controlador JDBC. <a href="https://docs.spring.io/spring-boot/how-to/data-initialization.html">Migraciones al arrancar con Spring Boot</a></p>
